@@ -56,7 +56,7 @@ for (const [url, f] of FORMS) {
 {
   const p = await open(phone, '/service')
   const d = await p.evaluate(() => { const i = document.querySelector('#sD'); const t = new Date(); t.setDate(t.getDate() + 1); return { min: i.min, want: t.toLocaleDateString('en-CA'), h: Math.round(i.getBoundingClientRect().height) } })
-  check('service day starts tomorrow (local date)', d.min === d.want && d.h === 46, d)
+  check('service day starts tomorrow (local date)', d.min === d.want && d.h >= 46 && d.h <= 48, d) // 46px fields in the prototype, 48px on the website after its design refresh
   await p.close()
 }
 // the sample reviews stay labelled until real ones arrive
