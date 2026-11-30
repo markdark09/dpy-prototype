@@ -21,6 +21,8 @@ async function transition(type, name, reduced) {
   await link.scrollIntoViewIfNeeded()
   await Promise.all([p.waitForURL(/\/products\//), link.click()])
   await p.waitForLoadState('load')
+  // with a transition the page can finish loading a moment before it is shown (pagereveal): wait for that, don't race it
+  await p.waitForFunction(() => window.__vt !== 'no-event', null, { timeout: 3000 }).catch(() => {})
   const r = await p.evaluate(() => ({ vt: window.__vt, names: [...new Set(window.__names || [])] }))
   await p.goBack(); await p.waitForLoadState('load')
   const back = new URL(p.url()).pathname
