@@ -298,6 +298,7 @@ button.busy{cursor:progress;opacity:.85}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 .has-water{position:relative;isolation:isolate}
+.page-bg main > section:not(.hero,.band,.bh,.ch){background:none!important}
 .water{position:absolute;left:0;top:0;display:block;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0}
 .water.on{opacity:1}
 .att .lb .opt{font-weight:400;color:var(--mute)}
@@ -592,7 +593,7 @@ main > section{overflow-x:clip}
 
 /* ---------- the water heaters (real DPY products) ---------- */
 /* the page warms as you scroll: ice blue here, deep night for the demo, then cool light, then warm sand */
-.range{padding:30px 0 300px;background:linear-gradient(180deg,#EAF2FA 0,#EAF2FA calc(100% - 280px),#0A1830 100%);background:linear-gradient(180deg,#EAF2FA 0,#EAF2FA calc(100% - 280px),color-mix(in oklab,#EAF2FA,#0A1830 6%) calc(calc(100% - 280px) + (100% - calc(100% - 280px)) * 0.15),color-mix(in oklab,#EAF2FA,#0A1830 22%) calc(calc(100% - 280px) + (100% - calc(100% - 280px)) * 0.3),color-mix(in oklab,#EAF2FA,#0A1830 50%) calc(calc(100% - 280px) + (100% - calc(100% - 280px)) * 0.5),color-mix(in oklab,#EAF2FA,#0A1830 78%) calc(calc(100% - 280px) + (100% - calc(100% - 280px)) * 0.7),color-mix(in oklab,#EAF2FA,#0A1830 94%) calc(calc(100% - 280px) + (100% - calc(100% - 280px)) * 0.85),#0A1830 100%)} /* a long eased fall into the navy of How it works, below the content */
+.range{padding:30px 0 480px;background:linear-gradient(180deg,#EAF2FA 0,#EAF2FA calc(100% - 280px),#0A1830 100%);background:linear-gradient(180deg,#EAF2FA 0,#EAF2FA calc(100% - 280px),color-mix(in oklab,#EAF2FA,#0A1830 6%) calc(calc(100% - 280px) + (100% - calc(100% - 280px)) * 0.15),color-mix(in oklab,#EAF2FA,#0A1830 22%) calc(calc(100% - 280px) + (100% - calc(100% - 280px)) * 0.3),color-mix(in oklab,#EAF2FA,#0A1830 50%) calc(calc(100% - 280px) + (100% - calc(100% - 280px)) * 0.5),color-mix(in oklab,#EAF2FA,#0A1830 78%) calc(calc(100% - 280px) + (100% - calc(100% - 280px)) * 0.7),color-mix(in oklab,#EAF2FA,#0A1830 94%) calc(calc(100% - 280px) + (100% - calc(100% - 280px)) * 0.85),#0A1830 100%)} /* a long eased fall into the navy of How it works, below the content */
 .range .sec-head{margin-bottom:96px}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px}
 .sec-head .lede{max-width:330px;margin:0}
@@ -756,7 +757,7 @@ main > section{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.r3d-lbls .lbl{transition:none}}
 
 /* ---------- which heater for which building ---------- */
-.sol{--solb:280px;padding:calc(var(--solb) + 30px) 0 100px;background:linear-gradient(180deg,#0A1830 0,#F4F7FA var(--solb),#F4F7FA 100%);background:linear-gradient(180deg,#0A1830 0px,color-mix(in oklab,#0A1830,#F4F7FA 6%) calc(0px + (var(--solb) - 0px) * 0.15),color-mix(in oklab,#0A1830,#F4F7FA 22%) calc(0px + (var(--solb) - 0px) * 0.3),color-mix(in oklab,#0A1830,#F4F7FA 50%) calc(0px + (var(--solb) - 0px) * 0.5),color-mix(in oklab,#0A1830,#F4F7FA 78%) calc(0px + (var(--solb) - 0px) * 0.7),color-mix(in oklab,#0A1830,#F4F7FA 94%) calc(0px + (var(--solb) - 0px) * 0.85),#F4F7FA var(--solb),#F4F7FA 100%)} /* out of the navy, eased, above the heading */
+.sol{--solb:450px;padding:calc(var(--solb) + 30px) 0 100px;background:linear-gradient(180deg,#0A1830 0,#F4F7FA var(--solb),#F4F7FA 100%);background:linear-gradient(180deg,#0A1830 0px,color-mix(in oklab,#0A1830,#F4F7FA 6%) calc(0px + (var(--solb) - 0px) * 0.15),color-mix(in oklab,#0A1830,#F4F7FA 22%) calc(0px + (var(--solb) - 0px) * 0.3),color-mix(in oklab,#0A1830,#F4F7FA 50%) calc(0px + (var(--solb) - 0px) * 0.5),color-mix(in oklab,#0A1830,#F4F7FA 78%) calc(0px + (var(--solb) - 0px) * 0.7),color-mix(in oklab,#0A1830,#F4F7FA 94%) calc(0px + (var(--solb) - 0px) * 0.85),#F4F7FA var(--solb),#F4F7FA 100%)} /* out of the navy, eased, above the heading */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
 .tabs button{height:38px;padding:0 16px;border-radius:999px;background:var(--soft);font-size:13.5px;font-weight:500;color:var(--ink2);transition:background .3s,color .3s}
 .tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
@@ -1006,7 +1007,8 @@ html.modal-open{overflow:hidden;padding-right:var(--sbw,0px)}
   .lbl .ln{width:22px}.lbl .tx{font-size:11px;padding:5px 8px}.inst{gap:12px;padding:8px 12px}.i-bar{width:56px}
   /* "Factory setting" is wider than the old "Set point": on the narrowest phones the bar gives way (the tank reads in numbers) */
   .how-end{flex-direction:column;align-items:flex-start;margin-left:56px}.how-end p{max-width:none}
-  .sol{--solb:200px}
+  .sol{--solb:300px}
+  .range{padding-bottom:340px} /* phones: a shorter dive into How it works */
   .hc-pair{display:block;width:100%;max-width:440px}.hc-dial{width:100%;display:grid;grid-template-columns:1fr 112px;align-content:center;column-gap:12px;padding:14px 16px}
   .hc-dial .dial{grid-column:2;grid-row:1/3;width:112px;height:112px;margin:0}.hc-dial b{align-self:end}.hc-dial small{align-self:start}.dial-scale{display:none}
   /* on a phone every callout label sits to the right, over the tank, so nothing runs off the screen */
@@ -1406,7 +1408,8 @@ if (matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency || 
 <script src="assets/js/site.js?v=2cc1d651" defer></script>
 <script src="assets/js/branches.js?v=3e1d78d7" defer></script>
 <script src="assets/js/ask.js?v=94da44ed" defer></script>
-<script src="assets/js/water.js?v=90e731fa" defer></script>
+<script src="assets/js/page-bg.js?v=ac527247" defer></script>
+<script src="assets/js/water.js?v=8674241c" defer></script>
 <script>
 // paint first, animate after: the hero (heater included) is on screen before the animation library even runs.
 // The library is downloaded early (preload in the head), then run right after the first frame, followed by everything below.

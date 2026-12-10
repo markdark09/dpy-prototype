@@ -258,7 +258,7 @@ ${body.trim()}
 ${foot(R, pg).replace('<footer class="foot">', B.last && B.last !== '#FBF3EC' ? `<footer class="foot" style="--from:${B.last}">` : '<footer class="foot">')}
 ${ASK}
 <script src="${R}assets/js/site.js?v=${ver('assets/js/site.js')}" defer></script>
-${[...(pg.scripts || []), ...(pg.noWater ? [] : ['assets/js/water.js'])].map(f => `<script src="${R}${f}?v=${ver(f)}" defer></script>\n`).join('')}<script src="${R}assets/js/ask.js?v=${ver('assets/js/ask.js')}" defer></script>
+${[...(pg.scripts || []), 'assets/js/page-bg.js', ...(pg.noWater ? [] : ['assets/js/water.js'])].map(f => `<script src="${R}${f}?v=${ver(f)}" defer></script>\n`).join('')}<script src="${R}assets/js/ask.js?v=${ver('assets/js/ask.js')}" defer></script>
 ${pg.js ? `<script>\naddEventListener('DOMContentLoaded', () => { // after site.js (deferred), so window.DPY is ready\nconst { $, $$, RM, go, quote } = DPY\n${(typeof pg.js === 'function' ? pg.js(R) : pg.js).trim()}\n})\n</script>\n` : ''}</body>
 </html>
 `

@@ -319,6 +319,9 @@ button.busy{cursor:progress;opacity:.85}
    section that holds a piece of it is its own layer (isolation), so its canvas (z-index -1) sits over the section's
    own colour and under its content ---------- */
 .has-water{position:relative;isolation:isolate}
+/* one background for the whole page (page-bg.js paints it on <main> and the footer): the sections' own colours step
+   aside, except the pieces that are pictures */
+.page-bg main > section:not(.hero,.band,.bh,.ch){background:none!important}
 .water{position:absolute;left:0;top:0;display:block;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0}
 .water.on{opacity:1}
 

@@ -292,6 +292,7 @@ button.busy{cursor:progress;opacity:.85}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 .has-water{position:relative;isolation:isolate}
+.page-bg main > section:not(.hero,.band,.bh,.ch){background:none!important}
 .water{position:absolute;left:0;top:0;display:block;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0}
 .water.on{opacity:1}
 .att .lb .opt{font-weight:400;color:var(--mute)}
@@ -552,7 +553,8 @@ button.busy{cursor:progress;opacity:.85}
   </section>
 </div>
 <script src="assets/js/site.js?v=2cc1d651" defer></script>
-<script src="assets/js/water.js?v=90e731fa" defer></script>
+<script src="assets/js/page-bg.js?v=ac527247" defer></script>
+<script src="assets/js/water.js?v=8674241c" defer></script>
 <script src="assets/js/ask.js?v=94da44ed" defer></script>
 </body>
 </html>

@@ -48,7 +48,7 @@ fill('blog', `<section class="blg" id="blog" aria-labelledby="blgt">
 home = home.replace(/<link rel="stylesheet" href="assets\/css\/base\.css\?v=\w+">[^\n]*\n|<style id="base-css">[\s\S]*?<\/style>\n/, () => `<style id="base-css">\n${inlineCss('', ['assets/css/base.css'])}\n</style>\n`)
 // the branch map's styles, shared with the Contact page
 home = home.replace(/(<style id="base-css">[\s\S]*?<\/style>\n)(?:<style id="br-css">[\s\S]*?<\/style>\n)?(?:<style id="blog-css">[\s\S]*?<\/style>\n)?/, (m, a) => a + `<style id="br-css">\n${BRMAP_CSS}\n</style>\n<style id="blog-css">\n${BLOG_CSS}\n</style>\n`)
-for (const f of ['assets/js/site.js', 'assets/js/ask.js', 'assets/js/branches.js', 'assets/js/rotex-3d.js', 'assets/js/water.js']) home = home.replace(new RegExp(`${f.replace(/\./g, '\\.')}\\?v=\\w+`), `${f}?v=${ver(f)}`)
+for (const f of ['assets/js/site.js', 'assets/js/ask.js', 'assets/js/branches.js', 'assets/js/rotex-3d.js', 'assets/js/water.js', 'assets/js/page-bg.js']) home = home.replace(new RegExp(`${f.replace(/\./g, '\\.')}\\?v=\\w+`), `${f}?v=${ver(f)}`)
 fs.writeFileSync(H, home)
 console.log('homepage: header, footer and versions updated')
 

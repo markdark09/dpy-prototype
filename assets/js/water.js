@@ -62,11 +62,15 @@ void main(){
   // settled after blending in from the one above), else its background colour. Navy: calm; warm: sand; pure white:
   // white; any other light colour: ice
   const lookOf = el => {
+    // page-bg.js has read it already (and cleared the section's own background)
+    if (el.dataset.tone) { const [r, g, b] = el.dataset.tone.split(',').map(Number); return pick({ r, g, b }) }
     const st = getComputedStyle(el)
     const rgb = s => [...s.matchAll(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/g)]
       .map(m => ({ r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] })).filter(c => c.a > .5)
     const c = rgb(st.backgroundImage).at(-1) || rgb(st.backgroundColor)[0]
-    if (!c) return L.white
+    return c ? pick(c) : L.white
+  }
+  function pick(c) {
     const lum = (.2126 * c.r + .7152 * c.g + .0722 * c.b) / 255
     return lum < .35 ? L.calm : c.r - c.b > 8 ? L.sand : Math.min(c.r, c.g, c.b) >= 252 ? L.white : L.ice
   }
@@ -77,9 +81,9 @@ void main(){
   const ZONES = band ? [
     [q('main > .hero'), [[top(0), L.photo], [bottom(220), L.photo], [bottom(0), L.blue]]],
     [band, [[at(.45), L.blue], [bottom(0), L.ice]]],
-    [q('main > .range'), [[bottom(260), L.ice], [bottom(60), L.deep]]],
+    [q('main > .range'), [[bottom(470), L.ice], [bottom(20), L.deep]]],
     [q('#how'), [[top(320), L.calm], [bottom(420), L.calm], [bottom(0), L.deep]]],
-    [q('main > .sol'), [[top(40), L.deep], [top(220), L.ice]]],
+    [q('main > .sol'), [[top(20), L.deep], [top(440), L.ice]]],
     [q('#clients'), []],
     [q('#service'), [[top(40), L.ice], [top(300), L.sand]]],
     [q('#branches'), []], [q('#blog'), []], [q('#quote'), []],
