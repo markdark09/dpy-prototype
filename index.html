@@ -401,7 +401,7 @@ button.busy{cursor:progress;opacity:.85}
 .bc.big .bc-ex{font-size:16.5px}
 .bc.big .link{align-self:flex-start}
 @media (max-width:980px){.bc.big{grid-template-columns:minmax(0,1fr)}.bc.big .bc-pic{min-height:0;aspect-ratio:16/9}.bc.big .bc-tx{padding:24px 22px 28px}}
-.blg{padding:10px 0 110px;--bg:#FBF3EC}
+.blg{padding:10px 0 110px;background:#FBF3EC}
 .blg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:980px){.blg{padding-bottom:72px}.blg-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.blg-grid .bc:nth-child(3){display:none}}
 @media (max-width:640px){.blg-grid{grid-template-columns:minmax(0,1fr)}.blg-grid .bc:nth-child(3){display:flex}}
@@ -414,12 +414,15 @@ button.busy{cursor:progress;opacity:.85}
 /* soft and steamy, in DPY's logo colours: the drop's blues for water and cold, the gear's red for heat and the main
    action, the gear's black for type. Every product shown is a real unit DPY sells (photos from dpymi.com.ph). */
 main > section{overflow-x:clip}
-/* the water (assets/js/water.js): one fixed canvas between the section colours and the content. Each section's colour
-   is painted by its ::before at z-index -2, so the water (z-index -1) shows over the colour and under the text. */
-main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt){position:relative;background:none}
-main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--bg)}
-.water{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s}
+/* the water (assets/js/water.js), in the brand band and How it works only: a canvas in each, between the section's
+   colour (its ::before, z-index -2) and its content. The band's scrolls with it. On wide
+   screens How it works pins its panel, so its water is sticky too and stays still behind the pinned panel; on phones
+   it covers the whole section and scrolls with the content. */
+main > :is(.band,.how){position:relative;background:none}
+main > :is(.band,.how)::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--bg)}
+.water{position:absolute;left:0;top:0;display:block;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s}
 .water.on{opacity:1}
+@media (min-width:901px){.how > .water{position:sticky;height:100vh;margin-bottom:-100vh}}
 
 /* ---------- type ---------- */
 .lede{color:var(--mute);font-size:15px;max-width:440px}
@@ -582,7 +585,7 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 
 /* ---------- the water heaters (real DPY products) ---------- */
 /* the page warms as you scroll: ice blue here, deep night for the demo, then cool light, then warm sand */
-.range{padding:30px 0 160px;--bg:linear-gradient(180deg,#EAF2FA 0,#EAF2FA calc(100% - 160px),#0A1830 100%)}
+.range{padding:30px 0 160px;background:linear-gradient(180deg,#EAF2FA 0,#EAF2FA calc(100% - 160px),#0A1830 100%)}
 .range .sec-head{margin-bottom:96px}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px}
 .sec-head .lede{max-width:330px;margin:0}
@@ -746,7 +749,7 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 @media (prefers-reduced-motion:reduce){.r3d-lbls .lbl{transition:none}}
 
 /* ---------- which heater for which building ---------- */
-.sol{padding:160px 0 100px;--bg:linear-gradient(180deg,#0A1830 0,#F4F7FA 140px,#F4F7FA 100%)}
+.sol{padding:160px 0 100px;background:linear-gradient(180deg,#0A1830 0,#F4F7FA 140px,#F4F7FA 100%)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
 .tabs button{height:38px;padding:0 16px;border-radius:999px;background:var(--soft);font-size:13.5px;font-weight:500;color:var(--ink2);transition:background .3s,color .3s}
 .tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
@@ -777,7 +780,7 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 
 /* ---------- installation & after-sales ---------- */
 /* ---------- clients: real logos from DPY's project-reference pages; filters dim the rest instead of reshuffling ---------- */
-.cli{padding:20px 0 110px;--bg:#F4F7FA}
+.cli{padding:20px 0 110px;background:#F4F7FA}
 .cl-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
 .cl{position:relative;display:grid;place-items:center;height:96px;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(1,30,70,.05),0 10px 24px -20px rgba(1,30,70,.35);transition:opacity .5s,box-shadow .5s var(--ease)}
 .cl img{max-width:100%;max-height:52px;width:auto;filter:grayscale(1) url(#ink);transition:filter .5s,opacity .5s,transform .6s var(--ease)} /* #ink: a tone curve that darkens pale logos, white stays white (the svg in the section) */
@@ -804,7 +807,7 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 .cl-cta svg{width:14px;height:14px}
 /* 32 logos: 8 a row, then 4 a row on phones, so every row is full */
 @media (max-width:760px){.cl-grid{grid-template-columns:repeat(4,1fr);gap:8px}.cl{height:76px;padding:10px}.cl img{max-height:40px}}
-.svc{padding:40px 0 120px;text-align:center;--bg:linear-gradient(180deg,#F4F7FA 0,#FBF3EC 260px,#FBF3EC 100%)}
+.svc{padding:40px 0 120px;text-align:center;background:linear-gradient(180deg,#F4F7FA 0,#FBF3EC 260px,#FBF3EC 100%)}
 .svc .lede{margin:12px auto 44px;max-width:430px}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
 .plan{border-radius:22px;background:#fff;box-shadow:0 18px 40px -30px rgba(80,40,20,.35);padding:8px 8px 14px;transition:transform .5s var(--ease),box-shadow .5s}
@@ -826,7 +829,7 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 .plan .btn{width:100%;height:42px}
 
 /* ---------- branches: a satellite map that flies from the whole country down to each branch (renders only while moving) ---------- */
-.br{padding:10px 0 110px;--bg:#FBF3EC}
+.br{padding:10px 0 110px;background:#FBF3EC}
 
 
 /* ---------- find my water heater: 4 quick questions in a dialog ---------- */
@@ -877,7 +880,7 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 .qt-msg{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 
 /* ---------- get a free quote: the page's closing ask ---------- */
-.qt{padding:0 0 110px;--bg:#FBF3EC}
+.qt{padding:0 0 110px;background:#FBF3EC}
 .qt-panel{display:grid;grid-template-columns:.9fr 1.1fr;border-radius:30px;overflow:hidden;overflow:clip;background:#fff;box-shadow:0 40px 80px -50px rgba(1,30,70,.5)}
 .qt-side{position:relative;padding:44px 40px;color:#fff;background:radial-gradient(90% 70% at 0% 0%,#E3262B 0%,rgba(227,38,43,0) 60%),linear-gradient(160deg,#C70A0E 0%,#7A0F2E 45%,#0A1830 100%);overflow:hidden}
 .qt-side::after{content:"";position:absolute;right:-90px;bottom:-90px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 40px rgba(255,255,255,.03),0 0 0 80px rgba(255,255,255,.02)}
@@ -987,7 +990,7 @@ html.modal-open{overflow:hidden;padding-right:var(--sbw,0px)}
   .lbl .ln{width:22px}.lbl .tx{font-size:11px;padding:5px 8px}.inst{gap:12px;padding:8px 12px}.i-bar{width:56px}
   /* "Factory setting" is wider than the old "Set point": on the narrowest phones the bar gives way (the tank reads in numbers) */
   .how-end{flex-direction:column;align-items:flex-start;margin-left:56px}.how-end p{max-width:none}
-  .sol{padding-top:120px;--bg:linear-gradient(180deg,#0A1830 0,#F4F7FA 100px,#F4F7FA 100%)}
+  .sol{padding-top:120px;background:linear-gradient(180deg,#0A1830 0,#F4F7FA 100px,#F4F7FA 100%)}
   .hc-pair{display:block;width:100%;max-width:440px}.hc-dial{width:100%;display:grid;grid-template-columns:1fr 112px;align-content:center;column-gap:12px;padding:14px 16px}
   .hc-dial .dial{grid-column:2;grid-row:1/3;width:112px;height:112px;margin:0}.hc-dial b{align-self:end}.hc-dial small{align-self:start}.dial-scale{display:none}
   /* on a phone every callout label sits to the right, over the tank, so nothing runs off the screen */
@@ -1379,7 +1382,7 @@ if (matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency || 
 <script src="assets/js/site.js?v=84ffe762" defer></script>
 <script src="assets/js/branches.js?v=3e1d78d7" defer></script>
 <script src="assets/js/ask.js?v=94da44ed" defer></script>
-<script src="assets/js/water.js?v=8f919971" defer></script>
+<script src="assets/js/water.js?v=17596f99" defer></script>
 <script>
 // paint first, animate after: the hero (heater included) is on screen before the animation library even runs.
 // The library is downloaded early (preload in the head), then run right after the first frame, followed by everything below.
