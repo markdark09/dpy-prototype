@@ -133,3 +133,43 @@ test('CAREERS_TO not set: 503 with fallback', async () => {
   assert.equal(res.status, 503)
   assert.equal((await res.json()).fallback, true)
 })
+
+// a quote's files: plans, photos, specs
+const b64 = bytes => Buffer.from(bytes).toString('base64')
+const JPG = b64([0xFF, 0xD8, 0xFF, 0xE0, 0, 16, 74, 70, 73, 70, 0, 1]), PDFB = b64([...Buffer.from('%PDF-1.7\n')])
+const HEIC = b64([0, 0, 0, 24, ...Buffer.from('ftypheic'), 0, 0, 0, 0])
+
+test('a quote request carries its files as attachments, named in the email', async () => {
+  const calls = stubResend()
+  const res = await send(req({ ...ok, files: [{ name: 'floor plan.pdf', data: PDFB }, { name: 'IMG_0042.HEIC', data: HEIC }, { name: 'old heater.jpg', data: JPG }] }), env)
+  assert.equal(res.status, 200)
+  assert.deepEqual(calls[0].body.attachments.map(a => a.filename), ['floor plan.pdf', 'IMG_0042.heic', 'old heater.jpg'])
+  assert.match(calls[0].body.text, /Files: floor plan\.pdf, IMG_0042\.heic, old heater\.jpg \(attached\)/)
+})
+
+test('a quote request without files has no attachments', async () => {
+  const calls = stubResend()
+  await send(req(ok), env)
+  assert.equal('attachments' in calls[0].body, false)
+})
+
+test('quote files: a program named like a photo, a fourth file, or more than 5 MB are refused, naming the field', async () => {
+  const calls = stubResend()
+  const fake = await send(req({ ...ok, files: [{ name: 'photo.jpg', data: b64([0x4D, 0x5A, 0x90, 0, 3, 0, 0, 0]) }] }), env)
+  assert.equal(fake.status, 400)
+  assert.deepEqual(await fake.json(), { error: "photo.jpg doesn't look like the kind of file its name says. Please check it and try again.", field: 'files' })
+  const exe = await send(req({ ...ok, files: [{ name: 'setup.exe', data: JPG }] }), env)
+  assert.equal(exe.status, 400)
+  const four = await send(req({ ...ok, files: Array(4).fill({ name: 'a.jpg', data: JPG }) }), env)
+  assert.equal((await four.json()).error, 'Please attach up to 3 files.')
+  const big = b64([0xFF, 0xD8, 0xFF, ...new Uint8Array(3 * 1024 * 1024)])
+  const tooMuch = await send(req({ ...ok, files: [{ name: 'a.jpg', data: big }, { name: 'b.jpg', data: big }] }), env)
+  assert.equal((await tooMuch.json()).error, 'Those files are too large. Please send up to 5 MB in all.')
+  assert.equal(calls.length, 0)
+})
+
+test('a service request cannot carry files', async () => {
+  const calls = stubResend()
+  await send(req({ ...ok, kind: 'service', files: [{ name: 'a.jpg', data: JPG }] }), env)
+  assert.equal('attachments' in calls[0].body, false)
+})

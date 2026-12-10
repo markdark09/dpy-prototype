@@ -179,7 +179,7 @@ export function nav(pg, R) {
   <div class="wrap nav-in">
     <a class="brand" href="${pg.home ? '#top' : R || './'}" aria-label="DPY Mercantile Inc., ${pg.home ? 'back to top' : 'home'}"><img src="${R}assets/brand/dpy-logo.svg" alt="DPY Mercantile Inc." width="132" height="42"></a>
     <ul class="pill">${pg.home ? '<li class="ind" aria-hidden="true"></li>' : ''}${NAV.map(([k, t]) => `<li><a href="${R}${k}"${cur(k)}>${t}</a></li>`).join('')}</ul>
-    <div class="nav-cta"><a class="nav-tel" href="tel:+639338672954" aria-label="Call DPY sales, 0933 867 2954"><i>${I.tel}</i><span>0933 867 2954</span></a><a class="btn red qt" href="${quote}">Get a Quote <span class="ql-n" hidden></span></a><button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i><span class="ql-n" hidden aria-hidden="true"></span></button></div>
+    <div class="nav-cta"><a class="btn red qt" href="${quote}">Get a Quote <span class="ql-n" hidden></span></a><button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i><span class="ql-n" hidden aria-hidden="true"></span></button></div>
   </div>
 </header>
 <nav class="sheet" id="sheet" aria-label="Menu"><div class="sh-links">${[[pg.home ? '#top' : R || './', 'Home', 'home'], ...SHEET_NAV.map(([k, t]) => [R + k, t, k])].map(([h, t, k], i) => `<a href="${h}"${cur(k)} style="--i:${i}">${t}</a>`).join('')}</div><a class="btn red sh-q" href="${quote}">Get a Free Quote ${I.arr}</a><div class="sh-contact"><div class="sh-num"><small>Sales, call or text</small><b><a href="tel:+639338672954">0933 867 2954</a> / <a href="tel:+639152453528">0915 245 3528</a></b></div><div class="sh-num"><small>Repairs &amp; service</small><b><a href="tel:+639564160815">0956 416 0815</a></b></div><div class="sh-msg">${MSGR}</div><p>${I.clock}Monday to Saturday, 8 AM to 6 PM</p></div></nav>`
@@ -203,7 +203,7 @@ export function foot(R, pg) {
   <div class="wrap">
     ${pg.noCta ? '' : footCta(R, pg.cta)}
     <div class="ft">
-      <div class="logo"><img src="${R}assets/brand/dpy-logo.svg" alt="DPY Mercantile Inc." width="150" height="48" loading="lazy"><p>The solution to your hot water needs. Supplying, installing and servicing water heaters since 2001.</p><img class="gk" src="${R}assets/brand/gratek-logo.png" alt="Gratek Smart Water Corp." width="92" height="42" loading="lazy">
+      <div class="logo"><img src="${R}assets/brand/dpy-logo.svg" alt="DPY Mercantile Inc." width="150" height="48" loading="lazy"><p><b class="tagline">Your Reliable Water Solutions Partner.</b> Supplying, installing and servicing water heaters since 2001.</p><img class="gk" src="${R}assets/brand/gratek-logo.png" alt="Gratek Smart Water Corp." width="92" height="42" loading="lazy">
         <div class="soc"><a href="https://www.facebook.com/dpymercantileinc" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6v2H8v3h2v11h4V11h2.7l.3-3z"/></svg></a><a href="https://www.instagram.com/dpymercantileinc" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.youtube.com/channel/UC1LmBQhJYWiKWm2b518fHGg" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2c-.2-1.6-1-2.6-2.6-2.8C17 5 12 5 12 5s-5 0-7.4.4C3 5.6 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.6 2.6 2.8C7 19 12 19 12 19s5 0 7.4-.4c1.6-.2 2.4-1.2 2.6-2.8.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15V9l5 3z"/></svg></a><a href="https://s.lazada.com.ph/s.fGdZj" target="_blank" rel="noopener" aria-label="DPY shop on Lazada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a></div></div>
       <div><h2>Water Heaters</h2><ul><li><a href="${cat('instant')}">Instant water heaters</a></li><li><a href="${cat('storage')}">Electric storage heaters</a></li><li><a href="${cat('heatpump')}">Heat pumps</a></li><li><a href="${cat('solar')}">Solar water heaters</a></li><li><a href="${cat('tank')}">Tanks, pumps &amp; pipes</a></li><li><a href="${R}water-heaters">All products</a></li><li><a href="${R}compare">Compare products</a></li></ul></div>
       <div><h2>Company</h2><ul><li><a href="${R}about">About DPY &amp; Gratek</a></li><li><a href="${R}business">For hotels &amp; buildings</a></li><li><a href="${R}projects">Projects &amp; clients</a></li><li><a href="${R}blog">Blog: guides &amp; news</a></li><li><a href="${R}careers">Careers</a></li></ul></div>
@@ -215,6 +215,13 @@ export function foot(R, pg) {
   </div>
 </footer>`
 }
+// files with a quote request (the homepage's form has the same markup, written in index.html; DPY.attach in site.js)
+export const attachHtml = id => `<div class="full att" data-attach>
+          <span class="lb" id="${id}L">Plans or photos <span class="opt">(optional)</span></span>
+          <label class="att-drop"><input type="file" name="files" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx" aria-labelledby="${id}L" aria-describedby="${id}H"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg><span><b>Add files</b><span class="att-or"> or drop them here</span></span></label>
+          <p class="att-hint" id="${id}H">Floor plans, photos of the site or your old heater, or specs. PDF, photo, Word or Excel; up to 3 files, 5 MB in all.</p>
+          <ul class="att-list"></ul>
+        </div>`
 export function crumbsHtml(R, list) {
   return `<ol class="crumbs"><li><a href="${R || './'}">Home</a></li>${list.map(([n, u], i) => i === list.length - 1 ? `<li><span aria-current="page">${esc(n)}</span></li>` : `<li><a href="${R}${u}">${esc(n)}</a></li>`).join('')}</ol>`
 }
@@ -226,7 +233,7 @@ function blend(html) {
   const out = html.replace(/<section class="([^"]*)"([^>]*)>/g, (m, cls, attrs) => {
     const st = attrs.match(/ style="([^"]*)"/)?.[1] || '', c = cls.split(/\s+/), bg = st.match(/background:([^;"]+)/)?.[1]
     if (c.includes('phead')) { prev = BG.ice; return m } // page heads end on pale blue
-    if (c.includes('bh')) { prev = NIGHT; return m } // dark photo hero
+    if (c.includes('bh') || c.includes('ch')) { prev = NIGHT; return m } // dark photo heroes (For Business, Careers)
     if (bg) { const cols = bg.match(/#[0-9a-f]{3,6}|var\(--[\w-]+\)/gi) || []; prev = ({ 'var(--ice-bg)': BG.ice, '#fff': '#FFFFFF' })[cols.at(-1)] || cols.at(-1) || prev; return m } // its own background: leave it
     if (!c.includes('sec')) return m
     const me = BG[c.find(k => BG[k])] || '#FFFFFF', from = prev; prev = me

@@ -11,6 +11,17 @@ export default {
   desc: 'Join DPY Mercantile Inc. Openings for sales engineers, sales executives, accounting staff and technicians in Manila and Cebu.',
   crumbs: [['Careers']],
   css: `
+/* the header: the team photo across the page, like For Business (the logo turns white over it: base.css) */
+.ch{position:relative;isolation:isolate;overflow:clip;padding:170px 0 70px;color:#fff;background:var(--night)}
+.ch > img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.ch::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,16,31,.9) 0%,rgba(6,16,31,.66) 42%,rgba(6,16,31,.18) 100%),linear-gradient(0deg,rgba(6,16,31,.8),rgba(6,16,31,0) 42%)}
+.ch .crumbs{color:#9DB0C6}.ch .crumbs [aria-current]{color:#fff}.ch .crumbs li+li::before{color:#5E7896}
+.ch .kick{color:#7CC0FF}
+.ch .lede{color:#CFE0F2;margin-top:18px;font-size:16px;max-width:520px}
+.ch .btn.ghost{background:rgba(255,255,255,.14);color:#fff}.ch .btn.ghost:hover{background:#fff;color:var(--ink)}
+.ch .ph-stats{justify-content:flex-start;margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14)}
+.ch .ph-stats small{color:#9DB0C6}
+@media (max-width:980px){.ch{padding:130px 0 48px}.ch::after{background:linear-gradient(180deg,rgba(6,16,31,.72),rgba(6,16,31,.8) 50%,rgba(6,16,31,.92))}}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .why div{padding:24px;border-radius:22px;background:#fff;box-shadow:var(--card)}
 .why b{display:block;font-size:17px;font-weight:600;margin-bottom:6px}
@@ -77,10 +88,10 @@ export default {
 @media (max-width:640px){.job{gap:12px;padding:18px;align-items:start}.job-go{width:36px;height:36px}.job-go svg{width:14px;height:14px}.job-filter button{flex:1 1 auto;justify-content:center}.apply{grid-template-columns:1fr}.ap-side,.ap .form{padding:26px 22px}.drop .pick{display:none}}
 `,
   body: R => `
-<section class="phead">
-  <span class="glow warm"></span>
-  <div class="wrap ph-grid">
-    <div>${crumbsHtml(R, [['Careers']])}<span class="kick">Careers</span><h1 class="thin h1">Discover<br>Your Potential</h1><p class="lede">We see our people as our most valuable asset. We train you, give you room to grow, and make you part of a reliable, professional team.</p><div class="ph-acts"><a class="btn red" href="#roles">See open roles ${I.arr}</a><a class="btn ghost" href="#apply" data-role="">Apply now</a></div></div>
+<section class="ch">
+  ${img(R, 'assets/img/dpy/team.webp', 'The DPY Mercantile team at work', ' fetchpriority="high"', '100vw')}
+  <div class="wrap">
+    <div>${crumbsHtml(R, [['Careers']])}<span class="kick">Careers</span><h1 class="thin h1 on-dark">Discover<br>Your Potential</h1><p class="lede">We see our people as our most valuable asset. We train you, give you room to grow, and make you part of a reliable, professional team.</p><div class="ph-acts"><a class="btn red" href="#roles">See open roles ${I.arr}</a><a class="btn ghost" href="#apply" data-role="">Apply now</a></div></div>
     <ul class="ph-stats"><li><b><!--jobs:open-->${STATS.open}<!--/jobs:open--></b><small>Open roles</small></li><li><b><!--jobs:cities-->${STATS.cities}<!--/jobs:cities--></b><small>Cities hiring</small></li><li><b>5</b><small>Core values</small></li></ul>
   </div>
 </section>

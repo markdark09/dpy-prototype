@@ -143,12 +143,12 @@ const SENT = {
   service: 'We have your request. Our service team will call you to confirm a visit.',
   careers: 'We have your application and CV. Our team will be in touch if your experience fits the role.',
 }
-DPY.send = async ({ form, kind, name, phone, email, fields, cv, mailto }) => {
+DPY.send = async ({ form, kind, name, phone, email, fields, cv, files, mailto }) => {
   if (/^https?:$/.test(location.protocol)) {
     try {
       const r = await fetch('/api/send', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind, name, phone, email, consent: true, fields, ...(cv ? { cv } : {}), hp_field: form?.elements.hp_field?.value || '' }),
+        body: JSON.stringify({ kind, name, phone, email, consent: true, fields, ...(cv ? { cv } : {}), ...(files?.length ? { files } : {}), hp_field: form?.elements.hp_field?.value || '' }),
       })
       if (r.ok) return 'sent'
       const j = await r.json().catch(() => ({}))
@@ -173,7 +173,7 @@ DPY.formKit = form => {
     error(msg, field) {
       err.textContent = msg || ''
       const el = field && form.elements[field]
-      if (el?.focus) { (el.closest('.ok, .qt-ok, .drop') || el).classList.add('bad'); el.focus() }
+      if (el?.focus) { (el.closest('.ok, .qt-ok, .drop, .att') || el).classList.add('bad'); el.focus() }
     },
     done(result, kind, doneEl) {
       const p = $('p', doneEl); if (!p.dataset.mail) p.dataset.mail = p.textContent
@@ -182,8 +182,56 @@ DPY.formKit = form => {
   }
 }
 
+// files with a quote request: up to 3 (plans, photos, specs), 5 MB in all, the same limits the form sender checks.
+// A file input can't drop one file, so the chosen files are kept here; `say` shows a problem in the form's error line.
+const toBase64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(f) })
+DPY.attach = (form, say) => {
+  const box = $('[data-attach]', form); if (!box) return null
+  const input = $('input[type=file]', box), drop = $('.att-drop', box), list = $('.att-list', box)
+  const MAX = 3, BYTES = 5 * 1024 * 1024, TYPE = /\.(pdf|jpe?g|png|hei[cf]|docx?|xlsx?)$/i
+  let files = []
+  const size = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB'
+  const render = () => {
+    list.replaceChildren(...files.map((f, i) => {
+      const li = document.createElement('li')
+      li.innerHTML = '<span class="nm"></span><span class="sz"></span><button type="button"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>'
+      $('.nm', li).textContent = f.name; $('.sz', li).textContent = size(f.size)
+      const b = $('button', li); b.setAttribute('aria-label', 'Remove ' + f.name); b.dataset.i = i
+      return li
+    }))
+    box.classList.toggle('full-up', files.length >= MAX)
+    input.disabled = files.length >= MAX
+  }
+  const add = picked => {
+    let msg = ''
+    for (const f of picked) {
+      if (files.some(x => x.name === f.name && x.size === f.size)) continue
+      if (!TYPE.test(f.name)) { msg = `${f.name}: please attach a PDF, a photo (JPG, PNG or HEIC), or a Word or Excel file.`; continue }
+      if (files.length >= MAX) { msg = `Please attach up to ${MAX} files.`; break }
+      if (files.reduce((t, x) => t + x.size, 0) + f.size > BYTES) { msg = 'Those files are too large. Please send up to 5 MB in all.'; continue }
+      files.push(f)
+    }
+    render(); box.classList.toggle('bad', !!msg); say(msg)
+  }
+  input.addEventListener('change', () => { add([...input.files]); input.value = '' })
+  // dropped files; without preventDefault the browser would open a file dropped on the box
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over') })
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'))
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); if (!input.disabled) add([...e.dataTransfer.files]) })
+  list.addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]'); if (!b) return
+    files.splice(+b.dataset.i, 1); render(); box.classList.remove('bad'); say('')
+    input.focus()
+  })
+  return {
+    count: () => files.length,
+    read: () => Promise.all(files.map(async f => ({ name: f.name, data: await toBase64(f).catch(() => '') }))),
+    clear() { files = []; render() },
+  }
+}
+
 $$('form[data-mail]').forEach(form => {
-  const done = $('.f-done', form), kit = DPY.formKit(form)
+  const done = $('.f-done', form), kit = DPY.formKit(form), att = DPY.attach(form, m => kit.error(m))
   const kind = form.dataset.kind || (form.dataset.mail.startsWith('service') ? 'service' : 'quote')
   form.addEventListener('input', e => { e.target.classList.remove('bad'); e.target.closest('.ok, .drop')?.classList.remove('bad'); kit.error('') })
   form.addEventListener('submit', async e => {
@@ -211,25 +259,27 @@ $$('form[data-mail]').forEach(form => {
     const body = Object.entries(merged).map(([k, v]) => `${k}: ${v}`).join('\n')
     const val = n => (form.elements[n]?.value || '').trim(), who = val('fullname')
     // a CV (Careers): checked here first, then sent as base64 with the request
-    const file = $('input[type=file]', form)?.files?.[0]
+    const file = form.elements.cv?.files?.[0]
     let cv
     if (file) {
       if (!/\.(pdf|docx?)$/i.test(file.name)) return kit.error('Please attach your CV as a PDF or Word file.', 'cv')
       if (file.size > 5 * 1024 * 1024) return kit.error('That file is too large. Please send a CV under 5 MB.', 'cv')
-      cv = { name: file.name, data: await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(file) }).catch(() => '') }
+      cv = { name: file.name, data: await toBase64(file).catch(() => '') }
     }
+    const files = att ? await att.read() : []
     // an email app can't be handed a file, so the fallback email asks for it
-    const note = $('input[type=file]', form) ? '\n\n(Please attach your CV to this email before sending.)' : ''
+    const note = form.elements.cv ? '\n\n(Please attach your CV to this email before sending.)' : files.length ? `\n\n(Please attach your files to this email before sending: ${files.map(f => f.name).join(', ')}.)` : ''
     // name, mobile and email travel on their own; everything else as labelled lines
     const own = new Set(lines.filter(([, , n]) => ['fullname', 'phone', 'email'].includes(n)).map(([lb]) => lb))
     const fields = Object.entries(merged).filter(([k]) => !own.has(k))
     kit.busy(true)
     const res = await DPY.send({
-      form, kind, name: who, phone: val('phone'), email: val('email'), fields, cv,
+      form, kind, name: who, phone: val('phone'), email: val('email'), fields, cv, files,
       mailto: `mailto:${form.dataset.mail}?subject=${encodeURIComponent((form.dataset.subject || 'Website request') + (who ? ': ' + who : ''))}&body=${encodeURIComponent(body + note)}`,
     })
     kit.busy(false)
     if (res.error) return kit.error(res.error, res.field)
+    if (res === 'sent') att?.clear()
     if (done) {
       kit.done(res, kind, done)
       const w = $('.who', done); if (w) w.textContent = who ? ', ' + who.split(' ')[0] : ''

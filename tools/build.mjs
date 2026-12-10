@@ -25,6 +25,7 @@ fill('nav', nav({ home: true, nav: 'home' }, ''))
 fill('branchmap', BRMAP.split('\n').map(l => '      ' + l).join('\n'))
 fill('footer', foot('', { noCta: true }))
 fill('ask', ASK)
+{ const { attachHtml } = await import(pathToFileURL(path.join(ROOT, 'tools/lib.mjs')).href); fill('attach', '        ' + attachHtml('qA')) }
 // How it works: the ROTEX Sanicube's steps, the same words as on its product page
 { const { howto } = await import(pathToFileURL(path.join(ROOT, 'src/howto.mjs')).href)
   const { PRODUCTS } = await import(pathToFileURL(path.join(ROOT, 'src/products.mjs')).href)

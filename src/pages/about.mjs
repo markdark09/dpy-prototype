@@ -3,9 +3,9 @@ import { ORG, ORG_REF } from '../org.mjs'
 
 // from dpymi.com.ph/dpy-mercantile, /gratek-smart-water-corp and /awards; registration numbers left out on purpose
 const TIME = [
-  ['2001', 'DPY Mercantile begins', 'Mr. Danilo P. Yap sets up DPY Mercantile in August 2001 to supply quality water heaters for homes, businesses and industry.'],
+  ['2001', 'DPY Mercantile begins', 'Mr. Danilo P. Yap Jr. sets up DPY Mercantile in August 2001 to supply quality water heaters for homes, businesses and industry.'],
   ['2011', 'DPY Mercantile, Inc.', 'On May 27, 2011 the business becomes a corporation, to grow into a leading supplier of water heaters, heat exchangers and after-sales service.'],
-  ['Gratek', 'A company for homes', 'Gratek Smart Water Corp. is formed to serve homeowners, condo developers and resorts with water heaters and hassle-free service.'],
+  ['2017', 'Gratek Smart Water Corp.', 'Gratek is established to serve homeowners, condo developers and resorts with water heaters and hassle-free service.'],
   ['2021', 'Golden Globe awardee', 'DPY is named an awardee of the Golden Globe Annual Awards for Business Excellence.'],
   ['Today', 'Three branches, twelve brands', 'Sales and service from Manila, Cebu and Davao, with partners from Germany, Australia and beyond.'],
 ]
@@ -14,8 +14,8 @@ const VALUES = [['P', 'Professionalism', 'We do the job right, on time, and stan
 export default {
   path: 'about', nav: 'about',
   title: 'About DPY Mercantile & Gratek Smart Water',
-  // the company in full on the page about it: founded August 2001 by Mr. Danilo P. Yap (the timeline below)
-  ld: [{ '@type': 'AboutPage', url: SITE + 'about', name: 'About DPY Mercantile & Gratek Smart Water', about: ORG_REF }, { ...ORG, foundingDate: '2001-08', founder: { '@type': 'Person', name: 'Danilo P. Yap' } }],
+  // the company in full on the page about it: founded August 2001 by Mr. Danilo P. Yap Jr. (the timeline below)
+  ld: [{ '@type': 'AboutPage', url: SITE + 'about', name: 'About DPY Mercantile & Gratek Smart Water', about: ORG_REF }, { ...ORG, foundingDate: '2001-08', founder: { '@type': 'Person', name: 'Danilo P. Yap Jr.' } }],
   desc: 'Since 2001, DPY Mercantile Inc. and Gratek Smart Water Corp. have supplied, installed and serviced water heaters for homes, hotels and hospitals across the Philippines.',
   crumbs: [['About']],
   css: `
@@ -24,7 +24,6 @@ export default {
 .ab-photo figcaption{position:absolute;left:16px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);font-size:12px;font-weight:600}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
 .intro p{margin:0 0 16px;font-size:17px;line-height:1.65;color:var(--ink2)}
-.intro > div:first-child p:first-child::first-letter{float:left;font-size:64px;line-height:.9;font-weight:300;margin:6px 10px 0 0;color:var(--red)}
 /* timeline: a thin cold-to-hot rail */
 .tl{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 .tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--sky),#FF8A3D 60%,var(--red2));opacity:.6}
@@ -47,11 +46,17 @@ export default {
 .co li{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:#F4F7FA}
 .co .link{margin-top:auto;align-self:flex-start}
 /* mission & values */
+.tagline-big{margin:-22px 0 40px;font-size:clamp(20px,2.2vw,26px);font-weight:300;letter-spacing:-.02em;color:#CFE0F2}
+.tagline-big b{font-weight:600;color:#fff}
 .mv{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:56px}
-.mv div{padding:28px;border-radius:24px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.mv h3{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7CC0FF}
-.mv p,.mv li{font-size:16px;line-height:1.6;color:#E3ECF6}
-.mv p{margin:0}.mv ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.mv article{display:flex;flex-direction:column;gap:22px;padding:30px;border-radius:24px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.mv header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.mv header b{font-size:19px;font-weight:600;letter-spacing:-.02em;color:#fff}
+.mv header span{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7CC0FF}
+.mv article.g header span{color:#FF9A8F}
+.mv h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7CC0FF}
+.mv article.g h3{color:#FF9A8F}
+.mv p{margin:0;font-size:15.5px;line-height:1.65;color:#E3ECF6}
 .prize{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .prize div{padding:22px 18px;border-radius:22px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:background .4s}
 .prize div:hover{background:rgba(255,255,255,.08)}
@@ -87,7 +92,7 @@ export default {
 
 <section class="sec" aria-label="Who we are">
   <div class="wrap intro">
-    <div data-r><p>DPY Mercantile was set up in 2001 by Mr. Danilo P. Yap with one aim: to supply the most complete range of quality water heaters for homes, businesses and industry in the Philippines.</p><p>Partnerships with manufacturers from Germany, Australia and beyond give us the technology and the technical support to solve real engineering problems, and to recommend the most cost-effective system for each client.</p></div>
+    <div data-r><p>DPY Mercantile was set up in 2001 by Mr. Danilo P. Yap Jr. with one aim: to supply the most complete range of quality water heaters for homes, businesses and industry in the Philippines.</p><p>Partnerships with manufacturers from Germany, Australia and beyond give us the technology and the technical support to solve real engineering problems, and to recommend the most cost-effective system for each client.</p></div>
     <div data-r><p>What sets us apart is what happens after the sale. Our own technicians install every system, and our after-sales team keeps it running, from a single condo shower to a hospital's round-the-clock supply.</p><p>Everything we do follows world-class quality standards, and the same five values our team has worked by from the start.</p><div class="legit"><span>${I.ck}Registered with DTI and SEC</span><span>${I.ck}Incorporated 2011</span><span>${I.ck}Golden Globe awardee 2021</span></div></div>
   </div>
 </section>
@@ -112,9 +117,14 @@ export default {
 <section class="sec dark" aria-labelledby="mvT">
   <div class="wrap">
     <div class="sec-head"><div><span class="kick">What drives us</span><h2 class="thin h2" id="mvT">Mission, Vision<br>&amp; Values</h2></div></div>
+    <p class="tagline-big" data-r><b>Your Reliable Water Solutions Partner.</b> Two companies, one purpose.</p>
     <div class="mv">
-      <div data-r><h3>Our mission</h3><ul><li>We provide world-class products and systems.</li><li>We build partnerships with established global brands to meet growing market demand.</li><li>We develop our people into a reliable, professional, service-minded team.</li></ul></div>
-      <div data-r><h3>Our vision</h3><p>To be the most trusted and sought-after name in water heating systems, innovation and technical service in the Philippines.</p></div>
+      <article data-r><header><b>DPY Mercantile Inc.</b><span>Commercial &amp; industrial</span></header>
+        <div><h3>Vision</h3><p>To be one of the most trusted and sought-after providers of innovative commercial and industrial water heating system solutions and technical services in the Philippines.</p></div>
+        <div><h3>Mission</h3><p>DPY Mercantile Inc. provides world-class commercial and industrial water heating products, system solutions, and technical services to project-based clients by building strong partnerships with globally established suppliers, addressing the growing demand for reliable, energy-efficient, and sustainable water heating solutions, and developing a unified, professional, and service-oriented team that delivers technical expertise, project coordination, quality installation, warranty support, and dependable after-sales service.</p></div></article>
+      <article class="g" data-r><header><b>Gratek Smart Water Corp.</b><span>Homes &amp; retail</span></header>
+        <div><h3>Vision</h3><p>To be one of the most trusted and sought-after providers of reliable, accessible, and innovative domestic water heating solutions and services in the Philippines.</p></div>
+        <div><h3>Mission</h3><p>Gratek Smart Water Corp. provides world-class domestic water heating products and services to residential, retail, and online customers by building strong partnerships with globally established suppliers and market channels, addressing the growing demand for safe, affordable, and energy-efficient domestic water heating solutions, and developing a unified, professional, and service-oriented team that delivers customer education, product support, proper installation guidance, warranty support, and dependable after-sales service.</p></div></article>
     </div>
     <div class="prize">${VALUES.map(([l, t, d]) => `<div data-r><em>${l}</em><b>${t}</b><span>${d}</span></div>`).join('')}</div>
   </div>
