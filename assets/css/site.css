@@ -26,14 +26,18 @@
 /* ---------- sections ---------- */
 .sec{padding:96px 0}
 .sec.tight{padding:64px 0}
-/* each section fades in from the colour of the one above (the build sets --from), like the homepage: no hard edges */
-.sec{--bg:#fff;background:linear-gradient(180deg,var(--from,var(--bg)) 0,var(--bg) var(--blend,200px))}
+/* a long blend into or out of navy gets the room it needs above the text */
+.sec[style*="--blend"]{padding-top:max(96px,calc(var(--blend) + 28px))}
+/* each section fades in from the colour of the one above (the build sets --from), like the homepage: no hard edges.
+   The blend is eased (it starts and ends gently, so the eye finds no corner to read as a line) and mixed in OKLab,
+   so it never passes through grey; browsers without color-mix keep the plain straight blend */
+.sec{--bg:#fff;--b:var(--blend,260px);background:linear-gradient(180deg,var(--from,var(--bg)) 0,var(--bg) var(--b));background:linear-gradient(180deg,var(--from,var(--bg)) 0,color-mix(in oklab,var(--from,var(--bg)),var(--bg) 6%) calc(var(--b) * 0.15),color-mix(in oklab,var(--from,var(--bg)),var(--bg) 22%) calc(var(--b) * 0.3),color-mix(in oklab,var(--from,var(--bg)),var(--bg) 50%) calc(var(--b) * 0.5),color-mix(in oklab,var(--from,var(--bg)),var(--bg) 78%) calc(var(--b) * 0.7),color-mix(in oklab,var(--from,var(--bg)),var(--bg) 94%) calc(var(--b) * 0.85),var(--bg) var(--b))}
 .sec.soft{--bg:#F4F7FA}
 .sec.ice{--bg:var(--ice-bg)}
 .sec.sand{--bg:var(--sand)}
 .sec.dark{--bg:var(--night);color:#fff}
-:root{--dblend:90px} /* blends into or out of the dark sections stay short, so text never sits on half-dark */
-@media (max-width:640px){:root{--dblend:60px}}
+:root{--dblend:240px} /* blends into or out of navy: long and eased, with the section's top padding grown to match (above), so text never sits on half-dark */
+@media (max-width:640px){:root{--dblend:170px}}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:48px}
 .sec-head .lede{max-width:380px}
 .sec-head.c{display:grid;justify-items:center;text-align:center}

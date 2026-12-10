@@ -14,14 +14,14 @@ export default {
 /* the header: the team photo across the page, like For Business (the logo turns white over it: base.css) */
 .ch{position:relative;isolation:isolate;overflow:clip;padding:170px 0 70px;color:#fff;background:var(--night)}
 .ch > img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.ch::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,16,31,.9) 0%,rgba(6,16,31,.66) 42%,rgba(6,16,31,.18) 100%),linear-gradient(0deg,rgba(6,16,31,.8),rgba(6,16,31,0) 42%)}
+.ch::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0A1830 0,rgba(10,24,48,.94) 8%,rgba(10,24,48,.72) 18%,rgba(10,24,48,.38) 30%,rgba(10,24,48,.12) 40%,rgba(10,24,48,0) 48%),linear-gradient(90deg,rgba(6,16,31,.9) 0%,rgba(6,16,31,.66) 42%,rgba(6,16,31,.18) 100%)} /* the bottom melts into the navy the next section blends from */
 .ch .crumbs{color:#9DB0C6}.ch .crumbs [aria-current]{color:#fff}.ch .crumbs li+li::before{color:#5E7896}
 .ch .kick{color:#7CC0FF}
 .ch .lede{color:#CFE0F2;margin-top:18px;font-size:16px;max-width:520px}
 .ch .btn.ghost{background:rgba(255,255,255,.14);color:#fff}.ch .btn.ghost:hover{background:#fff;color:var(--ink)}
 .ch .ph-stats{justify-content:flex-start;margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14)}
 .ch .ph-stats small{color:#9DB0C6}
-@media (max-width:980px){.ch{padding:130px 0 48px}.ch::after{background:linear-gradient(180deg,rgba(6,16,31,.72),rgba(6,16,31,.8) 50%,rgba(6,16,31,.92))}}
+@media (max-width:980px){.ch{padding:130px 0 48px}.ch::after{background:linear-gradient(180deg,rgba(10,24,48,.72),rgba(10,24,48,.8) 50%,rgba(10,24,48,.92) 80%,#0A1830)}}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .why div{padding:24px;border-radius:22px;background:#fff;box-shadow:var(--card)}
 .why b{display:block;font-size:17px;font-weight:600;margin-bottom:6px}

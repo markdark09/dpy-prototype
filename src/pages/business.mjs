@@ -51,9 +51,9 @@ export default {
   css: `
 .bh{position:relative;isolation:isolate;overflow:clip;padding:160px 0 70px;color:#fff;background:var(--night)}
 .bh > picture img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.bh::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,16,31,.92) 0%,rgba(6,16,31,.7) 45%,rgba(6,16,31,.25) 100%),linear-gradient(0deg,rgba(6,16,31,.8),rgba(6,16,31,0) 40%)}
+.bh::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0A1830 0,rgba(10,24,48,.94) 8%,rgba(10,24,48,.72) 18%,rgba(10,24,48,.38) 30%,rgba(10,24,48,.12) 40%,rgba(10,24,48,0) 48%),linear-gradient(90deg,rgba(6,16,31,.92) 0%,rgba(6,16,31,.7) 45%,rgba(6,16,31,.25) 100%)} /* the bottom melts into the navy section below */
 /* one column: the text runs across the whole photo, so the photo is dimmed evenly instead of only on the left */
-@media (max-width:980px){.bh::after{background:linear-gradient(180deg,rgba(6,16,31,.78),rgba(6,16,31,.8) 50%,rgba(6,16,31,.9))}}
+@media (max-width:980px){.bh::after{background:linear-gradient(180deg,rgba(10,24,48,.78),rgba(10,24,48,.8) 50%,rgba(10,24,48,.9) 80%,#0A1830)}}
 .bh .crumbs{color:#9DB0C6}.bh .crumbs [aria-current]{color:#fff}.bh .crumbs li+li::before{color:#5E7896}
 .bh .kick{color:#7CC0FF}
 .bh .lede{color:#CFE0F2;margin-top:18px;font-size:16px;max-width:540px}

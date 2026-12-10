@@ -51,12 +51,25 @@ void main(){
   const L = {
     photo: look('#CFE0F2', 0, '#D9EDFF', .1), // over the hero's steam photo
     blue: look('#CFE0F2', 0, '#D9EDFF', .2), // the blue band
-    deep: look('#CFE0F2', 0, '#D9EDFF', .16), // navy sections
+    deep: look('#CFE0F2', 0, '#D9EDFF', .16), // navy, at a section's edges
+    calm: look('#CFE0F2', 0, '#D9EDFF', .05), // navy, inside: a faint shimmer, so the content (and the pinned How it works) stands clear
     ice: look('#CFE0F2', .55, '#FFFFFF', .75), // pale blue and grey sections
     white: look('#DCE8F4', .4, '#FFFFFF', .7), // white sections
     sand: look('#EEDBC6', .55, '#FFFDF8', .8), // warm sand sections and the footer
   }
 
+  // a section's look from the colour it is painted: the last colour of its background gradient (where a section has
+  // settled after blending in from the one above), else its background colour. Navy: calm; warm: sand; pure white:
+  // white; any other light colour: ice
+  const lookOf = el => {
+    const st = getComputedStyle(el)
+    const rgb = s => [...s.matchAll(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/g)]
+      .map(m => ({ r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] })).filter(c => c.a > .5)
+    const c = rgb(st.backgroundImage).at(-1) || rgb(st.backgroundColor)[0]
+    if (!c) return L.white
+    const lum = (.2126 * c.r + .7152 * c.g + .0722 * c.b) / 255
+    return lum < .35 ? L.calm : c.r - c.b > 8 ? L.sand : Math.min(c.r, c.g, c.b) >= 252 ? L.white : L.ice
+  }
   // where each look sits: [element, [[y within it (from its height), look], ...]]
   const top = px => h => Math.min(px, h * .3), bottom = px => h => h - Math.min(px, h * .3), at = f => h => h * f
   const q = s => document.querySelector(s)
@@ -65,19 +78,18 @@ void main(){
     [q('main > .hero'), [[top(0), L.photo], [bottom(220), L.photo], [bottom(0), L.blue]]],
     [band, [[at(.45), L.blue], [bottom(0), L.ice]]],
     [q('main > .range'), [[bottom(260), L.ice], [bottom(60), L.deep]]],
-    [q('#how'), [[bottom(0), L.deep]]],
+    [q('#how'), [[top(320), L.calm], [bottom(420), L.calm], [bottom(0), L.deep]]],
     [q('main > .sol'), [[top(40), L.deep], [top(220), L.ice]]],
     [q('#clients'), []],
     [q('#service'), [[top(40), L.ice], [top(300), L.sand]]],
     [q('#branches'), []], [q('#blog'), []], [q('#quote'), []],
     [q('.foot'), [[bottom(0), L.sand]]],
   ] : [...document.querySelectorAll('main > section'), q('.foot')].filter(Boolean).map(el => {
-    // other pages: the look from the section's colour class, held across its middle and blended at its edges
-    const c = el.classList
-    const lk = el.matches('.foot') || c.contains('sand') ? L.sand
-      : c.contains('dark') || c.contains('bh') || c.contains('ch') ? L.deep
-      : c.contains('soft') || c.contains('phead') || c.contains('ice') ? L.ice : L.white
-    return [el, [[top(160), lk], [bottom(160), lk]]]
+    // other pages: the look from the colour the section is painted. A section's colour blends in from the one above
+    // over its first --b px (site.css), so its look takes over over the same stretch and holds to its bottom: the water
+    // changes exactly where the colour does, never brighter lines on a still dark start
+    const lk = lookOf(el), b = parseFloat(getComputedStyle(el).getPropertyValue('--b')) || 40
+    return [el, [[top(b), lk], [bottom(0), lk]]]
   })
   const hosts = ZONES.map(([el]) => el).filter(Boolean)
   if (!hosts.length) return

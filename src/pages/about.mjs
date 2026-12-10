@@ -12,7 +12,7 @@ const TIME = [
 const VALUES = [['P', 'Professionalism', 'We do the job right, on time, and stand behind it.'], ['R', 'Respect', 'For our customers, our partners and each other.'], ['I', 'Integrity', 'Honest advice, even when the right heater is the cheaper one.'], ['Z', 'Zeal', 'We care about getting hot water right, every time.'], ['E', 'Excellence', 'World-class products, installed to a high standard.']]
 
 export default {
-  path: 'about', nav: 'about', scripts: ['assets/js/water.js'],
+  path: 'about', nav: 'about',
   title: 'About DPY Mercantile & Gratek Smart Water',
   // the company in full on the page about it: founded August 2001 by Mr. Danilo P. Yap Jr. (the timeline below)
   ld: [{ '@type': 'AboutPage', url: SITE + 'about', name: 'About DPY Mercantile & Gratek Smart Water', about: ORG_REF }, { ...ORG, foundingDate: '2001-08', founder: { '@type': 'Person', name: 'Danilo P. Yap Jr.' } }],
