@@ -1,19 +1,27 @@
-/* Water in two places on the homepage: the blue brand band (the surface, right after the hero) and How it works (the
-   deep water around the heater). Light ripples like the floor of a pool, shimmering in place. Every other section
-   keeps its plain colour.
+/* Water light on the homepage sections: ripples like sunlight on the floor of a pool.
+   Which sections get it depends on the background option (<html data-bg>, set from ?bg= while we compare options):
+   - two (default): the blue brand band (the surface) and How it works (the deep water)
+   - sunlit: every section from the band to the quote form, each tuned to its colour: pale light on the blues, cool
+     light over a deeper ice tone on the light sections, warm shallow-water light on the sand ones
+   - still: the same as sunlit, frozen (no animation)
+   - glow: like two; the other sections get static light and grain in CSS instead
    Each section has its own canvas (CSS: "the water" in index.html), so the ripples are part of the section: they
-   scroll with it at the same speed, and on wide screens they stay still behind the pinned How it works panel. They
-   fade in and out inside the section, so they never end in a line at its edge.
-   Drawn at a fraction of the screen's resolution and scaled up (the ripples are soft, so nobody sees the
-   difference). Costs: a canvas draws only while its section is on screen and the tab is visible, and drops its
-   resolution if frames run slow (Intel UHD). Reduced motion: still ripples. No WebGL: the sections are simply their
-   colours, as before. */
+   scroll with it, never slide behind it, and on wide screens stay still behind the pinned How it works panel. They
+   fade in and out inside the section, so a section's edge is always its plain colour (no lines between sections).
+   Costs, for an Intel UHD laptop: a canvas and its WebGL context exist only while its section is within a screen of
+   the view (released after, so the page never holds more than a few contexts next to the 3D and the map); only the
+   rows near the screen are drawn; drawn at a fraction of the CSS resolution, lowered if frames run slow; nothing
+   runs in a hidden tab. Reduced motion: still ripples. No WebGL: the plain section colours, as before. */
 (() => {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const MODE = document.documentElement.dataset.bg || 'two'
+  const ANIMATE = !RM && MODE !== 'still'
+  const ALL = MODE === 'sunlit' || MODE === 'still'
+
   const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
-  // caustics: the light pattern on the floor of a pool, after Dave Hoskins' tileable water caustic (4 passes)
+  // caustics after Dave Hoskins' tileable water caustic (4 passes)
   const FS = `precision mediump float;
-uniform vec2 uRes,uSec;uniform float uScale,uTime,uFadeIn,uFadeOut,uSeed,uAlpha;
+uniform vec2 uRes,uSec;uniform float uScale,uTime,uFadeIn,uFadeOut,uSeed,uBaseA,uLineA;uniform vec3 uShade,uLight;
 float caustic(vec2 uv,float t){
   vec2 p=mod(uv*6.28318,6.28318)-250.;vec2 i=p;float c=1.,k=.005;
   for(int n=0;n<4;n++){float tt=t*(1.-(3.5/float(n+1)));
@@ -23,81 +31,136 @@ float caustic(vec2 uv,float t){
 }
 void main(){
   vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uScale; /* css px from the canvas's top left */
-  /* uSec: the section's top and bottom in the same coordinates; fade in after its top, out before its bottom */
+  /* uSec: where the water starts and ends, in the same coordinates; it fades in after the start, out before the end */
   float s=smoothstep(uSec.x,uSec.x+uFadeIn,px.y)*(1.-smoothstep(uSec.y-uFadeOut,uSec.y,px.y));
   if(s<=0.){gl_FragColor=vec4(0.);return;}
   vec2 uv=px/460.+vec2(uSeed,0.);
   float t=uTime+uSeed*9.;
   float c=clamp(caustic(uv,t),0.,1.)*.8+clamp(caustic(uv*1.9+vec2(.37,.11),t*1.3),0.,1.)*.25;
-  float a=clamp(c,0.,1.)*s*uAlpha;
-  gl_FragColor=vec4(vec3(.85,.93,1.)*a,a);
+  /* a soft deeper tone (the water), then the light lines over it */
+  float a1=uBaseA*s*(.82+.18*sin(uv.x*2.1+uv.y*1.3+t*.4)),a2=clamp(c,0.,1.)*uLineA*s;
+  gl_FragColor=vec4(uLight*a2+uShade*a1*(1.-a2),a2+a1*(1.-a2));
 }`
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
+  const PALE = { light: hex('#D9EDFF'), shade: [0, 0, 0], baseA: 0 }
+  const ICE = { light: hex('#FFFFFF'), shade: hex('#CFE0F2'), baseA: .55, lineA: .75 }
+  const SAND = { light: hex('#FFFDF8'), shade: hex('#EEDBC6'), baseA: .55, lineA: .8 }
+  // per section: where the water may start and end (px in from the section's edges, clear of the navy blends) and how
+  // it looks; fadeOut can depend on the section's height
+  const SECTIONS = [
+    ['main > .band', { ...PALE, lineA: .2, fadeIn: 160, fadeOut: h => h * .55, seed: 0 }, true],
+    ['main > .range', { ...ICE, fadeIn: 240, fadeOut: 300, cutB: 160, seed: .21 }],
+    ['#how', { ...PALE, lineA: .16, fadeIn: 280, fadeOut: 280, seed: .53 }, true],
+    ['main > .sol', { ...ICE, fadeIn: 240, fadeOut: 260, cutT: 140, seed: .87 }],
+    ['#clients', { ...ICE, fadeIn: 200, fadeOut: 240, seed: .34 }],
+    ['#service', { ...SAND, fadeIn: 260, fadeOut: 220, seed: .65 }],
+    ['#branches', { ...SAND, fadeIn: 200, fadeOut: 240, seed: .12 }],
+    ['#blog', { ...SAND, fadeIn: 200, fadeOut: 240, seed: .44 }],
+    ['#quote', { ...SAND, fadeIn: 200, fadeOut: 260, seed: .76 }],
+  ]
+
   const STEPS = [.5, .38, .28]
+  let step = matchMedia('(max-width:760px)').matches ? 1 : 0
   const t0 = performance.now()
+  const live = new Set()
+  let vh = innerHeight
 
-  const water = (section, { fadeIn, fadeOut, seed, alpha }) => {
-    const cv = document.createElement('canvas')
-    cv.className = 'water'
-    cv.setAttribute('aria-hidden', 'true')
-    const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' })
-    if (!gl) return
-    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s }
-    const pr = gl.createProgram()
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr)
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return
-    section.prepend(cv)
-    gl.useProgram(pr)
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
-    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
-    const U = {}; for (const n of ['uRes', 'uSec', 'uScale', 'uTime', 'uFadeIn', 'uFadeOut', 'uSeed', 'uAlpha']) U[n] = gl.getUniformLocation(pr, n)
-    gl.uniform1f(U.uFadeIn, fadeIn); gl.uniform1f(U.uSeed, seed); gl.uniform1f(U.uAlpha, alpha)
-
-    // resolution: a share of a CSS pixel, lowered when frames run slow
-    let step = matchMedia('(max-width:760px)').matches ? 1 : 0, scale = 0, cw = 0, sticky = false
-    const size = () => {
-      cw = cv.clientWidth
-      const s = STEPS[step], w = Math.max(1, Math.round(cw * s)), h = Math.max(1, Math.round(cv.clientHeight * s))
-      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h) }
-      scale = w / Math.max(1, cw)
-      sticky = getComputedStyle(cv).position === 'sticky'
-      gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uScale, scale)
-      gl.uniform1f(U.uFadeOut, typeof fadeOut === 'function' ? fadeOut(section.offsetHeight) : fadeOut)
+  const make = (section, o) => {
+    const w = { section, o, cv: null, gl: null, U: {}, scale: 0, sticky: false }
+    w.build = () => {
+      const cv = document.createElement('canvas')
+      cv.className = 'water'
+      cv.setAttribute('aria-hidden', 'true')
+      // preserveDrawingBuffer: only the rows near the screen are redrawn; the rest keep their last frame
+      const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true, powerPreference: 'low-power' })
+      if (!gl) return false
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s }
+      const pr = gl.createProgram()
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr)
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false
+      section.prepend(cv)
+      gl.useProgram(pr)
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+      const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+      for (const n of ['uRes', 'uSec', 'uScale', 'uTime', 'uFadeIn', 'uFadeOut', 'uSeed', 'uBaseA', 'uLineA', 'uShade', 'uLight']) w.U[n] = gl.getUniformLocation(pr, n)
+      gl.uniform1f(w.U.uFadeIn, o.fadeIn); gl.uniform1f(w.U.uSeed, o.seed); gl.uniform1f(w.U.uBaseA, o.baseA); gl.uniform1f(w.U.uLineA, o.lineA)
+      gl.uniform3fv(w.U.uShade, o.shade); gl.uniform3fv(w.U.uLight, o.light)
+      gl.enable(gl.SCISSOR_TEST)
+      w.cv = cv; w.gl = gl
+      w.size()
+      requestAnimationFrame(() => cv.classList.add('on'))
+      return true
     }
-
-    let raf = 0, on = false, slow = 0, lastT = 0
-    const draw = now => {
-      // a sticky canvas moves inside its section, so the fades follow the section's edges; an absolute canvas
-      // covers the section, so its edges are the canvas's own (no layout read needed)
-      if (sticky) { const c = cv.getBoundingClientRect(), r = section.getBoundingClientRect(); gl.uniform2f(U.uSec, r.top - c.top, r.bottom - c.top) }
-      else gl.uniform2f(U.uSec, 0, cv.clientHeight)
-      gl.uniform1f(U.uTime, RM ? 7 : (now - t0) / 1000 * .32)
+    w.size = () => {
+      const { cv, gl } = w; if (!cv) return
+      const cw = cv.clientWidth, ch = cv.clientHeight, s = STEPS[step]
+      const bw = Math.max(1, Math.round(cw * s)), bh = Math.max(1, Math.round(ch * s))
+      if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh }
+      w.scale = bw / Math.max(1, cw)
+      w.sticky = getComputedStyle(cv).position === 'sticky'
+      gl.viewport(0, 0, bw, bh)
+      gl.uniform2f(w.U.uRes, bw, bh); gl.uniform1f(w.U.uScale, w.scale)
+      gl.uniform1f(w.U.uFadeOut, typeof o.fadeOut === 'function' ? o.fadeOut(section.offsetHeight) : o.fadeOut)
+      w.full = true
+    }
+    w.drop = () => {
+      if (!w.cv) return
+      w.gl.getExtension('WEBGL_lose_context')?.loseContext()
+      w.cv.remove(); w.cv = w.gl = null
+    }
+    w.draw = now => {
+      const { cv, gl, U } = w
+      const c = cv.getBoundingClientRect()
+      // the water's start and end in canvas coordinates: a sticky canvas moves inside its section, so they follow it
+      const r = w.sticky ? section.getBoundingClientRect() : c
+      gl.uniform2f(U.uSec, r.top - c.top + (o.cutT || 0), r.bottom - c.top - (o.cutB || 0))
+      gl.uniform1f(U.uTime, ANIMATE ? (now - t0) / 1000 * .32 : 7)
+      // only the rows within half a screen of the view, unless the whole canvas needs a first paint
+      const y0 = w.full ? 0 : Math.max(0, -c.top - vh * .5), y1 = w.full ? c.height : Math.min(c.height, vh * 1.5 - c.top)
+      w.full = false
+      if (y1 <= y0) return
+      const s = w.scale
+      gl.scissor(0, Math.floor((c.height - y1) * s), cv.width, Math.ceil((y1 - y0) * s) + 1)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
-    const loop = now => {
-      raf = 0
-      if (!on || document.hidden) { lastT = 0; return }
-      draw(now)
-      if (lastT) {
-        // frame governor: a run of slow frames drops the resolution one step
-        slow = now - lastT > 24 ? slow + 1 : Math.max(0, slow - 1)
-        if (slow > 40 && step < STEPS.length - 1) { step++; slow = 0; size() }
-      }
-      lastT = now
-      if (!RM) raf = requestAnimationFrame(loop)
-    }
-    const kick = () => { if (on && !raf && !document.hidden) raf = requestAnimationFrame(loop) }
-
-    size()
-    new ResizeObserver(() => { size(); kick() }).observe(cv)
-    new IntersectionObserver(([e]) => { on = e.isIntersecting; cv.classList.toggle('on', on); kick() }).observe(section)
-    document.addEventListener('visibilitychange', kick)
-    // reduced motion: still ripples, but a sticky canvas's fades follow the scroll
-    if (RM && sticky) addEventListener('scroll', kick, { passive: true })
+    return w
   }
 
-  const band = document.querySelector('main > .band'), deep = document.getElementById('how')
-  // the band turns from blue to pale ice in its lower half, where pale ripples would not show: they fade out over it
-  if (band) water(band, { fadeIn: 160, fadeOut: h => h * .55, seed: 0, alpha: .2 })
-  if (deep) water(deep, { fadeIn: 280, fadeOut: 280, seed: .53, alpha: .16 })
+  let raf = 0, slow = 0, lastT = 0
+  const loop = now => {
+    raf = 0
+    if (document.hidden || !live.size) { lastT = 0; return }
+    for (const w of live) if (w.cv) w.draw(now)
+    if (ANIMATE) {
+      if (lastT) {
+        // frame governor: a run of slow frames drops the resolution one step, for every canvas
+        slow = now - lastT > 24 ? slow + 1 : Math.max(0, slow - 1)
+        if (slow > 40 && step < STEPS.length - 1) { step++; slow = 0; for (const w of live) w.size() }
+      }
+      lastT = now
+      raf = requestAnimationFrame(loop)
+    }
+  }
+  const kick = () => { if (!raf && !document.hidden && live.size) raf = requestAnimationFrame(loop) }
+
+  // build a section's canvas when it comes within a screen of the view, release it when it moves further away
+  const io = new IntersectionObserver(es => {
+    for (const e of es) {
+      const w = e.target._water
+      if (e.isIntersecting) { if (!w.cv && w.build()) live.add(w) } else { live.delete(w); w.drop() }
+    }
+    kick()
+  }, { rootMargin: '100% 0px' })
+  for (const [sel, o, always] of SECTIONS) {
+    const el = document.querySelector(sel)
+    if (!el || !(always || ALL)) continue
+    el._water = make(el, o)
+    io.observe(el)
+  }
+  addEventListener('resize', () => { vh = innerHeight; for (const w of live) w.size(); kick() })
+  new ResizeObserver(() => { for (const w of live) w.size(); kick() }).observe(document.getElementById('main'))
+  document.addEventListener('visibilitychange', kick)
+  // without animation the loop doesn't run, so scrolling draws the newly reached rows (and moves sticky fades)
+  if (!ANIMATE) addEventListener('scroll', kick, { passive: true })
 })()
