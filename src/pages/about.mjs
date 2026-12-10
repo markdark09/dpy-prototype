@@ -166,9 +166,10 @@ export default {
     <div class="join" data-r><div><b>Grow with us</b><p>We see our people as our most valuable asset. We're hiring in Manila and Cebu.</p></div><a class="btn" href="${R}careers">See open roles ${I.arr}</a></div>
   </div>
 </section>`,
-  // the timeline lights up once, when most of it is in view (CSS: "timeline"); reduced motion shows it lit at once
+  // the timeline lights up once, when its top reaches the upper two thirds of the screen (by position, not by how much
+  // of it shows: on phones it is taller than the screen); reduced motion shows it lit at once (CSS: "timeline")
   js: `
 const tl = $('.tl')
-if (tl) { if (RM) tl.classList.add('lit'); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { tl.classList.add('lit'); o.disconnect() } }, { threshold: .45 }).observe(tl) }
+if (tl) { if (RM) tl.classList.add('lit'); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { tl.classList.add('lit'); o.disconnect() } }, { rootMargin: '0px 0px -35% 0px' }).observe(tl) }
 `,
 }

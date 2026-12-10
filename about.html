@@ -679,7 +679,7 @@ button.busy{cursor:progress;opacity:.85}
 addEventListener('DOMContentLoaded', () => { // after site.js (deferred), so window.DPY is ready
 const { $, $$, RM, go, quote } = DPY
 const tl = $('.tl')
-if (tl) { if (RM) tl.classList.add('lit'); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { tl.classList.add('lit'); o.disconnect() } }, { threshold: .45 }).observe(tl) }
+if (tl) { if (RM) tl.classList.add('lit'); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { tl.classList.add('lit'); o.disconnect() } }, { rootMargin: '0px 0px -35% 0px' }).observe(tl) }
 })
 </script>
 </body>
