@@ -1,4 +1,4 @@
-import { BRANCHES, PRODUCTS, SITE, crumbsHtml, I, MSGR, img, prodImg, BRMAP, BRMAP_CSS } from '../../tools/lib.mjs'
+import { BRANCHES, PRODUCTS, SITE, crumbsHtml, I, MSGR, img, prodImg, BRMAP, BRMAP_CSS, attachHtml } from '../../tools/lib.mjs'
 import { ORG, ORG_REF, BRANCHES_LD } from '../org.mjs'
 
 const INTEREST = [['instant', 'Instant'], ['storage', 'Storage'], ['heatpump', 'Heat pump'], ['solar', 'Solar'], ['tank', 'Tanks & pumps'], ['unsure', 'Not sure yet']]
@@ -106,6 +106,7 @@ ${BRMAP_CSS}
         <div><label for="qB">Nearest branch</label><select id="qB" name="branch">${BRANCHES.map(b => `<option>${b.n}</option>`).join('')}<option>Other area</option></select></div>
         <div><label for="qS">Number of showers / bathrooms</label><input id="qS" name="showers" inputmode="numeric" placeholder="e.g. 3"></div>
         <div class="full"><label for="qM">Anything else?</label><textarea id="qM" name="msg" placeholder="Replacing an old heater? New building? Tell us a bit more."></textarea></div>
+        ${attachHtml('qA')}
         <label class="ok"><input type="checkbox" name="consent" required><span>I agree that DPY may contact me about my request and use these details as described in the <a href="${R}privacy">privacy notice</a>.</span></label>
         <div class="f-sub"><small>Sent to our sales team at sales@dpymi.com.ph. We never sell your details or send spam.</small><button class="btn red" type="submit">Request my free quote ${I.arr}</button></div>
         <div class="f-done" role="status"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><h3>Thank you<span class="who"></span>!</h3><p>Your email app has opened with your request. Just press send, and our team will call you to arrange your free site visit.</p><button class="btn ghost again" type="button">Edit my request</button></div>

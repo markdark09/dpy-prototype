@@ -25,6 +25,7 @@ fill('nav', nav({ home: true, nav: 'home' }, ''))
 fill('branchmap', BRMAP.split('\n').map(l => '      ' + l).join('\n'))
 fill('footer', foot('', { noCta: true }))
 fill('ask', ASK)
+{ const { attachHtml } = await import(pathToFileURL(path.join(ROOT, 'tools/lib.mjs')).href); fill('attach', '        ' + attachHtml('qA')) }
 // How it works: the ROTEX Sanicube's steps, the same words as on its product page
 { const { howto } = await import(pathToFileURL(path.join(ROOT, 'src/howto.mjs')).href)
   const { PRODUCTS } = await import(pathToFileURL(path.join(ROOT, 'src/products.mjs')).href)
@@ -36,7 +37,7 @@ const BLOG_CSS = CARD_CSS + `.blg{padding:10px 0 110px;background:#FBF3EC}
 .blg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:980px){.blg{padding-bottom:72px}.blg-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.blg-grid .bc:nth-child(3){display:none}}
 @media (max-width:640px){.blg-grid{grid-template-columns:minmax(0,1fr)}.blg-grid .bc:nth-child(3){display:flex}}
-@media (max-width:560px){.blg-grid{display:flex;gap:14px;margin:0 calc(var(--g) * -1);padding:4px var(--g) 18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);scrollbar-width:none;overscroll-behavior-x:contain}.blg-grid::-webkit-scrollbar{display:none}.blg-grid > .bc{flex:0 0 84%;scroll-snap-align:start}} /* phones: the three latest articles in one swipe row, with dots (index.html) */`
+@media (max-width:560px){.blg-grid{display:flex;gap:14px;margin:0 calc(var(--g) * -1) -12px;padding:4px var(--g) 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);scrollbar-width:none;overscroll-behavior-x:contain}.blg-grid::-webkit-scrollbar{display:none}.blg-grid > .bc{flex:0 0 84%;scroll-snap-align:start}} /* phones: the three latest articles in one swipe row, with dots (index.html) */`
 fill('blog', `<section class="blg" id="blog" aria-labelledby="blgt">
   <div class="wrap">
     <div class="sec-head"><div><span class="kick">From our blog</span><h2 class="thin h2" id="blgt">Hot Water Guides<br>&amp; News</h2></div><a class="link" href="blog">All articles <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
@@ -47,7 +48,7 @@ fill('blog', `<section class="blg" id="blog" aria-labelledby="blgt">
 home = home.replace(/<link rel="stylesheet" href="assets\/css\/base\.css\?v=\w+">[^\n]*\n|<style id="base-css">[\s\S]*?<\/style>\n/, () => `<style id="base-css">\n${inlineCss('', ['assets/css/base.css'])}\n</style>\n`)
 // the branch map's styles, shared with the Contact page
 home = home.replace(/(<style id="base-css">[\s\S]*?<\/style>\n)(?:<style id="br-css">[\s\S]*?<\/style>\n)?(?:<style id="blog-css">[\s\S]*?<\/style>\n)?/, (m, a) => a + `<style id="br-css">\n${BRMAP_CSS}\n</style>\n<style id="blog-css">\n${BLOG_CSS}\n</style>\n`)
-for (const f of ['assets/js/site.js', 'assets/js/ask.js', 'assets/js/branches.js', 'assets/js/rotex-3d.js']) home = home.replace(new RegExp(`${f.replace(/\./g, '\\.')}\\?v=\\w+`), `${f}?v=${ver(f)}`)
+for (const f of ['assets/js/site.js', 'assets/js/ask.js', 'assets/js/branches.js', 'assets/js/rotex-3d.js', 'assets/js/water.js']) home = home.replace(new RegExp(`${f.replace(/\./g, '\\.')}\\?v=\\w+`), `${f}?v=${ver(f)}`)
 fs.writeFileSync(H, home)
 console.log('homepage: header, footer and versions updated')
 

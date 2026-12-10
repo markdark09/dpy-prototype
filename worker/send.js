@@ -11,16 +11,24 @@
                      Defaults to Resend's test sender, which only delivers to the Resend account's own address.
    Optional: a KV namespace bound as RATE_LIMIT caps each visitor at 5 requests per 10 minutes.
 
+   Quote requests may carry up to 3 files (plans, photos of the site or the old heater, specs): PDF, photos, Word or
+   Excel, 5 MB in all, each checked by its first bytes as well as its name.
+
    The recipient is chosen here from the request kind, never taken from the browser, so this can't be used to mail anyone else. */
 
 const KINDS = {
-  quote: { to: 'QUOTE_TO', subject: 'Free quote request', label: 'New quote request', reply: 'Call within one business day to arrange the free site visit.' },
+  quote: { to: 'QUOTE_TO', subject: 'Free quote request', label: 'New quote request', reply: 'Call within one business day to arrange the free site visit.', files: true },
   service: { to: 'SERVICE_TO', subject: 'Service request', label: 'New service request', reply: 'Call within one business day to confirm the visit.' },
   careers: { to: 'CAREERS_TO', subject: 'Job application', label: 'New job application', reply: 'The CV is attached. Reply to the applicant by email or call them.', email: true, cv: true },
 }
 // a CV: PDF or Word, up to 5 MB, checked by its first bytes as well as its name
 const CV_MAX = 5 * 1024 * 1024
-const CV_TYPES = { pdf: [0x25, 0x50, 0x44, 0x46], docx: [0x50, 0x4B, 0x03, 0x04], doc: [0xD0, 0xCF, 0x11, 0xE0] }
+// each type's first bytes (at an offset for HEIC, the iPhone photo format)
+const PDF = [0, [0x25, 0x50, 0x44, 0x46]], ZIP = [0, [0x50, 0x4B, 0x03, 0x04]], OLE = [0, [0xD0, 0xCF, 0x11, 0xE0]]
+const CV_TYPES = { pdf: PDF, docx: ZIP, doc: OLE }
+// a quote's files: up to 3, 5 MB in all
+const FILES_MAX = 3, FILES_BYTES = 5 * 1024 * 1024
+const FILE_TYPES = { pdf: PDF, jpg: [0, [0xFF, 0xD8, 0xFF]], jpeg: [0, [0xFF, 0xD8, 0xFF]], png: [0, [0x89, 0x50, 0x4E, 0x47]], heic: [4, [0x66, 0x74, 0x79, 0x70]], heif: [4, [0x66, 0x74, 0x79, 0x70]], docx: ZIP, doc: OLE, xlsx: ZIP, xls: OLE }
 const DEFAULT_FROM = 'DPY Website <onboarding@resend.dev>'
 const FROM_RE = /^(?:[^<>]*<\s*[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+\s*>|[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+)$/
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -37,7 +45,8 @@ export async function send(request, env) {
   try { if (!origin || new URL(origin).host !== new URL(request.url).host) return json({ error: 'Forbidden' }, 403) } catch { return json({ error: 'Forbidden' }, 403) }
 
   // a CV in base64 is about 7 MB at most; anything much bigger isn't from our form
-  if (Number(request.headers.get('Content-Length') || 0) > 8 * 1024 * 1024) return json({ error: 'That file is too large. Please send a CV under 5 MB.', field: 'cv' }, 413)
+  // (and 5 MB of a quote's files likewise)
+  const tooBig = Number(request.headers.get('Content-Length') || 0) > 8 * 1024 * 1024
   let body
   try { body = await request.json() } catch { return json({ error: 'Bad request' }, 400) }
 
@@ -46,6 +55,7 @@ export async function send(request, env) {
 
   const kind = KINDS[body?.kind]
   if (!kind) return json({ error: 'Bad request' }, 400)
+  if (tooBig) return kind.cv ? json({ error: 'That file is too large. Please send a CV under 5 MB.', field: 'cv' }, 413) : json({ error: 'Those files are too large. Please send up to 5 MB in all.', field: 'files' }, 413)
   const name = str(body.name, LIMITS.name), phone = str(body.phone, LIMITS.phone), email = str(body.email, LIMITS.email)
   if (!name) return json({ error: 'Please enter your name.', field: 'fullname' }, 400)
   if (!PHONE_RE.test(phone)) return json({ error: 'Please enter a mobile number we can call.', field: 'phone' }, 400)
@@ -53,6 +63,8 @@ export async function send(request, env) {
   if (email && !EMAIL_RE.test(email)) return json({ error: 'Please check your email address.', field: 'email' }, 400)
   let cv = null
   if (kind.cv) { cv = readCv(body.cv); if (cv.error) return json({ error: cv.error, field: 'cv' }, 400) }
+  let files = []
+  if (kind.files && body.files != null) { files = readFiles(body.files); if (files.error) return json({ error: files.error, field: 'files' }, 400) }
   if (body.consent !== true) return json({ error: 'Please agree to the privacy notice.', field: 'consent' }, 400)
   const fields = (Array.isArray(body.fields) ? body.fields : []).slice(0, LIMITS.fields)
     .filter(f => Array.isArray(f) && f.length === 2)
@@ -71,15 +83,16 @@ export async function send(request, env) {
   const sentAt = new Date().toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Manila' })
   const subject = `${kind.subject}: ${name}`
   const text = [`${kind.label} from the DPY website`, '', `Name: ${name}`, `Mobile: ${phone}`, `Email: ${email || 'not given'}`,
-    ...fields.map(([k, v]) => `${k}: ${v}`), ...(cv ? [`CV: ${cv.filename} (attached)`] : []), '', `Sent ${sentAt} (Manila time)`].join('\n')
-  const rows = cv ? [...fields, ['CV', `${cv.filename} (attached)`]] : fields
+    ...fields.map(([k, v]) => `${k}: ${v}`), ...(cv ? [`CV: ${cv.filename} (attached)`] : []), ...(files.length ? [`Files: ${files.map(f => f.filename).join(', ')} (attached)`] : []), '', `Sent ${sentAt} (Manila time)`].join('\n')
+  const rows = [...fields, ...(cv ? [['CV', `${cv.filename} (attached)`]] : []), ...(files.length ? [['Files', `${files.map(f => f.filename).join(', ')} (attached)`]] : [])]
+  const attachments = [...(cv ? [cv] : []), ...files].map(({ filename, content }) => ({ filename, content }))
 
   let res
   try {
     res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from, to: [to], ...(email ? { reply_to: email } : {}), subject, text, html: renderEmail({ kind, name, phone, email, fields: rows, sentAt }), ...(cv ? { attachments: [{ filename: cv.filename, content: cv.content }] } : {}) }),
+      body: JSON.stringify({ from, to: [to], ...(email ? { reply_to: email } : {}), subject, text, html: renderEmail({ kind, name, phone, email, fields: rows, sentAt }), ...(attachments.length ? { attachments } : {}) }),
     })
   } catch (e) {
     console.error('Resend unreachable', String(e)); return json({ error: SEND_FAIL, fallback: true }, 502)
@@ -93,20 +106,52 @@ export async function send(request, env) {
 
 export const str = (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : ''
 
-// { name, data: base64 } from the browser -> { filename, content } for Resend, or { error }
-export function readCv(cv) {
-  if (!cv || typeof cv.data !== 'string' || !cv.data) return { error: 'Please attach your CV (PDF or Word).' }
-  const ext = (String(cv.name || '').toLowerCase().match(/\.(pdf|docx?)$/) || [])[1]
-  if (!ext) return { error: 'Please attach your CV as a PDF or Word file.' }
-  const data = cv.data.replace(/^data:[^,]*,/, '').replace(/\s/g, '')
-  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(data)) return { error: 'We couldn\'t read that file. Please try another copy of your CV.' }
-  if (Math.floor(data.length * 3 / 4) > CV_MAX) return { error: 'That file is too large. Please send a CV under 5 MB.' }
+// one file { name, data: base64 } from the browser -> { filename, content, bytes } for Resend, or { error }. The
+// extension must be one of `types` and the file's first bytes must match it; the messages name what is being sent.
+function readFile(f, types, max, M) {
+  if (!f || typeof f.data !== 'string' || !f.data) return { error: M.missing }
+  const ext = (String(f.name || '').toLowerCase().match(/\.([a-z]+)$/) || [])[1]
+  if (!ext || !types[ext]) return { error: M.type }
+  const data = f.data.replace(/^data:[^,]*,/, '').replace(/\s/g, '')
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(data)) return { error: M.unreadable }
+  const bytes = Math.floor(data.length * 3 / 4) - (data.endsWith('==') ? 2 : data.endsWith('=') ? 1 : 0)
+  if (bytes > max) return { error: M.big }
   let head
-  try { head = [...atob(data.slice(0, 12))].map(c => c.charCodeAt(0)) } catch { return { error: 'We couldn\'t read that file. Please try another copy of your CV.' } }
-  if (!CV_TYPES[ext].every((b, i) => head[i] === b)) return { error: 'That file doesn\'t look like a PDF or Word document. Please check it and try again.' }
+  try { head = [...atob(data.slice(0, 16))].map(c => c.charCodeAt(0)) } catch { return { error: M.unreadable } }
+  const [at, sig] = types[ext]
+  if (!sig.every((b, i) => head[at + i] === b)) return { error: M.fake }
   // a safe name: letters, numbers, spaces, dots, dashes; always ending in its real type
-  const base = String(cv.name).replace(/\.(pdf|docx?)$/i, '').replace(/[^\w .-]+/g, ' ').replace(/\.{2,}/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.-]+/, '').trim().slice(0, 80) || 'CV'
-  return { filename: `${base}.${ext}`, content: data }
+  const base = String(f.name).replace(/\.[a-z]+$/i, '').replace(/[^\w .-]+/g, ' ').replace(/\.{2,}/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.-]+/, '').trim().slice(0, 80) || M.fallback
+  return { filename: `${base}.${ext}`, content: data, bytes }
+}
+
+export function readCv(cv) {
+  return readFile(cv, CV_TYPES, CV_MAX, {
+    missing: 'Please attach your CV (PDF or Word).', type: 'Please attach your CV as a PDF or Word file.',
+    unreadable: 'We couldn\'t read that file. Please try another copy of your CV.', big: 'That file is too large. Please send a CV under 5 MB.',
+    fake: 'That file doesn\'t look like a PDF or Word document. Please check it and try again.', fallback: 'CV',
+  })
+}
+
+// a quote's files: [] when none, the files, or { error } naming the file at fault
+export function readFiles(list) {
+  if (!Array.isArray(list)) return { error: 'We couldn\'t read those files. Please try again.' }
+  if (list.length > FILES_MAX) return { error: `Please attach up to ${FILES_MAX} files.` }
+  const out = []
+  let total = 0
+  for (const f of list) {
+    const n = String(f?.name || 'a file').slice(0, 80)
+    const one = readFile(f, FILE_TYPES, FILES_BYTES, {
+      missing: `We couldn't read ${n}. Please attach it again.`, type: `${n}: please attach a PDF, a photo (JPG, PNG or HEIC), or a Word or Excel file.`,
+      unreadable: `We couldn't read ${n}. Please attach it again.`, big: 'Those files are too large. Please send up to 5 MB in all.',
+      fake: `${n} doesn't look like the kind of file its name says. Please check it and try again.`, fallback: 'File',
+    })
+    if (one.error) return one
+    total += one.bytes
+    if (total > FILES_BYTES) return { error: 'Those files are too large. Please send up to 5 MB in all.' }
+    out.push(one)
+  }
+  return out
 }
 
 async function limited(env, ip) {

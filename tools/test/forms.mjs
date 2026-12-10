@@ -52,6 +52,34 @@ for (const [url, f] of FORMS) {
     await q.close()
   }
 }
+// quote requests can carry files (homepage and Contact): the chosen files are listed, one can be removed, a wrong type
+// is refused on the spot, and the rest travel with the request; the email-app fallback asks for them
+for (const [url, f] of FORMS.filter(([u]) => u === '/' || u === '/contact')) {
+  for (const mode of ['sent', 'mail']) {
+    const q = await phone.newPage(); const errs = []; q.on('pageerror', e => errs.push(e.message))
+    let body = null
+    await q.route('**/api/send', r => { body = JSON.parse(r.request().postData()); return r.fulfill({ status: mode === 'sent' ? 200 : 503, contentType: 'application/json', body: mode === 'sent' ? '{"ok":true}' : '{"fallback":true}' }) })
+    await q.goto(BASE + url, { waitUntil: 'load' })
+    await q.evaluate(() => { const send = window.DPY.send; window.DPY.send = async o => { window.__mail = o.mailto; o.mailto = 'javascript:void(0)'; return send(o) } })
+    const input = '[data-attach] input[type=file]'
+    await q.setInputFiles(input, [{ name: 'plan.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7 plan') }, { name: 'site.jpg', mimeType: 'image/jpeg', buffer: Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1]) }, { name: 'extra.png', mimeType: 'image/png', buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47, 1]) }])
+    const listed = await q.$$eval('.att-list .nm', l => l.map(x => x.textContent))
+    await q.click('.att-list li:nth-child(3) button')
+    await q.setInputFiles(input, [{ name: 'virus.exe', mimeType: 'application/octet-stream', buffer: Buffer.from('MZ') }])
+    const refused = await q.evaluate(() => ({ err: document.querySelector('form .f-err')?.textContent || '', n: document.querySelectorAll('.att-list li').length }))
+    await q.fill(`#${f}N`, 'Test Person'); await q.fill(`#${f}P`, '0917 123 4567')
+    await q.evaluate(() => { document.querySelector('form input[name=consent]').checked = true })
+    await q.evaluate(sel => document.querySelector(sel).scrollIntoView({ block: 'end' }), SUB)
+    // reading the files takes a moment: wait for the thank-you, not a fixed time
+    await q.locator(SUB).click(); await q.waitForSelector('.f-done.on, .qt-done.on', { timeout: 8000 }).catch(() => {})
+    const r = await q.evaluate(() => ({ mail: decodeURIComponent(window.__mail || ''), left: document.querySelectorAll('.att-list li').length }))
+    const names = (body?.files || []).map(x => x.name).join(',')
+    check(`${url} quote files: listed, removable, a program refused`, listed.length === 3 && refused.n === 2 && /virus\.exe: please attach/.test(refused.err), { listed, refused })
+    check(`${url} quote files ${mode === 'sent' ? 'are sent with the request, then cleared' : 'are asked for in the fallback email'}`,
+      names === 'plan.pdf,site.jpg' && body.files.every(x => x.data) && !errs.length && (mode === 'sent' ? r.left === 0 : /attach your files to this email before sending: plan\.pdf, site\.jpg/.test(r.mail)), { names, left: r.left, errs })
+    await q.close()
+  }
+}
 // Service: the earliest preferred day is tomorrow in the visitor's own date, and the field keeps its height
 {
   const p = await open(phone, '/service')

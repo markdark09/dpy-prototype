@@ -12,11 +12,21 @@ const b = await chromium.launch()
 const products = fs.readdirSync(path.join(ROOT, 'products')).filter(f => f.endsWith('.html')).map(f => '/products/' + f.replace(/\.html$/, ''))
 const desk = await b.newContext(DESKTOP)
 
-{
-  const p = await open(desk, '/business')
-  const c = await p.evaluate(() => getComputedStyle(document.querySelector('.nav-tel')).color)
-  check('For Business: header number is white over the photo', c === 'rgb(255, 255, 255)', c)
+// the header over a photo: the white logo until the header turns solid; no phone number (visitors go to the quote
+// form or Contact), and the quote button stays on phones
+for (const path of ['/business', '/careers']) {
+  const p = await open(desk, path)
+  const logo = await p.evaluate(() => getComputedStyle(document.querySelector('.nav .brand img')).content)
+  check(`${path}: white logo over the photo`, logo.includes('dpy-logo-white'), logo)
   await p.close()
+}
+{
+  const phone = await b.newContext(PHONE)
+  const p = await open(phone, '/')
+  const r = await p.evaluate(() => { const q = document.querySelector('.nav .btn.qt').getBoundingClientRect(); return { tel: !!document.querySelector('.nav a[href^="tel:"]'), quote: q.width > 0 && q.right <= innerWidth } })
+  check('header: no phone number', !r.tel)
+  check('phone header: the quote button shows and fits', r.quote, JSON.stringify(r))
+  await phone.close()
 }
 
 // rows of benefit cards: every row's cards together span the grid's full width
