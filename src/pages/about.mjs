@@ -69,46 +69,53 @@ export default {
 .co ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .co li{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:#F4F7FA}
 .co .link{margin-top:auto;align-self:flex-start}
-/* mission & values */
-.tagline-big{margin:-22px 0 40px;font-size:clamp(20px,2.2vw,26px);font-weight:300;letter-spacing:-.02em;color:#CFE0F2}
-.tagline-big b{font-weight:600;color:#fff}
-.mv{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:56px}
-.mv article{display:flex;flex-direction:column;gap:22px;padding:30px;border-radius:24px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.mv header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1)}
-.mv header b{font-size:19px;font-weight:600;letter-spacing:-.02em;color:#fff}
-.mv header span{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7CC0FF}
-.mv article.g header span{color:#FF9A8F}
-.mv h3{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7CC0FF}
-.mv .vis p{font-size:clamp(19px,1.55vw,22px);font-weight:300;line-height:1.5;letter-spacing:-.01em;color:#fff}
-.mv .mis > p{font-size:15px;color:#B4C3D4}
-.mv ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
-.mv li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);font-size:14.5px;line-height:1.55;color:#E3ECF6}
-.mv li svg{width:26px;height:26px;padding:5px;border-radius:50%;background:rgba(124,192,255,.14);color:#7CC0FF}
-.mv article.g li svg{background:rgba(255,154,143,.14);color:#FF9A8F}
-.mv article.g h3{color:#FF9A8F}
-.mv p{margin:0;font-size:15.5px;line-height:1.65;color:#E3ECF6}
-.prize{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.prize div{padding:22px 18px;border-radius:22px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:background .4s}
-.prize div:hover{background:rgba(255,255,255,.08)}
-.prize em{display:block;font-style:normal;font-size:56px;font-weight:200;line-height:1;letter-spacing:-.04em;background:linear-gradient(180deg,#fff,#5FA8EC);-webkit-background-clip:text;background-clip:text;color:transparent}
-.prize b{display:block;margin:10px 0 4px;font-size:15px;font-weight:600}
-.prize span{font-size:14px;color:#9DB0C6;line-height:1.5}
-/* the close: the award and careers side by side, equal height */
-.close{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.award{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:32px;border-radius:28px;background:linear-gradient(150deg,#FFF6DF,#FFFFFF 70%);box-shadow:var(--card)}
-.yr{display:block;font-style:normal;font-size:clamp(44px,4vw,60px);font-weight:200;line-height:1;letter-spacing:-.04em;margin-bottom:10px;background:linear-gradient(180deg,#E2A93B,#9C6A12);-webkit-background-clip:text;background-clip:text;color:transparent}
-.join .yr{background:linear-gradient(180deg,#0D68C3,#013C80);-webkit-background-clip:text;background-clip:text}
-.award .medal{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#FFE9A8,#E2A93B 60%,#B97A16);box-shadow:0 10px 24px -10px rgba(185,122,22,.7)}
-.award .medal svg{width:34px;height:34px;color:#fff}
-.award b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
-.award p{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--mute)}
+/* mission & values: set in type, no boxes. Each company a column, divided by one hairline; its vision as a large light
+   statement, its mission as a paragraph (the client's own sentence). The values spell PRIZE across one row. */
+.tagline-big{margin:-22px 0 56px;max-width:30ch;font-size:clamp(24px,2.6vw,34px);font-weight:300;line-height:1.25;letter-spacing:-.025em;color:#9DB0C6}
+.tagline-big b{font-weight:500;color:#fff}
+.mv{display:grid;grid-template-columns:1fr 1fr;margin-bottom:88px;border-top:1px solid rgba(255,255,255,.12)}
+.mv article{display:flex;flex-direction:column;gap:28px;padding:36px 48px 8px 0}
+.mv article + article{padding:36px 0 8px 48px;border-left:1px solid rgba(255,255,255,.12)}
+.mv .co-name{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0;padding-bottom:22px;border-bottom:2px solid #5FA8EC}
+.mv article.g .co-name{border-bottom-color:#E3473B}
+.mv .co-name img{height:46px;width:auto}
+.mv .co-name .knock{filter:brightness(0) invert(1)} /* the Gratek logo is red and black: white on the navy */
+.mv .co-name small{font-size:14px;color:#8FA6C0;padding-bottom:4px}
+.mv h3{margin:0 0 10px;font-size:14px;font-weight:500;color:#8FA6C0}
+.mv .vis p{margin:0;font-size:clamp(21px,1.75vw,26px);font-weight:300;line-height:1.42;letter-spacing:-.015em;color:#fff}
+.mv .mis p{margin:0;max-width:60ch;font-size:15.5px;line-height:1.72;color:#B4C3D4}
+/* the values spell PRIZE across the page, cold to hot like the timeline above: one word, five meanings */
+.prize{display:grid;grid-template-columns:repeat(5,1fr);gap:0 24px}
+.prize div{--c:#5FA8EC}
+.prize div:nth-child(2){--c:#9DBBE0}.prize div:nth-child(3){--c:#F4B27A}.prize div:nth-child(4){--c:#F07A3C}.prize div:nth-child(5){--c:#E3262B}
+.prize em{display:block;font-style:normal;font-size:clamp(96px,13vw,200px);font-weight:200;line-height:.8;letter-spacing:-.05em;color:var(--c);padding-bottom:18px;border-bottom:2px solid var(--c)}
+.prize b{display:block;margin:18px 0 6px;font-size:16px;font-weight:600}
+.prize span{font-size:14px;color:#9DB0C6;line-height:1.55}
+/* the close. The award as a rating plate, the metal nameplate every water heater carries: brushed steel, four rivets,
+   engraved type. Careers over the team photo: real people. */
+.close{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.plate{position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:44px 48px;border-radius:14px;color:#2E3742;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,rgba(0,0,0,.02) 1px 3px),linear-gradient(160deg,#EEF1F4 0%,#CDD4DB 38%,#F3F5F7 55%,#C3CBD3 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.18),inset 0 0 0 1px rgba(0,0,0,.08),0 30px 60px -36px rgba(1,30,70,.55)}
+.plate::before{content:"";position:absolute;inset:12px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),inset 0 1px 0 1px rgba(255,255,255,.5);pointer-events:none}
+.plate i{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF,#AEB7C0 55%,#7D8791);box-shadow:0 1px 1px rgba(0,0,0,.3)}
+.plate i:nth-of-type(1){left:22px;top:22px}.plate i:nth-of-type(2){right:22px;top:22px}.plate i:nth-of-type(3){left:22px;bottom:22px}.plate i:nth-of-type(4){right:22px;bottom:22px}
+.plate small{font-size:12.5px;font-weight:700;color:#5A6573;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.plate b{display:block;max-width:22ch;font-size:clamp(20px,1.8vw,25px);font-weight:600;line-height:1.25;letter-spacing:-.01em;color:#232B35;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.plate .yr{margin:10px 0 0;font-size:clamp(54px,5vw,76px);font-weight:200;line-height:1;letter-spacing:-.04em;background:linear-gradient(180deg,#D9A33A,#8C5D0E);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+.plate p{margin:8px 0 0;max-width:46ch;font-size:13.5px;line-height:1.55;color:#4A5562}
+.join{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:16px;min-height:360px;padding:36px 40px;border-radius:28px;color:#fff;background:#0A1830;box-shadow:0 30px 60px -36px rgba(1,30,70,.6)}
+.join > img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:70% 40%;transition:transform 1.4s var(--ease)}
+.join:hover > img{transform:scale(1.04)}
+.join::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,24,48,.94) 0%,rgba(10,24,48,.7) 42%,rgba(10,24,48,.1) 80%)}
+.join b{display:block;font-size:clamp(26px,2.4vw,34px);font-weight:500;letter-spacing:-.025em}
+.join p{margin:8px 0 0;max-width:42ch;font-size:15px;line-height:1.55;color:#CFE0F2}
+.join .btn{background:#fff;color:var(--ink)}.join .btn:hover{background:#EAF2FA}
 .legit{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .legit span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600}
 .legit svg{width:14px;height:14px;color:#1E9E55}
-.join{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:22px;padding:32px;border-radius:28px;background:linear-gradient(150deg,#EAF2FA,#FFFFFF 70%);box-shadow:var(--card)}
-.join b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}
-.join p{margin:8px 0 0;color:var(--mute);font-size:14.5px;line-height:1.55;max-width:420px}
-@media (max-width:980px){.intro,.duo,.mv,.close{grid-template-columns:1fr}.intro{gap:16px}.tl{--rail:linear-gradient(180deg,var(--sky),#FF8A3D 62%,var(--red2));grid-template-columns:1fr;gap:0}.tl::before,.tl::after{left:7px;right:auto;top:8px;bottom:28px;width:2px;height:auto}.tl::after{transform-origin:50% 0}.js .tl::after{transform:scaleY(0)}.js .tl.lit::after{transform:none}.tl li{padding:0 0 34px 44px}.tl li::before{top:8px}.tl em{font-size:44px}.prize{grid-template-columns:1fr 1fr}.award{grid-template-columns:auto 1fr}.award .btn{grid-column:1/-1;justify-self:start}}
+@media (max-width:980px){.mv article,.mv article + article{padding:32px 0 8px;border-left:0}.mv article + article{border-top:1px solid rgba(255,255,255,.12);margin-top:24px}.prize div:nth-child(odd){padding-left:0;border-left:0}.prize div:nth-child(even){padding-left:22px}}
+@media (max-width:980px){.intro,.duo,.mv,.close{grid-template-columns:1fr}.intro{gap:16px}.tl{--rail:linear-gradient(180deg,var(--sky),#FF8A3D 62%,var(--red2));grid-template-columns:1fr;gap:0}.tl::before,.tl::after{left:7px;right:auto;top:8px;bottom:28px;width:2px;height:auto}.tl::after{transform-origin:50% 0}.js .tl::after{transform:scaleY(0)}.js .tl.lit::after{transform:none}.tl li{padding:0 0 34px 44px}.tl li::before{top:8px}.tl em{font-size:44px}.prize{grid-template-columns:1fr 1fr;row-gap:8px}.award{grid-template-columns:auto 1fr}.award .btn{grid-column:1/-1;justify-self:start}}
 @media (prefers-reduced-motion:reduce){.js .ab-photo,.js .ab-photo img{animation:none}.js .tl::after,.js .tl li::before,.js .tl em,.js .tl li > :not(em){transition:none}}
 @media (max-width:640px){.ab-photo{aspect-ratio:4/3;border-radius:24px}.join{grid-template-columns:1fr}.co{padding:24px}.prize div:last-child{grid-column:1/-1}}
 `,
@@ -157,14 +164,14 @@ export default {
 <section class="sec dark" aria-labelledby="mvT">
   <div class="wrap">
     <div class="sec-head"><div><span class="kick">What drives us</span><h2 class="thin h2" id="mvT">Mission, Vision<br>&amp; Values</h2></div></div>
-    <p class="tagline-big" data-r><b>Your Reliable Water Solutions Partner.</b> Two companies, one purpose.</p>
+    <p class="tagline-big" data-r><b>Your Reliable Water Solutions Partner.</b> DPY for buildings, Gratek for homes, one team behind both.</p>
     <div class="mv">
-      <article data-r><header><b>DPY Mercantile Inc.</b><span>Commercial &amp; industrial</span></header>
+      <article data-r><p class="co-name"><img src="${R}assets/brand/dpy-logo-white.svg" alt="DPY Mercantile Inc." width="144" height="46" loading="lazy"><small>Commercial and industrial</small></p>
         <div class="vis"><h3>Vision</h3><p>To be one of the most trusted and sought-after providers of innovative commercial and industrial water heating system solutions and technical services in the Philippines.</p></div>
-        <div class="mis"><h3>Mission</h3><p>DPY Mercantile Inc. provides world-class commercial and industrial water heating products, system solutions, and technical services to project-based clients by:</p><ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Building strong partnerships with globally established suppliers</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Addressing the growing demand for reliable, energy-efficient, and sustainable water heating solutions</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Developing a unified, professional, and service-oriented team that delivers technical expertise, project coordination, quality installation, warranty support, and dependable after-sales service</span></li></ul></div></article>
-      <article class="g" data-r><header><b>Gratek Smart Water Corp.</b><span>Homes &amp; retail</span></header>
+        <div class="mis"><h3>Mission</h3><p>DPY Mercantile Inc. provides world-class commercial and industrial water heating products, system solutions, and technical services to project-based clients by building strong partnerships with globally established suppliers, addressing the growing demand for reliable, energy-efficient, and sustainable water heating solutions, and developing a unified, professional, and service-oriented team that delivers technical expertise, project coordination, quality installation, warranty support, and dependable after-sales service.</p></div></article>
+      <article class="g" data-r><p class="co-name">${img(R, 'assets/brand/gratek-logo.png', 'Gratek Smart Water Corp.', ' class="knock" loading="lazy"')}<small>Homes and retail</small></p>
         <div class="vis"><h3>Vision</h3><p>To be one of the most trusted and sought-after providers of reliable, accessible, and innovative domestic water heating solutions and services in the Philippines.</p></div>
-        <div class="mis"><h3>Mission</h3><p>Gratek Smart Water Corp. provides world-class domestic water heating products and services to residential, retail, and online customers by:</p><ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Building strong partnerships with globally established suppliers and market channels</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Addressing the growing demand for safe, affordable, and energy-efficient domestic water heating solutions</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Developing a unified, professional, and service-oriented team that delivers customer education, product support, proper installation guidance, warranty support, and dependable after-sales service</span></li></ul></div></article>
+        <div class="mis"><h3>Mission</h3><p>Gratek Smart Water Corp. provides world-class domestic water heating products and services to residential, retail, and online customers by building strong partnerships with globally established suppliers and market channels, addressing the growing demand for safe, affordable, and energy-efficient domestic water heating solutions, and developing a unified, professional, and service-oriented team that delivers customer education, product support, proper installation guidance, warranty support, and dependable after-sales service.</p></div></article>
     </div>
     <div class="prize">${VALUES.map(([l, t, d]) => `<div data-r><em>${l}</em><b>${t}</b><span>${d}</span></div>`).join('')}</div>
   </div>
@@ -172,8 +179,8 @@ export default {
 
 <section class="sec" aria-label="Award and careers">
   <div class="wrap close">
-    <div class="award" id="awards" data-r><div><em class="yr">2021</em><b>Golden Globe Annual Awards for Business Excellence</b><p>A joint undertaking of the National Data Research Examiner and Marketing Services Inc., SINAG News Magazine and SINAG Foundation.</p></div></div>
-    <div class="join" data-r><div><em class="yr">Careers</em><b>Grow with us</b><p>We see our people as our most valuable asset. We train you, give you room to grow, and we're hiring in Manila and Cebu.</p></div><a class="btn" href="${R}careers">See open roles ${I.arr}</a></div>
+    <div class="plate" id="awards" data-r><i></i><i></i><i></i><i></i><small>Awardee</small><b>Golden Globe Annual Awards for Business Excellence</b><em class="yr">2021</em><p>A joint undertaking of the National Data Research Examiner and Marketing Services Inc., SINAG News Magazine and SINAG Foundation.</p></div>
+    <a class="join" href="${R}careers" data-r>${img(R, 'assets/img/dpy/team.webp', '', ' loading="lazy"', '(max-width:980px) 100vw, 560px')}<div><b>Grow with us</b><p>We see our people as our most valuable asset. We train you, give you room to grow, and we're hiring in Manila and Cebu.</p></div><span class="btn">See open roles ${I.arr}</span></a>
   </div>
 </section>`,
   // the timeline lights up once, when its top reaches the upper two thirds of the screen (by position, not by how much
