@@ -84,26 +84,24 @@
       }
     })
     stops.sort((a, b) => a[0] - b[0])
-    // between stops: eased in OKLab (a straight blend has corners the eye reads as lines). Into or out of navy, the
-    // blend goes through the blues, like going deeper into water (a straight pale-to-navy fade passes through dull
-    // grey-blue and reads as a sudden dark)
-    const DEPTH = [[.3, [176, 208, 240]], [.52, [93, 151, 207]], [.7, [42, 98, 168]], [.86, [21, 56, 108]]]
-    const H = main.offsetHeight, out = []
+    // between stops: eased in OKLab, so lightness changes evenly to the eye; into and out of navy with the softest
+    // ends (smootherstep) and more steps, and a touch more blue in the middle so the blend never looks grey. No
+    // saturated blues on the way: a band of bright blue reads as a line of its own
+    const H = main.offsetHeight, out = [], tones = []
     stops.forEach(([y, c], k) => {
-      out.push(`${css(c)} ${y.toFixed(0)}px`)
+      out.push(`${css(c)} ${y.toFixed(0)}px`); tones.push([y, c])
       const nx = stops[k + 1]; if (!nx || nx[0] - y < 2) return
       const a = toLab(c), b = toLab(nx[1]), span = nx[0] - y
       if (a.every((v, j) => Math.abs(v - b[j]) < .002)) return
-      const da = lum(c) < .35, db = lum(nx[1]) < .35
-      if (da !== db) {
-        // light to navy (or back): through the depth blues, at eased positions
-        const path = db ? DEPTH : DEPTH.map(([t, col]) => [1 - t, col]).reverse()
-        for (const [t, col] of path) out.push(`${css(col)} ${(y + span * t).toFixed(0)}px`)
-        return
-      }
-      for (const t of [.15, .3, .5, .7, .85]) {
-        const e = t * t * (3 - 2 * t)
-        out.push(`${css(toRgb(a.map((v, j) => v + (b[j] - v) * e)))} ${(y + span * t).toFixed(0)}px`)
+      const dive = (lum(c) < .35) !== (lum(nx[1]) < .35)
+      const ts = dive ? [.1, .2, .3, .4, .5, .6, .7, .8, .9] : [.15, .3, .5, .7, .85]
+      for (const t of ts) {
+        const e = dive ? t * t * t * (t * (t * 6 - 15) + 10) : t * t * (3 - 2 * t)
+        const lab = a.map((v, j) => v + (b[j] - v) * e)
+        if (dive) lab[2] -= .018 * 4 * e * (1 - e)
+        const col = toRgb(lab), yy = y + span * t
+        out.push(`${css(col)} ${yy.toFixed(0)}px`)
+        if (dive && (t === .3 || t === .5 || t === .7)) tones.push([yy, col])
       }
     })
     main.style.background = out.length ? `linear-gradient(180deg,${out.join(',')}) 0 0 / 100% ${H}px no-repeat, ${css(stops.at(-1)?.[1] || [255, 255, 255])}` : ''
@@ -112,7 +110,12 @@
       const f = pieces.at(-1), from = stops.at(-1)?.[1] || f.c, fh = foot.offsetHeight
       const a = toLab(from), b = toLab([247, 222, 204]), steps = [0, .15, .3, .5, .7, .85, 1]
       foot.style.background = `linear-gradient(180deg,${steps.map(t => { const e = t * t * (3 - 2 * t); return `${css(toRgb(a.map((v, j) => v + (b[j] - v) * e)))} ${(t * fh).toFixed(0)}px` }).join(',')})`
+      const ft = foot.getBoundingClientRect().top + scrollY - y0
+      tones.push([ft, from], [ft + fh, [247, 222, 204]])
     }
+    // the tones down the page, in page coordinates, for the water (water.js)
+    window.DPY_BG = { stops: tones.map(([y, c]) => [y + y0, c]) }
+    dispatchEvent(new Event('pagebg'))
   }
   paint()
   let raf = 0

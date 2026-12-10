@@ -450,8 +450,10 @@ main > section{overflow-x:clip}
 .hero-bg::after{content:"";position:absolute;inset:0;background:
   linear-gradient(180deg,#fff 0%,rgba(255,255,255,.95) 16%,rgba(255,255,255,.66) 32%,rgba(240,246,252,.4) 50%,rgba(240,246,252,.26) 66%,rgba(20,86,160,.45) 88%,#2A6AAE 100%)}
 /* a fixed fade at the hero's bottom edge: the photo drifts with the scroll, but the hand-off to the brand band always lands on the same blue (no seam) */
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:300px;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(42,106,174,0),#2A6AAE);background:linear-gradient(180deg,rgba(42,106,174,0) 0px,color-mix(in oklab,rgba(42,106,174,0),#2A6AAE 6%) calc(0px + (300px - 0px) * 0.15),color-mix(in oklab,rgba(42,106,174,0),#2A6AAE 22%) calc(0px + (300px - 0px) * 0.3),color-mix(in oklab,rgba(42,106,174,0),#2A6AAE 50%) calc(0px + (300px - 0px) * 0.5),color-mix(in oklab,rgba(42,106,174,0),#2A6AAE 78%) calc(0px + (300px - 0px) * 0.7),color-mix(in oklab,rgba(42,106,174,0),#2A6AAE 94%) calc(0px + (300px - 0px) * 0.85),#2A6AAE 300px)} /* eased into the band's blue: no edge where the photo ends */
-.steam{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;will-change:transform;
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:300px;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(42,106,174,0),#2A6AAE);background:linear-gradient(180deg,rgba(42,106,174,0) 0px,color-mix(in oklab,rgba(42,106,174,0),#2A6AAE 6%) calc(0px + (300px - 0px) * 0.15),color-mix(in oklab,rgba(42,106,174,0),#2A6AAE 22%) calc(0px + (300px - 0px) * 0.3),color-mix(in oklab,rgba(42,106,174,0),#2A6AAE 50%) calc(0px + (300px - 0px) * 0.5),color-mix(in oklab,rgba(42,106,174,0),#2A6AAE 78%) calc(0px + (300px - 0px) * 0.7),color-mix(in oklab,rgba(42,106,174,0),#2A6AAE 94%) calc(0px + (300px - 0px) * 0.85),#2A6AAE 300px)} /* eased into the band's blue: no edge where the photo ends. The photo, the steam and the warm glow sit under it
+   (z-index -2, earlier in the page), so a steam puff drifting low melts away before the edge instead of being cut off
+   there; the water (z-index -1) stays over it */
+.steam{position:absolute;z-index:-2;pointer-events:none;border-radius:50%;will-change:transform;
   background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,0));animation:rise 18s ease-in-out infinite}
 .steam.s1{width:46vw;height:30vw;left:-8vw;top:50%}
 .steam.s2{width:40vw;height:26vw;right:-6vw;top:56%;animation-duration:22s;animation-delay:-8s}
@@ -484,7 +486,7 @@ main > section{overflow-x:clip}
 .waves path{fill:none;stroke:url(#gWave);stroke-width:3;stroke-linecap:round}
 @keyframes wave{0%{transform:translateY(14px);opacity:0}35%{opacity:1}100%{transform:translateY(-18px);opacity:0}}
 /* the whole room warms a little (one overlay, opacity only) */
-.hero-warm{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 55% at 50% 62%,rgba(255,150,100,.5),rgba(255,150,100,0) 70%);opacity:0;transition:opacity .5s;will-change:opacity}
+.hero-warm{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60% 55% at 50% 62%,rgba(255,150,100,.5),rgba(255,150,100,0) 70%);opacity:0;transition:opacity .5s;will-change:opacity}
 .plinth{position:absolute;left:50%;bottom:76px;width:78%;height:44px;transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.35) 60%,rgba(255,255,255,0));box-shadow:0 1px 0 rgba(255,255,255,.6)}
 .floor{position:absolute;left:50%;bottom:90px;width:56%;height:22px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(1,30,70,.34),rgba(1,30,70,0))}
@@ -1408,8 +1410,8 @@ if (matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency || 
 <script src="assets/js/site.js?v=2cc1d651" defer></script>
 <script src="assets/js/branches.js?v=3e1d78d7" defer></script>
 <script src="assets/js/ask.js?v=94da44ed" defer></script>
-<script src="assets/js/page-bg.js?v=ac527247" defer></script>
-<script src="assets/js/water.js?v=8674241c" defer></script>
+<script src="assets/js/page-bg.js?v=c102b187" defer></script>
+<script src="assets/js/water.js?v=ff51fd3a" defer></script>
 <script>
 // paint first, animate after: the hero (heater included) is on screen before the animation library even runs.
 // The library is downloaded early (preload in the head), then run right after the first frame, followed by everything below.
@@ -1819,6 +1821,13 @@ $$('.how-pick button', howSec).forEach(b => b.addEventListener('click', () => {
   if (b.dataset.src) { loadRotex(); setTimeout(() => { if (r3d && !r3d.classList.contains('has3d')) r3d.classList.add('no3d') }, 10000) }
   $('.how-vis', howSec).dispatchEvent(new Event('how-model')) // the Everhot scene pauses while the ROTEX one is shown, and picks up again
   window.ScrollTrigger?.refresh() // the steps' text changed length
+  // a new tank starts its story at step 01: glide back to where the steps begin (the steps follow the scroll, so
+  // without this a switch at step 04 would open the new tank at 04 too)
+  const st = window.HOW_ST
+  if (st && window.HOW.p > .02) {
+    const top = st.start + 2
+    lenis ? lenis.scrollTo(top, { duration: 1.1 }) : scrollTo({ top, behavior: RM ? 'auto' : 'smooth' })
+  }
 }))
 // if the 3D can't start (no WebGL, or offline so Three.js can't load), show the real product photo instead
 setTimeout(() => { if (!window.HOW3D) $('.how-vis').classList.add('no3d') }, 6000) // no module support at all
@@ -1854,7 +1863,7 @@ Promise.all([new Promise(r => document.readyState === 'complete' ? r() : addEven
 gsap.to('.hero-bg', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
 // how it works: pinned on wide screens, scrubbed in place on phones
 const wide = matchMedia('(min-width:901px)').matches
-ScrollTrigger.create({ once: false, ...(wide
+window.HOW_ST = ScrollTrigger.create({ once: false, ...(wide
   // the demo completes at 86% of the pin, so the finished state (hot water at the shower) holds for the last stretch
   ? { trigger: '.how-track', start: 'top top', end: 'bottom bottom', scrub: .5, onUpdate: st => heat(clamp(st.progress / .86)) }
   : { trigger: '.how-grid > div:not(.how-vis)', start: 'top 62%', end: 'bottom 92%', scrub: true, onUpdate: st => heat(clamp(st.progress / .9)) }) }) // phones: the steps scroll under the sticky tank
