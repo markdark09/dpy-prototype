@@ -405,7 +405,7 @@ button.busy{cursor:progress;opacity:.85}
 .blg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:980px){.blg{padding-bottom:72px}.blg-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.blg-grid .bc:nth-child(3){display:none}}
 @media (max-width:640px){.blg-grid{grid-template-columns:minmax(0,1fr)}.blg-grid .bc:nth-child(3){display:flex}}
-@media (max-width:560px){.blg-grid{display:flex;gap:14px;margin:0 calc(var(--g) * -1);padding:4px var(--g) 18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);scrollbar-width:none;overscroll-behavior-x:contain}.blg-grid::-webkit-scrollbar{display:none}.blg-grid > .bc{flex:0 0 84%;scroll-snap-align:start}} /* phones: the three latest articles in one swipe row, with dots (index.html) */
+@media (max-width:560px){.blg-grid{display:flex;gap:14px;margin:0 calc(var(--g) * -1) -12px;padding:4px var(--g) 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);scrollbar-width:none;overscroll-behavior-x:contain}.blg-grid::-webkit-scrollbar{display:none}.blg-grid > .bc{flex:0 0 84%;scroll-snap-align:start}} /* phones: the three latest articles in one swipe row, with dots (index.html) */
 </style>
 <link rel="preload" as="image" href="assets/img/dpy/aquapower-aqp28n.webp" fetchpriority="high">
 <link rel="preload" as="script" href="assets/vendor/gsap.min.js"><link rel="preload" as="script" href="assets/vendor/ScrollTrigger.min.js"> <!-- downloaded now, run after the first paint --> <!-- the first heater in the hero: the script adds it, so tell the browser early -->
@@ -419,9 +419,9 @@ main > section{overflow-x:clip}
    its panel, so its water is sticky too and stays still behind the pinned panel. */
 main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt){position:relative;background:none}
 main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--bg)}
-.water{position:absolute;left:0;top:0;display:block;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s}
+.water{position:absolute;left:0;top:0;display:block;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0}
 .water.on{opacity:1}
-@media (min-width:901px){.how > .water{position:sticky;height:100vh;margin-bottom:-100vh}}
+@media (min-width:901px){html:not([data-bg="flow"]) .how > .water{position:sticky;height:100vh;margin-bottom:-100vh}} /* the continuous sheet (flow) scrolls on through it */
 /* background option "glow" (?bg=glow): still light and a fine grain on the light sections, no extra water. Every
    glow fades out well inside its section, so section edges stay their plain colour. */
 [data-bg="glow"] main > :is(.range,.sol,.cli)::before{background:url(assets/img/grain.png),
@@ -1031,7 +1031,7 @@ html.modal-open{overflow:hidden;padding-right:var(--sbw,0px)}
   .hc-row > .hc-gtk,.hc-row > .hc-pair{flex:0 0 86%;max-width:none;scroll-snap-align:start}
   .hc-row > .hc-pair{display:flex}.hc-row .hc-dial{height:100%}
   .swipe-dots{display:flex}
-  .plans{display:flex;gap:14px;margin:0 calc(var(--g) * -1);padding:4px var(--g) 18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);scrollbar-width:none;overscroll-behavior-x:contain}.plans::-webkit-scrollbar{display:none}.plans > .plan{flex:0 0 84%;scroll-snap-align:start} /* the three service plans: one swipe row */
+  .plans{display:flex;gap:14px;margin:0 calc(var(--g) * -1) -22px;padding:4px var(--g) 40px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);scrollbar-width:none;overscroll-behavior-x:contain}.plans::-webkit-scrollbar{display:none}.plans > .plan{flex:0 0 84%;scroll-snap-align:start} /* the three service plans: one swipe row */
   .hero-foot{margin-top:22px;padding-top:18px;width:100%}
   .stats{grid-template-columns:repeat(3,1fr);gap:12px;width:100%}.stats b{font-size:26px}.stats small{display:block;line-height:1.3}
   .brands-k{display:none}
@@ -1052,10 +1052,10 @@ html.modal-open{overflow:hidden;padding-right:var(--sbw,0px)}
 </style>
 </head>
 <body>
-<script>/* background option while comparing: ?bg=two|sunlit|still|glow (assets/js/water.js) */
-{ const b = new URLSearchParams(location.search).get('bg'); document.documentElement.dataset.bg = ['sunlit', 'still', 'glow'].includes(b) ? b : 'two'
+<script>/* background option while comparing: ?bg=two|flow|sunlit|still|glow (assets/js/water.js) */
+{ const b = new URLSearchParams(location.search).get('bg'); document.documentElement.dataset.bg = ['sunlit', 'still', 'glow', 'flow'].includes(b) ? b : 'two'
   if (b) addEventListener('DOMContentLoaded', () => { const n = document.createElement('nav'); n.className = 'bg-pick'; n.setAttribute('aria-label', 'Background options')
-    n.innerHTML = [['two', 'Current'], ['sunlit', 'Sunlit water'], ['still', 'Sunlit, still'], ['glow', 'Glow and grain']].map(([k, t]) => `<a href="?bg=${k}&skip"${k === document.documentElement.dataset.bg ? ' aria-current="true"' : ''}>${t}</a>`).join(''); document.body.append(n) }) }
+    n.innerHTML = [['two', 'Current'], ['flow', 'Continuous'], ['sunlit', 'Sunlit water'], ['still', 'Sunlit, still'], ['glow', 'Glow and grain']].map(([k, t]) => `<a href="?bg=${k}&skip"${k === document.documentElement.dataset.bg ? ' aria-current="true"' : ''}>${t}</a>`).join(''); document.body.append(n) }) }
 </script>
 <script>const RM = matchMedia('(prefers-reduced-motion: reduce)').matches
 // the hero intro's text and cards wait hidden for the animation (the heater itself shows at once); never longer than 4 s
@@ -1408,7 +1408,7 @@ if (matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency || 
 <script src="assets/js/site.js?v=84ffe762" defer></script>
 <script src="assets/js/branches.js?v=3e1d78d7" defer></script>
 <script src="assets/js/ask.js?v=94da44ed" defer></script>
-<script src="assets/js/water.js?v=ccdb4d7f" defer></script>
+<script src="assets/js/water.js?v=5546d070" defer></script>
 <script>
 // paint first, animate after: the hero (heater included) is on screen before the animation library even runs.
 // The library is downloaded early (preload in the head), then run right after the first frame, followed by everything below.
