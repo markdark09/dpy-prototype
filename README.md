@@ -353,7 +353,7 @@ Where dpymi.com.ph has no information, the prototype uses realistic sample conte
 | Stock photos | All from Pexels, free for commercial use under the Pexels license, 2400 px with an 800 px copy (since 2026-11-20): bathroom `shower.webp` (Pexels 7031878), plant room `plant.webp` (20046689, a heat pump with insulated tanks), technician `technician.webp` (34938442), For Business hero `business-hero.webp` with a tall phone crop and `og-business.jpg` (16714960, a beachfront resort hotel). DPY's renders, team and HAASE photos are the 1920 px copies from dpymi.com.ph; larger originals are still needed from DPY |
 | Careers | One-line role descriptions (the live site lists titles only) |
 | Service page | The quick checks, the maintenance checklist and the reply wording are general good practice; DPY's service team should check them |
-| About page | The one-line meaning under each value; the Gratek step in the timeline has no year (not on the live site) |
+| About page | The one-line meaning under each value (the core values themselves are with DPY's management); the opening statement ("Since 2001, one team...") is written from the facts on the page |
 | Water Heaters compare table | Upfront and running cost shown as low / medium / high, as general guidance |
 | Rotex Sanicube | No photo on the live site ("coming soon"), so the page shows the brand name |
 | How it works / How to use it (product pages) | General explanations and general care steps by kind of product, written for this prototype (`src/howto.mjs`). DPY's engineers should check them, especially the use steps and figures quoted from the specs (60°C, 92 to 96%, under 5°C a day, 260°C fusion) |

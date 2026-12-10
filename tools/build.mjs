@@ -33,7 +33,7 @@ fill('ask', ASK)
 // the three latest blog articles, between the branches and the quote form
 const { sorted } = await import(pathToFileURL(path.join(ROOT, 'src/articles.mjs')).href)
 const { articleCard, CARD_CSS } = await import(pathToFileURL(path.join(ROOT, 'src/pages/blog.mjs')).href)
-const BLOG_CSS = CARD_CSS + `.blg{padding:10px 0 110px;--bg:#FBF3EC}
+const BLOG_CSS = CARD_CSS + `.blg{padding:10px 0 110px;background:#FBF3EC}
 .blg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:980px){.blg{padding-bottom:72px}.blg-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.blg-grid .bc:nth-child(3){display:none}}
 @media (max-width:640px){.blg-grid{grid-template-columns:minmax(0,1fr)}.blg-grid .bc:nth-child(3){display:flex}}

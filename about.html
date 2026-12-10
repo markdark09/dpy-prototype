@@ -25,14 +25,14 @@
 @font-face{font-family:'Manrope';font-style:normal;font-weight:300 800;font-display:swap;src:url(assets/fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:300 800;font-display:swap;src:url(assets/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
-  --ink:#0E1116; --ink2:#2B323B; --mute:#66707B; --dim:#6B7580; --line:#E3E8ED; --paper:#FFFFFF; --soft:#F2F5F8; --ice-bg:#EAF2FA; --sand:#FBF3EC;
+  --ink:#0E1116; --ink2:#2B323B; --mute:#58626D; --dim:#6B7580; --line:#E3E8ED; --paper:#FFFFFF; --soft:#F2F5F8; --ice-bg:#EAF2FA; --sand:#FBF3EC;
   --navy:#013C80; --blue:#0D68C3; --sky:#5FA8EC; --ice:#CFE6FB;
   --red:#C70A0E; --red2:#E3262B; --hot:#FF5A3C; --night:#0A1830;
   --font:'Manrope',system-ui,sans-serif;
   --g:max(clamp(16px,4vw,56px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)); --max:1240px;
   --ease:cubic-bezier(.2,.7,0,1); --spring:cubic-bezier(.34,1.56,.64,1);
   --sh:0 24px 50px -28px rgba(1,30,70,.35); --sh-s:0 10px 26px -16px rgba(1,30,70,.3);
-  --card:0 1px 0 rgba(1,30,70,.05),0 16px 34px -28px rgba(1,30,70,.4);
+  --card:0 0 0 1px rgba(1,30,70,.06),0 1px 0 rgba(1,30,70,.04),0 20px 40px -28px rgba(1,30,70,.45); 
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--g)}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .off *,.off *::before,.off *::after{animation-play-state:paused!important}
-.thin{font-weight:300;letter-spacing:-.035em;line-height:1.08;margin:0;background:linear-gradient(180deg,#14181E 10%,#7E8A97 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.thin{font-weight:300;letter-spacing:-.035em;line-height:1.08;margin:0;background:linear-gradient(180deg,#14181E 10%,#55616E 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .h2{font-size:clamp(2rem,3.6vw,3.1rem)}
 .h2::first-line,.h1::first-line{font-weight:500}
 .hero-head .h1::first-line{font-weight:inherit}
@@ -291,6 +291,9 @@ button.busy{cursor:progress;opacity:.85}
 ::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.has-water{position:relative;isolation:isolate}
+.water{position:absolute;left:0;top:0;display:block;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0}
+.water.on{opacity:1}
 .att .lb .opt{font-weight:400;color:var(--mute)}
 .att .att-drop{position:relative;display:flex;align-items:center;gap:12px;min-height:58px;margin:0;padding:10px 16px;border-radius:14px;border:1.5px dashed #C3CFDC;background:#F8FAFC;color:var(--ink2);font-size:14px;font-weight:400;line-height:1.4;cursor:pointer;transition:border-color .25s,background .25s,box-shadow .25s}
 .att .att-drop input[type=file]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
@@ -313,7 +316,7 @@ button.busy{cursor:progress;opacity:.85}
 @keyframes att-in{from{opacity:0;transform:translateY(-4px)}}
 @media (hover:none){.att-or{display:none}}
 .h1{font-size:clamp(2.4rem,4.8vw,4rem);padding-bottom:.06em}
-.lede{color:var(--mute);font-size:15.5px;max-width:520px;margin:0}
+.lede{color:var(--mute);font-size:16.5px;line-height:1.6;max-width:520px;margin:0}
 .h2{padding-bottom:.04em}
 .phead{position:relative;isolation:isolate;overflow:clip;padding:150px 0 70px;background:linear-gradient(180deg,#fff 0%,#F3F8FD 55%,var(--ice-bg) 100%)}
 .phead::before,.phead::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));animation:rise 20s ease-in-out infinite}
@@ -475,24 +478,48 @@ button.busy{cursor:progress;opacity:.85}
 }
 .lite .phead::before,.lite .phead::after{animation:none;opacity:.8}
 @media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none}}
-.ab-photo{position:relative;margin-top:48px;border-radius:30px;overflow:hidden;aspect-ratio:1600/538;box-shadow:var(--sh)}
-.ab-photo img{width:100%;height:100%;object-fit:cover}
-.ab-photo figcaption{position:absolute;left:16px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);font-size:12px;font-weight:600}
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
-.intro p{margin:0 0 16px;font-size:17px;line-height:1.65;color:var(--ink2)}
-/* timeline: a thin cold-to-hot rail */
-.tl{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
-.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--sky),#FF8A3D 60%,var(--red2));opacity:.6}
-.tl li{position:relative;padding-top:34px}
-.tl li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--blue),0 0 0 5px rgba(95,168,236,.18)}
-.tl li:nth-child(3)::before{box-shadow:inset 0 0 0 3px #FF8A3D,0 0 0 5px rgba(255,138,61,.18)}
-.tl li:nth-child(n+4)::before{box-shadow:inset 0 0 0 3px var(--red2),0 0 0 5px rgba(227,38,43,.15)}
-.tl em{display:block;font-style:normal;font-size:28px;font-weight:300;letter-spacing:-.03em}
-.tl b{display:block;margin:4px 0 6px;font-size:15.5px;font-weight:600}
-.tl p{margin:0;font-size:14.5px;line-height:1.55;color:var(--mute)}
-/* two companies */
+/* the team, wider than the text and unmasked once as the page opens */
+.ab-photo{position:relative;margin:56px calc((min(100vw - 32px,1280px) - 100%) / -2) 0;border-radius:32px;overflow:hidden;aspect-ratio:1920/700;box-shadow:0 50px 90px -50px rgba(1,30,70,.55)}
+.ab-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ab-photo figcaption{position:absolute;left:20px;bottom:18px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.94);font-size:12.5px;font-weight:600}
+.js .ab-photo{animation:ab-open 1.4s var(--ease) both .15s}
+.js .ab-photo img{animation:ab-settle 1.8s var(--ease) both .15s}
+@keyframes ab-open{from{clip-path:inset(9% 7% round 32px)}to{clip-path:inset(0 round 32px)}}
+@keyframes ab-settle{from{transform:scale(1.08)}}
+/* who we are: one statement in large type, the detail beneath it */
+.story-lead{max-width:24ch;margin:0 0 56px;font-size:clamp(28px,3.4vw,46px);font-weight:300;line-height:1.16;letter-spacing:-.03em;color:var(--ink)}
+.story-lead b{font-weight:600}
+.intro{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);padding-top:28px;border-top:1px solid rgba(1,30,70,.1)}
+.intro p{margin:0;font-size:16.5px;line-height:1.7;color:var(--ink2)}
+.intro .legit{grid-column:1/-1;margin-top:8px}
+/* timeline: the company's story as water warming up. The rail fills from cold to hot and each year lights in its
+   own temperature as the section comes into view (once); without script or with reduced motion it is simply lit */
+.tl{--rail:linear-gradient(90deg,var(--sky),#FF8A3D 62%,var(--red2));position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.tl::before,.tl::after{content:"";position:absolute;left:0;right:0;top:9px;height:2px;border-radius:2px}
+.tl::before{background:rgba(1,30,70,.1)}
+.tl::after{background:var(--rail);transform-origin:0 50%}
+.tl li{--c:var(--blue);position:relative;padding-top:40px}
+.tl li:nth-child(2){--c:#2E7FD6}.tl li:nth-child(3){--c:#F07A2C}.tl li:nth-child(4){--c:#E3262B}.tl li:nth-child(5){--c:var(--red)}
+.tl li::before{content:"";position:absolute;z-index:1;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--c),0 0 0 6px color-mix(in oklab,var(--c) 18%,transparent)}
+.tl em{display:block;font-style:normal;font-size:clamp(44px,4.6vw,68px);font-weight:200;line-height:1;letter-spacing:-.05em;color:var(--c)}
+.tl b{display:block;margin:14px 0 6px;font-size:16px;font-weight:600;color:var(--ink)}
+.tl p{margin:0;font-size:14.5px;line-height:1.6;color:var(--mute)}
+.js .tl::after{transform:scaleX(0);transition:transform 2.2s cubic-bezier(.65,0,.35,1)}
+.js .tl li::before{box-shadow:inset 0 0 0 3px #C9D3DE,0 0 0 6px transparent;transition:box-shadow .6s var(--ease) var(--d)}
+.js .tl em{color:#C9D3DE;transition:color .9s var(--ease) var(--d)}
+.js .tl li > :not(em){opacity:.0;transform:translateY(10px);transition:opacity .7s var(--ease) var(--d),transform .9s var(--ease) var(--d)}
+.js .tl.lit::after{transform:none}
+.js .tl.lit li::before{box-shadow:inset 0 0 0 3px var(--c),0 0 0 6px color-mix(in oklab,var(--c) 18%,transparent)}
+.js .tl.lit em{color:var(--c)}
+.js .tl.lit li > :not(em){opacity:1;transform:none}
+.tl li:nth-child(1){--d:.1s}.tl li:nth-child(2){--d:.5s}.tl li:nth-child(3){--d:.9s}.tl li:nth-child(4){--d:1.3s}.tl li:nth-child(5){--d:1.7s}
+/* two companies, each led by a real photo */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.co{display:flex;flex-direction:column;gap:12px;padding:30px;border-radius:26px;background:#fff;box-shadow:var(--card)}
+.co{display:flex;flex-direction:column;gap:12px;padding:0 30px 30px;border-radius:28px;background:#fff;box-shadow:var(--card);overflow:hidden}
+.co-pic{position:relative;margin:0 -30px 10px;aspect-ratio:16/8;overflow:hidden;background:#EAF2FA}
+.co-pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.co:hover .co-pic img{transform:scale(1.04)}
+.co-pic figcaption{position:absolute;left:16px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.94);font-size:12px;font-weight:600}
 .co img.lg{height:48px;width:auto;align-self:flex-start}
 .co .k{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
 .co.g .k{color:var(--red)}
@@ -530,8 +557,9 @@ button.busy{cursor:progress;opacity:.85}
 .join{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:30px;border-radius:26px;background:#fff;box-shadow:var(--card)}
 .join b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}
 .join p{margin:6px 0 0;color:var(--mute);font-size:14.5px}
-@media (max-width:980px){.intro,.duo,.mv{grid-template-columns:1fr}.tl{grid-template-columns:1fr;gap:0}.tl::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--sky),#FF8A3D 60%,var(--red2))}.tl li{padding:0 0 28px 40px}.tl li::before{top:6px}.prize{grid-template-columns:1fr 1fr}.award{grid-template-columns:auto 1fr}.award .btn{grid-column:1/-1;justify-self:start}}
-@media (max-width:640px){.ab-photo{aspect-ratio:4/3}.join{grid-template-columns:1fr}.co{padding:24px}.prize div:last-child{grid-column:1/-1}}
+@media (max-width:980px){.intro,.duo,.mv{grid-template-columns:1fr}.intro{gap:16px}.tl{--rail:linear-gradient(180deg,var(--sky),#FF8A3D 62%,var(--red2));grid-template-columns:1fr;gap:0}.tl::before,.tl::after{left:7px;right:auto;top:8px;bottom:28px;width:2px;height:auto}.tl::after{transform-origin:50% 0}.js .tl::after{transform:scaleY(0)}.js .tl.lit::after{transform:none}.tl li{padding:0 0 34px 44px}.tl li::before{top:8px}.tl em{font-size:44px}.prize{grid-template-columns:1fr 1fr}.award{grid-template-columns:auto 1fr}.award .btn{grid-column:1/-1;justify-self:start}}
+@media (prefers-reduced-motion:reduce){.js .ab-photo,.js .ab-photo img{animation:none}.js .tl::after,.js .tl li::before,.js .tl em,.js .tl li > :not(em){transition:none}}
+@media (max-width:640px){.ab-photo{aspect-ratio:4/3;border-radius:24px}.join{grid-template-columns:1fr}.co{padding:24px}.prize div:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body class="pg-about">
@@ -561,21 +589,26 @@ button.busy{cursor:progress;opacity:.85}
       <div><span class="kick">About us</span><h1 class="thin h1">25 Years of<br>Hot Water Done Right</h1><p class="lede">DPY Mercantile Inc. and its home company, Gratek Smart Water Corp., supply, install and service water heaters for homes, hotels and hospitals across the Philippines.</p></div>
       <ul class="ph-stats"><li><b>2001</b><small>Founded</small></li><li><b>3</b><small>Branches</small></li><li><b>12</b><small>Brands</small></li></ul>
     </div>
-    <figure class="ab-photo"><img src="assets/img/dpy/team.webp" width="1920" height="646" alt="The DPY Mercantile team" srcset="assets/img/dpy/team-800.webp 800w, assets/img/dpy/team.webp 1920w" sizes="(max-width:1240px) 100vw, 1128px" fetchpriority="high"><figcaption>The DPY team</figcaption></figure>
+    <figure class="ab-photo"><img src="assets/img/dpy/team.webp" width="1920" height="646" alt="The DPY Mercantile team" srcset="assets/img/dpy/team-800.webp 800w, assets/img/dpy/team.webp 1920w" sizes="(max-width:1280px) 100vw, 1280px" fetchpriority="high"><figcaption>The DPY team</figcaption></figure>
   </div>
 </section>
 
 <section class="sec" aria-label="Who we are" style="--from:#EAF2FA">
-  <div class="wrap intro">
-    <div data-r><p>DPY Mercantile was set up in 2001 by Mr. Danilo P. Yap Jr. with one aim: to supply the most complete range of quality water heaters for homes, businesses and industry in the Philippines.</p><p>Partnerships with manufacturers from Germany, Australia and beyond give us the technology and the technical support to solve real engineering problems, and to recommend the most cost-effective system for each client.</p></div>
-    <div data-r><p>What sets us apart is what happens after the sale. Our own technicians install every system, and our after-sales team keeps it running, from a single condo shower to a hospital's round-the-clock supply.</p><p>Everything we do follows world-class quality standards, and the same five values our team has worked by from the start.</p><div class="legit"><span><svg aria-hidden="true"><use href="#ck"/></svg>Registered with DTI and SEC</span><span><svg aria-hidden="true"><use href="#ck"/></svg>Incorporated 2011</span><span><svg aria-hidden="true"><use href="#ck"/></svg>Golden Globe awardee 2021</span></div></div>
+  <div class="wrap">
+    <p class="story-lead" data-r>Since 2001, <b>one team</b> has supplied, installed and serviced the hot water of Filipino homes, hotels and hospitals.</p>
+    <div class="intro" data-r>
+      <p>DPY Mercantile was set up in 2001 by Mr. Danilo P. Yap Jr. with one aim: to supply the most complete range of quality water heaters for homes, businesses and industry in the Philippines.</p>
+      <p>Partnerships with manufacturers from Germany, Australia and beyond give us the technology and the technical support to solve real engineering problems, and to recommend the most cost-effective system for each client.</p>
+      <p>What sets us apart is what happens after the sale. Our own technicians install every system, and our after-sales team keeps it running, from a single condo shower to a hospital's round-the-clock supply.</p>
+      <div class="legit"><span><svg aria-hidden="true"><use href="#ck"/></svg>Registered with DTI and SEC</span><span><svg aria-hidden="true"><use href="#ck"/></svg>Incorporated 2011</span><span><svg aria-hidden="true"><use href="#ck"/></svg>Golden Globe awardee 2021</span></div>
+    </div>
   </div>
 </section>
 
 <section class="sec soft" aria-labelledby="tlT" style="--from:#FFFFFF">
   <div class="wrap">
     <div class="sec-head"><div><span class="kick">Our story</span><h2 class="thin h2" id="tlT">From One Business<br>to Two Companies</h2></div></div>
-    <ol class="tl"><li data-r><em>2001</em><b>DPY Mercantile begins</b><p>Mr. Danilo P. Yap Jr. sets up DPY Mercantile in August 2001 to supply quality water heaters for homes, businesses and industry.</p></li><li data-r><em>2011</em><b>DPY Mercantile, Inc.</b><p>On May 27, 2011 the business becomes a corporation, to grow into a leading supplier of water heaters, heat exchangers and after-sales service.</p></li><li data-r><em>2017</em><b>Gratek Smart Water Corp.</b><p>Gratek is established to serve homeowners, condo developers and resorts with water heaters and hassle-free service.</p></li><li data-r><em>2021</em><b>Golden Globe awardee</b><p>DPY is named an awardee of the Golden Globe Annual Awards for Business Excellence.</p></li><li data-r><em>Today</em><b>Three branches, twelve brands</b><p>Sales and service from Manila, Cebu and Davao, with partners from Germany, Australia and beyond.</p></li></ol>
+    <ol class="tl"><li><em>2001</em><b>DPY Mercantile begins</b><p>Mr. Danilo P. Yap Jr. sets up DPY Mercantile in August 2001 to supply quality water heaters for homes, businesses and industry.</p></li><li><em>2011</em><b>DPY Mercantile, Inc.</b><p>On May 27, 2011 the business becomes a corporation, to grow into a leading supplier of water heaters, heat exchangers and after-sales service.</p></li><li><em>2017</em><b>Gratek Smart Water Corp.</b><p>Gratek is established to serve homeowners, condo developers and resorts with water heaters and hassle-free service.</p></li><li><em>2021</em><b>Golden Globe awardee</b><p>DPY is named an awardee of the Golden Globe Annual Awards for Business Excellence.</p></li><li><em>Today</em><b>Three branches, twelve brands</b><p>Sales and service from Manila, Cebu and Davao, with partners from Germany, Australia and beyond.</p></li></ol>
   </div>
 </section>
 
@@ -583,8 +616,8 @@ button.busy{cursor:progress;opacity:.85}
   <div class="wrap">
     <div class="sec-head"><div><span class="kick">Two companies, one team</span><h2 class="thin h2" id="duoT">DPY for Buildings,<br>Gratek for Homes</h2></div><p class="lede">Whichever you call, you get the same engineers, the same brands and the same after-sales service.</p></div>
     <div class="duo">
-      <article class="co" data-r><img class="lg" src="assets/brand/dpy-logo.svg" alt="DPY Mercantile Inc." width="150" height="48" loading="lazy"><span class="k">Projects &amp; commercial</span><h3>DPY Mercantile Inc.</h3><p>Hot water systems for hotels, hospitals, condo towers and industry: heat pumps, storage and heat exchange tanks, pumps and pipes, designed and installed as one system.</p><ul><li>Deron</li><li>HAASE</li><li>Enermax</li><li>Champion</li><li>Wilo</li><li>Grundfos</li></ul><a class="link" href="business">Hot water for buildings <svg aria-hidden="true"><use href="#arr"/></svg></a></article>
-      <article class="co g" data-r><img src="assets/brand/gratek-logo.png" width="183" height="84" alt="Gratek Smart Water Corp." class="lg" loading="lazy"><span class="k">Homes &amp; retail</span><h3>Gratek Smart Water Corp.</h3><p>"Your one-stop hub for hot water at home." Instant, storage and solar water heaters for homeowners, condo developers and resorts, with free consultation, on-site inspection, repairs and preventive maintenance.</p><ul><li>Rheem</li><li>Everhot</li><li>Aquapower</li><li>5 Star</li><li>Aquaplast</li><li>Katen</li></ul><a class="link" href="water-heaters?for=home">Water heaters for homes <svg aria-hidden="true"><use href="#arr"/></svg></a></article>
+      <article class="co" data-r><figure class="co-pic"><img src="assets/img/dpy/haase-install.webp" width="1920" height="1280" alt="DPY technicians installing HAASE energy storage tanks" srcset="assets/img/dpy/haase-install-800.webp 800w, assets/img/dpy/haase-install.webp 1920w" sizes="(max-width:980px) 100vw, 554px" loading="lazy"><figcaption>Our team installing HAASE storage tanks</figcaption></figure><img class="lg" src="assets/brand/dpy-logo.svg" alt="DPY Mercantile Inc." width="150" height="48" loading="lazy"><span class="k">Projects &amp; commercial</span><h3>DPY Mercantile Inc.</h3><p>Hot water systems for hotels, hospitals, condo towers and industry: heat pumps, storage and heat exchange tanks, pumps and pipes, designed and installed as one system.</p><ul><li>Deron</li><li>HAASE</li><li>Enermax</li><li>Champion</li><li>Wilo</li><li>Grundfos</li></ul><a class="link" href="business">Hot water for buildings <svg aria-hidden="true"><use href="#arr"/></svg></a></article>
+      <article class="co g" data-r><figure class="co-pic"><img src="assets/img/shower.webp" width="2400" height="1602" alt="A home bathroom with a hot shower" srcset="assets/img/shower-800.webp 800w, assets/img/shower.webp 2400w" sizes="(max-width:980px) 100vw, 554px" loading="lazy"></figure><img src="assets/brand/gratek-logo.png" width="183" height="84" alt="Gratek Smart Water Corp." class="lg" loading="lazy"><span class="k">Homes &amp; retail</span><h3>Gratek Smart Water Corp.</h3><p>"Your one-stop hub for hot water at home." Instant, storage and solar water heaters for homeowners, condo developers and resorts, with free consultation, on-site inspection, repairs and preventive maintenance.</p><ul><li>Rheem</li><li>Everhot</li><li>Aquapower</li><li>5 Star</li><li>Aquaplast</li><li>Katen</li></ul><a class="link" href="water-heaters?for=home">Water heaters for homes <svg aria-hidden="true"><use href="#arr"/></svg></a></article>
     </div>
   </div>
 </section>
@@ -640,6 +673,14 @@ button.busy{cursor:progress;opacity:.85}
   </section>
 </div>
 <script src="assets/js/site.js?v=2cc1d651" defer></script>
+<script src="assets/js/water.js?v=df8cb3ea" defer></script>
 <script src="assets/js/ask.js?v=94da44ed" defer></script>
+<script>
+addEventListener('DOMContentLoaded', () => { // after site.js (deferred), so window.DPY is ready
+const { $, $$, RM, go, quote } = DPY
+const tl = $('.tl')
+if (tl) { if (RM) tl.classList.add('lit'); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { tl.classList.add('lit'); o.disconnect() } }, { threshold: .45 }).observe(tl) }
+})
+</script>
 </body>
 </html>

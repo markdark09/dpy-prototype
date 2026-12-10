@@ -3,14 +3,14 @@
 @font-face{font-family:'Manrope';font-style:normal;font-weight:300 800;font-display:swap;src:url(../fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:300 800;font-display:swap;src:url(../fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
-  --ink:#0E1116; --ink2:#2B323B; --mute:#66707B; --dim:#6B7580; --line:#E3E8ED; --paper:#FFFFFF; --soft:#F2F5F8; --ice-bg:#EAF2FA; --sand:#FBF3EC;
+  --ink:#0E1116; --ink2:#2B323B; --mute:#58626D; --dim:#6B7580; --line:#E3E8ED; --paper:#FFFFFF; --soft:#F2F5F8; --ice-bg:#EAF2FA; --sand:#FBF3EC;
   --navy:#013C80; --blue:#0D68C3; --sky:#5FA8EC; --ice:#CFE6FB;
   --red:#C70A0E; --red2:#E3262B; --hot:#FF5A3C; --night:#0A1830;
   --font:'Manrope',system-ui,sans-serif;
   --g:max(clamp(16px,4vw,56px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)); --max:1240px;
   --ease:cubic-bezier(.2,.7,0,1); --spring:cubic-bezier(.34,1.56,.64,1);
   --sh:0 24px 50px -28px rgba(1,30,70,.35); --sh-s:0 10px 26px -16px rgba(1,30,70,.3);
-  --card:0 1px 0 rgba(1,30,70,.05),0 16px 34px -28px rgba(1,30,70,.4);
+  --card:0 0 0 1px rgba(1,30,70,.06),0 1px 0 rgba(1,30,70,.04),0 20px 40px -28px rgba(1,30,70,.45); /* a hairline edge so white cards hold their shape on pale sections */
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .off *,.off *::before,.off *::after{animation-play-state:paused!important}
 
 /* ---------- type ---------- */
-.thin{font-weight:300;letter-spacing:-.035em;line-height:1.08;margin:0;background:linear-gradient(180deg,#14181E 10%,#7E8A97 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.thin{font-weight:300;letter-spacing:-.035em;line-height:1.08;margin:0;background:linear-gradient(180deg,#14181E 10%,#55616E 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .h2{font-size:clamp(2rem,3.6vw,3.1rem)}
 /* section and page headings: the first line carries the weight, the second stays light (the homepage hero keeps its all-thin title) */
 .h2::first-line,.h1::first-line{font-weight:500}
@@ -314,6 +314,13 @@ button.busy{cursor:progress;opacity:.85}
 ::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* ---------- the water (assets/js/water.js): one continuous sheet of water light from the hero to the footer. Every
+   section that holds a piece of it is its own layer (isolation), so its canvas (z-index -1) sits over the section's
+   own colour and under its content ---------- */
+.has-water{position:relative;isolation:isolate}
+.water{position:absolute;left:0;top:0;display:block;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0}
+.water.on{opacity:1}
 
 /* ---------- attach files to a quote request (DPY.attach in site.js): a dashed box that opens the picker or takes dropped files, and the list of chosen files ---------- */
 .att .lb .opt{font-weight:400;color:var(--mute)}

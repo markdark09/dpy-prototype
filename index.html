@@ -31,14 +31,14 @@
 @font-face{font-family:'Manrope';font-style:normal;font-weight:300 800;font-display:swap;src:url(assets/fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:300 800;font-display:swap;src:url(assets/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
-  --ink:#0E1116; --ink2:#2B323B; --mute:#66707B; --dim:#6B7580; --line:#E3E8ED; --paper:#FFFFFF; --soft:#F2F5F8; --ice-bg:#EAF2FA; --sand:#FBF3EC;
+  --ink:#0E1116; --ink2:#2B323B; --mute:#58626D; --dim:#6B7580; --line:#E3E8ED; --paper:#FFFFFF; --soft:#F2F5F8; --ice-bg:#EAF2FA; --sand:#FBF3EC;
   --navy:#013C80; --blue:#0D68C3; --sky:#5FA8EC; --ice:#CFE6FB;
   --red:#C70A0E; --red2:#E3262B; --hot:#FF5A3C; --night:#0A1830;
   --font:'Manrope',system-ui,sans-serif;
   --g:max(clamp(16px,4vw,56px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)); --max:1240px;
   --ease:cubic-bezier(.2,.7,0,1); --spring:cubic-bezier(.34,1.56,.64,1);
   --sh:0 24px 50px -28px rgba(1,30,70,.35); --sh-s:0 10px 26px -16px rgba(1,30,70,.3);
-  --card:0 1px 0 rgba(1,30,70,.05),0 16px 34px -28px rgba(1,30,70,.4);
+  --card:0 0 0 1px rgba(1,30,70,.06),0 1px 0 rgba(1,30,70,.04),0 20px 40px -28px rgba(1,30,70,.45); 
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--g)}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .off *,.off *::before,.off *::after{animation-play-state:paused!important}
-.thin{font-weight:300;letter-spacing:-.035em;line-height:1.08;margin:0;background:linear-gradient(180deg,#14181E 10%,#7E8A97 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.thin{font-weight:300;letter-spacing:-.035em;line-height:1.08;margin:0;background:linear-gradient(180deg,#14181E 10%,#55616E 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .h2{font-size:clamp(2rem,3.6vw,3.1rem)}
 .h2::first-line,.h1::first-line{font-weight:500}
 .hero-head .h1::first-line{font-weight:inherit}
@@ -297,6 +297,9 @@ button.busy{cursor:progress;opacity:.85}
 ::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.has-water{position:relative;isolation:isolate}
+.water{position:absolute;left:0;top:0;display:block;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0}
+.water.on{opacity:1}
 .att .lb .opt{font-weight:400;color:var(--mute)}
 .att .att-drop{position:relative;display:flex;align-items:center;gap:12px;min-height:58px;margin:0;padding:10px 16px;border-radius:14px;border:1.5px dashed #C3CFDC;background:#F8FAFC;color:var(--ink2);font-size:14px;font-weight:400;line-height:1.4;cursor:pointer;transition:border-color .25s,background .25s,box-shadow .25s}
 .att .att-drop input[type=file]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
@@ -414,7 +417,7 @@ button.busy{cursor:progress;opacity:.85}
 .bc.big .bc-ex{font-size:16.5px}
 .bc.big .link{align-self:flex-start}
 @media (max-width:980px){.bc.big{grid-template-columns:minmax(0,1fr)}.bc.big .bc-pic{min-height:0;aspect-ratio:16/9}.bc.big .bc-tx{padding:24px 22px 28px}}
-.blg{padding:10px 0 110px;--bg:#FBF3EC}
+.blg{padding:10px 0 110px;background:#FBF3EC}
 .blg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:980px){.blg{padding-bottom:72px}.blg-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.blg-grid .bc:nth-child(3){display:none}}
 @media (max-width:640px){.blg-grid{grid-template-columns:minmax(0,1fr)}.blg-grid .bc:nth-child(3){display:flex}}
@@ -427,39 +430,9 @@ button.busy{cursor:progress;opacity:.85}
 /* soft and steamy, in DPY's logo colours: the drop's blues for water and cold, the gear's red for heat and the main
    action, the gear's black for type. Every product shown is a real unit DPY sells (photos from dpymi.com.ph). */
 main > section{overflow-x:clip}
-/* the water (assets/js/water.js): a canvas in each section that has it, between the section's colour (its ::before,
-   z-index -2) and its content, so every section paints its colour on ::before. On wide screens How it works pins
-   its panel, so its water is sticky too and stays still behind the pinned panel. */
-main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt){position:relative;background:none}
-main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--bg)}
-.water{position:absolute;left:0;top:0;display:block;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0}
-.water.on{opacity:1}
-@media (min-width:901px){html:not([data-bg="flow"]) .how > .water{position:sticky;height:100vh;margin-bottom:-100vh}} /* the continuous sheet (flow) scrolls on through it */
-/* background option "glow" (?bg=glow): still light and a fine grain on the light sections, no extra water. Every
-   glow fades out well inside its section, so section edges stay their plain colour. */
-[data-bg="glow"] main > :is(.range,.sol,.cli)::before{background:url(assets/img/grain.png),
-  radial-gradient(42% 34% at 84% 36%,rgba(95,168,236,.26),rgba(95,168,236,0) 70%),
-  radial-gradient(38% 30% at 12% 62%,rgba(13,104,195,.12),rgba(13,104,195,0) 70%),
-  radial-gradient(50% 26% at 50% 50%,rgba(255,255,255,.7),rgba(255,255,255,0) 70%),var(--bg)}
-[data-bg="glow"] main > .range::before{background:url(assets/img/grain.png),
-  radial-gradient(42% 30% at 84% 30%,rgba(95,168,236,.28),rgba(95,168,236,0) 70%),
-  radial-gradient(38% 26% at 12% 55%,rgba(13,104,195,.12),rgba(13,104,195,0) 70%),var(--bg)}
-[data-bg="glow"] main > :is(.svc,.br,.blg,.qt)::before{background:url(assets/img/grain.png),
-  radial-gradient(40% 32% at 86% 40%,rgba(255,176,128,.26),rgba(255,176,128,0) 70%),
-  radial-gradient(36% 28% at 10% 60%,rgba(199,10,14,.06),rgba(199,10,14,0) 70%),
-  radial-gradient(50% 26% at 50% 45%,rgba(255,255,255,.6),rgba(255,255,255,0) 70%),var(--bg)}
-/* the grain runs through every section and the footer, or its start would draw a line */
-[data-bg="glow"] main > :is(.band,.how)::before{background:url(assets/img/grain.png),var(--bg)}
-[data-bg="glow"] .foot{background:url(assets/img/grain.png),linear-gradient(180deg,var(--from,#FBF3EC) 0,#FBF3EC 200px,#F5E4D7 100%)}
-/* the option switcher, shown only while comparing (a ?bg= link) */
-.bg-pick{position:fixed;left:16px;bottom:calc(16px + var(--sb,0px));z-index:70;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(14,17,22,.92);box-shadow:0 16px 36px -16px rgba(1,20,50,.6)}
-.bg-pick a{padding:8px 12px;border-radius:999px;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;transition:background .25s}
-.bg-pick a:hover{background:rgba(255,255,255,.14)}
-.bg-pick a[aria-current]{background:#fff;color:var(--ink)}
-@media (max-width:760px){.bg-pick{top:76px;bottom:auto;left:16px;right:16px;overflow-x:auto;scrollbar-width:none}.bg-pick a{padding:7px 10px;font-size:12px}}
 
 /* ---------- type ---------- */
-.lede{color:var(--mute);font-size:15px;max-width:440px}
+.lede{color:var(--mute);font-size:16px;line-height:1.6;max-width:440px}
 .dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(199,10,14,.18);margin-right:10px}
 .dot.b{background:var(--sky);box-shadow:0 0 0 4px rgba(95,168,236,.25)}
 
@@ -476,7 +449,7 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 .hero-bg::after{content:"";position:absolute;inset:0;background:
   linear-gradient(180deg,#fff 0%,rgba(255,255,255,.95) 16%,rgba(255,255,255,.66) 32%,rgba(240,246,252,.4) 50%,rgba(240,246,252,.26) 66%,rgba(20,86,160,.45) 88%,#2A6AAE 100%)}
 /* a fixed fade at the hero's bottom edge: the photo drifts with the scroll, but the hand-off to the brand band always lands on the same blue (no seam) */
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(42,106,174,0),#2A6AAE)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(42,106,174,0),#2A6AAE)}
 .steam{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;will-change:transform;
   background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,0));animation:rise 18s ease-in-out infinite}
 .steam.s1{width:46vw;height:30vw;left:-8vw;top:50%}
@@ -596,7 +569,7 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 .chips .more{font-weight:600;font-size:13px;color:var(--ink)}
 
 /* ---------- brand band ---------- */
-.band{--bg:linear-gradient(180deg,#2A6AAE 0%,#5D97CF 38%,#BBD5EE 72%,#EAF2FA 100%);padding:56px 0 100px;text-align:center;color:#fff}
+.band{background:linear-gradient(180deg,#2A6AAE 0%,#5D97CF 38%,#BBD5EE 72%,#EAF2FA 100%);padding:56px 0 100px;text-align:center;color:#fff}
 .band h2{font-weight:300;font-size:clamp(1.4rem,2.2vw,1.9rem);letter-spacing:-.02em;margin:0 0 34px;line-height:1.25}
 .bwall{list-style:none;margin:0 auto;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;text-align:left}
 .bw{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:104px;padding:0 12px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 14px 30px -20px rgba(1,30,70,.45);overflow:hidden;transition:box-shadow .5s var(--ease)}
@@ -619,7 +592,7 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 
 /* ---------- the water heaters (real DPY products) ---------- */
 /* the page warms as you scroll: ice blue here, deep night for the demo, then cool light, then warm sand */
-.range{padding:30px 0 160px;--bg:linear-gradient(180deg,#EAF2FA 0,#EAF2FA calc(100% - 160px),#0A1830 100%)}
+.range{padding:30px 0 160px;background:linear-gradient(180deg,#EAF2FA 0,#EAF2FA calc(100% - 160px),#0A1830 100%)}
 .range .sec-head{margin-bottom:96px}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px}
 .sec-head .lede{max-width:330px;margin:0}
@@ -674,7 +647,7 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 
 /* ---------- how it works: the tank heats up as you scroll ---------- */
 /* the demonstration plays at night: glowing water reads best on dark */
-.how{position:relative;--bg:#0A1830;color:#fff}
+.how{position:relative;background:#0A1830;color:#fff}
 .how .thin{background-image:linear-gradient(180deg,#FFFFFF 10%,#8FA6C0 120%)}
 .how .kick{color:#7CC0FF}
 .how-track{height:420vh}
@@ -783,7 +756,7 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 @media (prefers-reduced-motion:reduce){.r3d-lbls .lbl{transition:none}}
 
 /* ---------- which heater for which building ---------- */
-.sol{padding:160px 0 100px;--bg:linear-gradient(180deg,#0A1830 0,#F4F7FA 140px,#F4F7FA 100%)}
+.sol{padding:160px 0 100px;background:linear-gradient(180deg,#0A1830 0,#F4F7FA 140px,#F4F7FA 100%)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
 .tabs button{height:38px;padding:0 16px;border-radius:999px;background:var(--soft);font-size:13.5px;font-weight:500;color:var(--ink2);transition:background .3s,color .3s}
 .tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
@@ -814,12 +787,20 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 
 /* ---------- installation & after-sales ---------- */
 /* ---------- clients: real logos from DPY's project-reference pages; filters dim the rest instead of reshuffling ---------- */
-.cli{padding:20px 0 110px;--bg:#F4F7FA}
-.cl-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
-.cl{position:relative;display:grid;place-items:center;height:96px;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(1,30,70,.05),0 10px 24px -20px rgba(1,30,70,.35);transition:opacity .5s,box-shadow .5s var(--ease)}
+.cli{padding:20px 0 110px;background:#F4F7FA}
+.cl-top{display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:56px}
+.cl-top .lede{margin-top:20px}
+.cl-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 40px 70px -44px rgba(1,30,70,.55)}
+.cl-photo img{width:100%;height:100%;object-fit:cover;object-position:40% 40%}
+.cl-photo figcaption{position:absolute;left:16px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.94);font-size:12.5px;font-weight:600}
+/* the wall: one white panel, logos divided by hairlines instead of a tile each (the logo files have white backgrounds, so the panel is solid) */
+.cl-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(1,30,70,.05),0 30px 60px -44px rgba(1,30,70,.5)}
+.cl{--hl:rgba(1,30,70,.07);position:relative;display:grid;place-items:center;height:108px;padding:16px 18px;box-shadow:inset -1px -1px 0 var(--hl);transition:opacity .5s,background .4s}
+/* hairlines only between logos: none on the panel's right and bottom edges (32 logos: 4 rows of 8, 8 rows of 4 on phones) */
+@media (min-width:761px){.cl:nth-child(8n){box-shadow:inset 0 -1px 0 var(--hl)}.cl:nth-last-child(-n+8){box-shadow:inset -1px 0 0 var(--hl)}.cl:last-child{box-shadow:none}}
 .cl img{max-width:100%;max-height:52px;width:auto;filter:grayscale(1) url(#ink);transition:filter .5s,opacity .5s,transform .6s var(--ease)} /* #ink: a tone curve that darkens pale logos, white stays white (the svg in the section) */
 .cl span{position:absolute;left:6px;right:6px;bottom:7px;font-size:11.5px;font-weight:600;color:var(--mute);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .4s}
-.cl:hover{box-shadow:0 1px 0 rgba(1,30,70,.05),0 18px 34px -20px rgba(1,30,70,.45)}
+.cl:hover{background:#F7FAFD}
 .cl:hover img,.cli.f .cl.in img{filter:none;opacity:1}
 .cli.f .cl:not(.in){opacity:.28}
 .cl:hover img{transform:translateY(-7px)}
@@ -840,8 +821,9 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 .cl-cta a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--red);padding-bottom:1px}
 .cl-cta svg{width:14px;height:14px}
 /* 32 logos: 8 a row, then 4 a row on phones, so every row is full */
-@media (max-width:760px){.cl-grid{grid-template-columns:repeat(4,1fr);gap:8px}.cl{height:76px;padding:10px}.cl img{max-height:40px}}
-.svc{padding:40px 0 120px;text-align:center;--bg:linear-gradient(180deg,#F4F7FA 0,#FBF3EC 260px,#FBF3EC 100%)}
+@media (max-width:980px){.cl-top{grid-template-columns:1fr;margin-bottom:40px}}
+@media (max-width:760px){.cl-grid{grid-template-columns:repeat(4,1fr);border-radius:18px}.cl{height:80px;padding:10px}.cl img{max-height:40px}.cl:nth-child(4n){box-shadow:inset 0 -1px 0 var(--hl)}.cl:nth-last-child(-n+4){box-shadow:inset -1px 0 0 var(--hl)}.cl:last-child{box-shadow:none}}
+.svc{padding:40px 0 120px;text-align:center;background:linear-gradient(180deg,#F4F7FA 0,#FBF3EC 260px,#FBF3EC 100%)}
 .svc .lede{margin:12px auto 44px;max-width:430px}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
 .plan{border-radius:22px;background:#fff;box-shadow:0 18px 40px -30px rgba(80,40,20,.35);padding:8px 8px 14px;transition:transform .5s var(--ease),box-shadow .5s}
@@ -863,7 +845,7 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 .plan .btn{width:100%;height:42px}
 
 /* ---------- branches: a satellite map that flies from the whole country down to each branch (renders only while moving) ---------- */
-.br{padding:10px 0 110px;--bg:#FBF3EC}
+.br{padding:10px 0 110px;background:#FBF3EC}
 
 
 /* ---------- find my water heater: 4 quick questions in a dialog ---------- */
@@ -914,7 +896,7 @@ main > :is(.band,.range,.how,.sol,.cli,.svc,.br,.blg,.qt)::before{content:"";pos
 .qt-msg{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 
 /* ---------- get a free quote: the page's closing ask ---------- */
-.qt{padding:0 0 110px;--bg:#FBF3EC}
+.qt{padding:0 0 110px;background:#FBF3EC}
 .qt-panel{display:grid;grid-template-columns:.9fr 1.1fr;border-radius:30px;overflow:hidden;overflow:clip;background:#fff;box-shadow:0 40px 80px -50px rgba(1,30,70,.5)}
 .qt-side{position:relative;padding:44px 40px;color:#fff;background:radial-gradient(90% 70% at 0% 0%,#E3262B 0%,rgba(227,38,43,0) 60%),linear-gradient(160deg,#C70A0E 0%,#7A0F2E 45%,#0A1830 100%);overflow:hidden}
 .qt-side::after{content:"";position:absolute;right:-90px;bottom:-90px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 40px rgba(255,255,255,.03),0 0 0 80px rgba(255,255,255,.02)}
@@ -1024,7 +1006,7 @@ html.modal-open{overflow:hidden;padding-right:var(--sbw,0px)}
   .lbl .ln{width:22px}.lbl .tx{font-size:11px;padding:5px 8px}.inst{gap:12px;padding:8px 12px}.i-bar{width:56px}
   /* "Factory setting" is wider than the old "Set point": on the narrowest phones the bar gives way (the tank reads in numbers) */
   .how-end{flex-direction:column;align-items:flex-start;margin-left:56px}.how-end p{max-width:none}
-  .sol{padding-top:120px;--bg:linear-gradient(180deg,#0A1830 0,#F4F7FA 100px,#F4F7FA 100%)}
+  .sol{padding-top:120px;background:linear-gradient(180deg,#0A1830 0,#F4F7FA 100px,#F4F7FA 100%)}
   .hc-pair{display:block;width:100%;max-width:440px}.hc-dial{width:100%;display:grid;grid-template-columns:1fr 112px;align-content:center;column-gap:12px;padding:14px 16px}
   .hc-dial .dial{grid-column:2;grid-row:1/3;width:112px;height:112px;margin:0}.hc-dial b{align-self:end}.hc-dial small{align-self:start}.dial-scale{display:none}
   /* on a phone every callout label sits to the right, over the tank, so nothing runs off the screen */
@@ -1065,11 +1047,6 @@ html.modal-open{overflow:hidden;padding-right:var(--sbw,0px)}
 </style>
 </head>
 <body>
-<script>/* background option while comparing: ?bg=two|flow|sunlit|still|glow (assets/js/water.js) */
-{ const b = new URLSearchParams(location.search).get('bg'); document.documentElement.dataset.bg = ['sunlit', 'still', 'glow', 'flow'].includes(b) ? b : 'two'
-  if (b) addEventListener('DOMContentLoaded', () => { const n = document.createElement('nav'); n.className = 'bg-pick'; n.setAttribute('aria-label', 'Background options')
-    n.innerHTML = [['two', 'Current'], ['flow', 'Continuous'], ['sunlit', 'Sunlit water'], ['still', 'Sunlit, still'], ['glow', 'Glow and grain']].map(([k, t]) => `<a href="?bg=${k}&skip"${k === document.documentElement.dataset.bg ? ' aria-current="true"' : ''}>${t}</a>`).join(''); document.body.append(n) }) }
-</script>
 <script>const RM = matchMedia('(prefers-reduced-motion: reduce)').matches
 // the hero intro's text and cards wait hidden for the animation (the heater itself shows at once); never longer than 4 s
 if (!RM) { document.documentElement.classList.add('intro'); setTimeout(() => document.documentElement.classList.remove('intro'), 4000) }
@@ -1251,9 +1228,10 @@ if (matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency || 
 
 <section class="cli" id="clients" aria-labelledby="clt">
   <div class="wrap">
-    <div class="sec-head">
-      <div><span class="kick">Our Clients</span><h2 class="thin h2" id="clt">Trusted by Hotels,<br>Hospitals and Businesses</h2></div>
-      <p class="lede">Some of the places across the Philippines that run on hot water supplied and installed by DPY and Gratek.</p>
+    <div class="cl-top">
+      <div><span class="kick">Our Clients</span><h2 class="thin h2" id="clt">Trusted by Hotels,<br>Hospitals and Businesses</h2>
+        <p class="lede">Some of the places across the Philippines that run on hot water supplied and installed by DPY and Gratek.</p></div>
+      <figure class="cl-photo"><img src="assets/img/dpy/haase-install-800.webp" srcset="assets/img/dpy/haase-install-800.webp 800w, assets/img/dpy/haase-install.webp 1920w" sizes="(max-width:980px) 100vw, 560px" width="1920" height="1280" alt="DPY technicians installing HAASE energy storage tanks" loading="lazy"><figcaption>Our own team, installing HAASE storage tanks</figcaption></figure>
     </div>
     <ul class="tabs cl-tabs" role="tablist" aria-label="Client type"></ul>
     <svg class="ink-def" width="0" height="0" aria-hidden="true" focusable="false"><filter id="ink" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" exponent="2.2"/><feFuncG type="gamma" exponent="2.2"/><feFuncB type="gamma" exponent="2.2"/></feComponentTransfer></filter></svg>
@@ -1429,7 +1407,7 @@ if (matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency || 
 <script src="assets/js/site.js?v=2cc1d651" defer></script>
 <script src="assets/js/branches.js?v=3e1d78d7" defer></script>
 <script src="assets/js/ask.js?v=94da44ed" defer></script>
-<script src="assets/js/water.js?v=5546d070" defer></script>
+<script src="assets/js/water.js?v=df8cb3ea" defer></script>
 <script>
 // paint first, animate after: the hero (heater included) is on screen before the animation library even runs.
 // The library is downloaded early (preload in the head), then run right after the first frame, followed by everything below.

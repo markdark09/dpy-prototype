@@ -1,58 +1,29 @@
-/* Water light on the homepage sections: ripples like sunlight on the floor of a pool.
-   Which sections get it depends on the background option (<html data-bg>, set from ?bg= while we compare options):
-   - two (default): the blue brand band (the surface) and How it works (the deep water)
-   - sunlit: every section from the band to the quote form, each tuned to its colour: pale light on the blues, cool
-     light over a deeper ice tone on the light sections, warm shallow-water light on the sand ones
-   - still: the same as sunlit, frozen (no animation)
-   - glow: like two; the other sections get static light and grain in CSS instead
-   - flow: one continuous sheet of water from the band to the quote form. The ripples run across section edges
-     without a break and the tint changes gradually with the section colours (still drawn by one canvas per section,
-     so it scrolls exactly with the page and never slides behind it)
-   Each section has its own canvas (CSS: "the water" in index.html), so the ripples are part of the section: they
-   scroll with it, never slide behind it, and on wide screens stay still behind the pinned How it works panel. They
-   fade in and out inside the section, so a section's edge is always its plain colour (no lines between sections).
+/* The water: light rippling through water, like sunlight on the floor of a pool, as one continuous sheet from the
+   hero to the footer. The ripples run across section edges without a break, and their tint follows the page's colour
+   journey: pale light over the hero photo, the blue band and the navy sections, cool light over a slightly deeper
+   tone on the light sections, warm light on the sand.
+   It is drawn by one canvas per section (CSS: "the water" in base.css), so it scrolls exactly with the page and never
+   slides behind it. The ripples follow page coordinates and the look follows stops down the page, so neighbouring
+   canvases line up exactly.
+   Where: the homepage (its sections, tuned by hand below) and any page that loads this script (About): every
+   top-level section and the footer, its look chosen from the section's colour class.
    Costs, for an Intel UHD laptop: a canvas and its WebGL context exist only while its section is within a screen of
    the view (released after, so the page never holds more than a few contexts next to the 3D and the map); only the
-   rows near the screen are drawn; drawn at a fraction of the CSS resolution, lowered if frames run slow; nothing
-   runs in a hidden tab. Reduced motion: still ripples. No WebGL: the plain section colours, as before. */
+   rows near the screen are redrawn; drawn at a fraction of the CSS resolution, lowered if frames run slow; nothing
+   runs in a hidden tab. Reduced motion: still ripples. No WebGL: the plain section colours. */
 (() => {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const MODE = document.documentElement.dataset.bg || 'two'
-  const ANIMATE = !RM && MODE !== 'still'
-  const FLOW = MODE === 'flow'
-  const ALL = MODE === 'sunlit' || MODE === 'still' || FLOW
+  const MAX = 24 // stops down the page
 
   const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
-  // caustics after Dave Hoskins' tileable water caustic (4 passes)
-  const FS = `precision mediump float;
-uniform vec2 uRes,uSec;uniform float uScale,uTime,uFadeIn,uFadeOut,uSeed,uBaseA,uLineA;uniform vec3 uShade,uLight;
-float caustic(vec2 uv,float t){
-  vec2 p=mod(uv*6.28318,6.28318)-250.;vec2 i=p;float c=1.,k=.005;
-  for(int n=0;n<4;n++){float tt=t*(1.-(3.5/float(n+1)));
-    i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));
-    c+=1./length(vec2(p.x/(sin(i.x+tt)/k),p.y/(cos(i.y+tt)/k)));}
-  c/=4.;c=1.17-pow(c,1.4);return pow(abs(c),8.);
-}
-void main(){
-  vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uScale; /* css px from the canvas's top left */
-  /* uSec: where the water starts and ends, in the same coordinates; it fades in after the start, out before the end */
-  float s=smoothstep(uSec.x,uSec.x+uFadeIn,px.y)*(1.-smoothstep(uSec.y-uFadeOut,uSec.y,px.y));
-  if(s<=0.){gl_FragColor=vec4(0.);return;}
-  vec2 uv=px/460.+vec2(uSeed,0.);
-  float t=uTime+uSeed*9.;
-  float c=clamp(caustic(uv,t),0.,1.)*.8+clamp(caustic(uv*1.9+vec2(.37,.11),t*1.3),0.,1.)*.25;
-  /* a soft deeper tone (the water), then the light lines over it */
-  float a1=uBaseA*s*(.82+.18*sin(uv.x*2.1+uv.y*1.3+t*.4)),a2=clamp(c,0.,1.)*uLineA*s;
-  gl_FragColor=vec4(uLight*a2+uShade*a1*(1.-a2),a2+a1*(1.-a2));
-}`
-  // the continuous sheet: the ripples follow page coordinates (uTop: the canvas's top on the page, wrapped to the
-  // ripples' repeat), and the look follows 12 stops down the page (uY, in canvas coordinates), eased between stops
-  const FS_FLOW = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+  // caustics after Dave Hoskins' tileable water caustic (4 passes). uTop: the canvas's top on the page, wrapped to the
+  // ripples' repeat; uY: the stops in canvas coordinates (uN of them), eased between
+  const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 uRes;uniform float uScale,uTime,uTop;uniform float uY[12];uniform vec3 uSh[12],uLi[12];uniform vec2 uA[12];
+uniform vec2 uRes;uniform float uScale,uTime,uTop;uniform float uY[${MAX}];uniform vec3 uSh[${MAX}],uLi[${MAX}];uniform vec2 uA[${MAX}];uniform int uN;
 float caustic(vec2 uv,float t){
   vec2 p=mod(uv*6.28318,6.28318)-250.;vec2 i=p;float c=1.,k=.005;
   for(int n=0;n<4;n++){float tt=t*(1.-(3.5/float(n+1)));
@@ -64,7 +35,7 @@ void main(){
   vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uScale;
   float y=px.y;
   vec3 sh=uSh[0],li=uLi[0];vec2 a=uA[0];
-  for(int i=0;i<11;i++){if(y>=uY[i]){float t=clamp((y-uY[i])/max(uY[i+1]-uY[i],1.),0.,1.);t=t*t*(3.-2.*t);
+  for(int i=0;i<${MAX - 1};i++){if(i+1>=uN)break;if(y>=uY[i]){float t=clamp((y-uY[i])/max(uY[i+1]-uY[i],1.),0.,1.);t=t*t*(3.-2.*t);
     sh=mix(uSh[i],uSh[i+1],t);li=mix(uLi[i],uLi[i+1],t);a=mix(uA[i],uA[i+1],t);}}
   if(a.x+a.y<=0.){gl_FragColor=vec4(0.);return;}
   vec2 uv=vec2(px.x,y+uTop)/460.;
@@ -72,34 +43,57 @@ void main(){
   float a1=a.x*(.82+.18*sin(uv.x*2.1+uv.y*1.3+uTime*.4)),a2=clamp(c,0.,1.)*a.y;
   gl_FragColor=vec4(li*a2+sh*a1*(1.-a2),a2+a1*(1.-a2));
 }`
+
+  // the looks: a shade (a slightly deeper tone, the water) and the light lines over it. The photo, blue and navy looks
+  // keep the ice's shade colour with none of it, so blends between looks never pass through grey.
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
-  const PALE = { light: hex('#D9EDFF'), shade: [0, 0, 0], baseA: 0 }
-  const ICE = { light: hex('#FFFFFF'), shade: hex('#CFE0F2'), baseA: .55, lineA: .75 }
-  const SAND = { light: hex('#FFFDF8'), shade: hex('#EEDBC6'), baseA: .55, lineA: .8 }
-  // the continuous sheet's stops, in page coordinates: in under the hero, pale light on the blue band, cool light on
-  // the ice, pale again through the navy of How it works, cool on the light sections, warm on the sand, out over the
-  // footer. The blue and navy stops keep the ice's shade colour (with none of it), so the blends never turn grey.
-  const flowStops = () => {
-    const q = sel => { const r = document.querySelector(sel).getBoundingClientRect(); return { t: r.top + scrollY, b: r.bottom + scrollY, h: r.height } }
-    const band = q('main > .band'), range = q('main > .range'), how = q('#how'), sol = q('main > .sol'), svc = q('#service'), qt = q('#quote')
-    const DIM = { ...ICE, light: PALE.light, baseA: 0, lineA: 0 }, BLUE = { ...ICE, light: PALE.light, baseA: 0, lineA: .2 }, DEEP = { ...BLUE, lineA: .16 }, END = { ...SAND, baseA: 0, lineA: 0 }
-    return [[band.t, DIM], [band.t + 160, BLUE], [band.t + band.h * .45, BLUE], [band.b, ICE], [range.b - 260, ICE], [range.b - 60, DEEP],
-      [how.b + 40, DEEP], [sol.t + 220, ICE], [svc.t + 40, ICE], [svc.t + 300, SAND], [qt.b - 300, SAND], [qt.b, END]]
+  const look = (shade, baseA, light, lineA) => ({ shade: hex(shade), baseA, light: hex(light), lineA })
+  const L = {
+    photo: look('#CFE0F2', 0, '#D9EDFF', .1), // over the hero's steam photo
+    blue: look('#CFE0F2', 0, '#D9EDFF', .2), // the blue band
+    deep: look('#CFE0F2', 0, '#D9EDFF', .16), // navy sections
+    ice: look('#CFE0F2', .55, '#FFFFFF', .75), // pale blue and grey sections
+    white: look('#DCE8F4', .4, '#FFFFFF', .7), // white sections
+    sand: look('#EEDBC6', .55, '#FFFDF8', .8), // warm sand sections and the footer
   }
-  let STOPS = null
-  // per section: where the water may start and end (px in from the section's edges, clear of the navy blends) and how
-  // it looks; fadeOut can depend on the section's height
-  const SECTIONS = [
-    ['main > .band', { ...PALE, lineA: .2, fadeIn: 160, fadeOut: h => h * .55, seed: 0 }, true],
-    ['main > .range', { ...ICE, fadeIn: 240, fadeOut: 300, cutB: 160, seed: .21 }],
-    ['#how', { ...PALE, lineA: .16, fadeIn: 280, fadeOut: 280, seed: .53 }, true],
-    ['main > .sol', { ...ICE, fadeIn: 240, fadeOut: 260, cutT: 140, seed: .87 }],
-    ['#clients', { ...ICE, fadeIn: 200, fadeOut: 240, seed: .34 }],
-    ['#service', { ...SAND, fadeIn: 260, fadeOut: 220, seed: .65 }],
-    ['#branches', { ...SAND, fadeIn: 200, fadeOut: 240, seed: .12 }],
-    ['#blog', { ...SAND, fadeIn: 200, fadeOut: 240, seed: .44 }],
-    ['#quote', { ...SAND, fadeIn: 200, fadeOut: 260, seed: .76 }],
-  ]
+
+  // where each look sits: [element, [[y within it (from its height), look], ...]]
+  const top = px => h => Math.min(px, h * .3), bottom = px => h => h - Math.min(px, h * .3), at = f => h => h * f
+  const q = s => document.querySelector(s)
+  const band = q('main > .band')
+  const ZONES = band ? [
+    [q('main > .hero'), [[top(0), L.photo], [bottom(220), L.photo], [bottom(0), L.blue]]],
+    [band, [[at(.45), L.blue], [bottom(0), L.ice]]],
+    [q('main > .range'), [[bottom(260), L.ice], [bottom(60), L.deep]]],
+    [q('#how'), [[bottom(0), L.deep]]],
+    [q('main > .sol'), [[top(40), L.deep], [top(220), L.ice]]],
+    [q('#clients'), []],
+    [q('#service'), [[top(40), L.ice], [top(300), L.sand]]],
+    [q('#branches'), []], [q('#blog'), []], [q('#quote'), []],
+    [q('.foot'), [[bottom(0), L.sand]]],
+  ] : [...document.querySelectorAll('main > section'), q('.foot')].filter(Boolean).map(el => {
+    // other pages: the look from the section's colour class, held across its middle and blended at its edges
+    const c = el.classList
+    const lk = el.matches('.foot') || c.contains('sand') ? L.sand
+      : c.contains('dark') || c.contains('bh') || c.contains('ch') ? L.deep
+      : c.contains('soft') || c.contains('phead') || c.contains('ice') ? L.ice : L.white
+    return [el, [[top(160), lk], [bottom(160), lk]]]
+  })
+  const hosts = ZONES.map(([el]) => el).filter(Boolean)
+  if (!hosts.length) return
+
+  let STOPS = []
+  const measure = () => {
+    const out = []
+    for (const [el, zs] of ZONES) {
+      if (!el) continue
+      const r = el.getBoundingClientRect(), t = r.top + scrollY
+      for (const [y, lk] of zs) out.push([t + y(r.height), lk])
+    }
+    STOPS = out.sort((a, b) => a[0] - b[0]).slice(0, MAX)
+  }
+  // a uniform array is always MAX long: the unused end is zeros
+  const pad = (list, n) => { const a = new Float32Array(MAX * n); a.set(list); return a }
 
   const STEPS = [.5, .38, .28]
   let step = matchMedia('(max-width:760px)').matches ? 1 : 0
@@ -107,8 +101,8 @@ void main(){
   const live = new Set()
   let vh = innerHeight
 
-  const make = (section, o) => {
-    const w = { section, o, cv: null, gl: null, U: {}, scale: 0, sticky: false }
+  const make = section => {
+    const w = { section, cv: null, gl: null, U: {}, scale: 0 }
     w.build = () => {
       const cv = document.createElement('canvas')
       cv.className = 'water'
@@ -118,42 +112,35 @@ void main(){
       if (!gl) return false
       const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s }
       const pr = gl.createProgram()
-      gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FLOW ? FS_FLOW : FS)); gl.linkProgram(pr)
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr)
       if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false
       section.prepend(cv)
       gl.useProgram(pr)
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
       const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
-      if (FLOW) for (const n of ['uRes', 'uScale', 'uTime', 'uTop', 'uY', 'uSh', 'uLi', 'uA']) w.U[n] = gl.getUniformLocation(pr, n)
-      else {
-        for (const n of ['uRes', 'uSec', 'uScale', 'uTime', 'uFadeIn', 'uFadeOut', 'uSeed', 'uBaseA', 'uLineA', 'uShade', 'uLight']) w.U[n] = gl.getUniformLocation(pr, n)
-        gl.uniform1f(w.U.uFadeIn, o.fadeIn); gl.uniform1f(w.U.uSeed, o.seed); gl.uniform1f(w.U.uBaseA, o.baseA); gl.uniform1f(w.U.uLineA, o.lineA)
-        gl.uniform3fv(w.U.uShade, o.shade); gl.uniform3fv(w.U.uLight, o.light)
-      }
+      for (const n of ['uRes', 'uScale', 'uTime', 'uTop', 'uY', 'uSh', 'uLi', 'uA', 'uN']) w.U[n] = gl.getUniformLocation(pr, n)
       gl.enable(gl.SCISSOR_TEST)
       w.cv = cv; w.gl = gl
       w.size()
       return true
     }
     w.size = () => {
-      const { cv, gl } = w; if (!cv) return
+      const { cv, gl, U } = w; if (!cv) return
       const cw = cv.clientWidth, ch = cv.clientHeight, s = STEPS[step]
       const bw = Math.max(1, Math.round(cw * s)), bh = Math.max(1, Math.round(ch * s))
       if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh }
       w.scale = bw / Math.max(1, cw)
-      w.sticky = getComputedStyle(cv).position === 'sticky'
       gl.viewport(0, 0, bw, bh)
-      gl.uniform2f(w.U.uRes, bw, bh); gl.uniform1f(w.U.uScale, w.scale)
-      if (FLOW) {
-        // the stops in this canvas's coordinates, and its top on the page wrapped to 4600px (ten repeats of the
-        // ripples and nineteen of the finer layer, so neighbouring canvases line up exactly)
-        const top = section.getBoundingClientRect().top + scrollY
-        gl.uniform1f(w.U.uTop, top % 4600)
-        gl.uniform1fv(w.U.uY, STOPS.map(([y]) => y - top))
-        gl.uniform3fv(w.U.uSh, STOPS.flatMap(([, p]) => p.shade)); gl.uniform3fv(w.U.uLi, STOPS.flatMap(([, p]) => p.light))
-        gl.uniform2fv(w.U.uA, STOPS.flatMap(([, p]) => [p.baseA, p.lineA]))
-      } else gl.uniform1f(w.U.uFadeOut, typeof o.fadeOut === 'function' ? o.fadeOut(section.offsetHeight) : o.fadeOut)
+      gl.uniform2f(U.uRes, bw, bh); gl.uniform1f(U.uScale, w.scale)
+      // the stops in this canvas's coordinates, and its top on the page wrapped to 4600px (ten repeats of the
+      // ripples and nineteen of the finer layer, so neighbouring canvases line up exactly)
+      const t = cv.getBoundingClientRect().top + scrollY
+      gl.uniform1f(U.uTop, t % 4600)
+      gl.uniform1i(U.uN, STOPS.length)
+      gl.uniform1fv(U.uY, pad(STOPS.map(([y]) => y - t), 1))
+      gl.uniform3fv(U.uSh, pad(STOPS.flatMap(([, p]) => p.shade), 3)); gl.uniform3fv(U.uLi, pad(STOPS.flatMap(([, p]) => p.light), 3))
+      gl.uniform2fv(U.uA, pad(STOPS.flatMap(([, p]) => [p.baseA, p.lineA]), 2))
       w.full = true
     }
     w.drop = () => {
@@ -164,15 +151,10 @@ void main(){
     w.draw = now => {
       const { cv, gl, U } = w
       const c = cv.getBoundingClientRect()
-      // the water's start and end in canvas coordinates: a sticky canvas moves inside its section, so they follow it
-      if (!FLOW) {
-        const r = w.sticky ? section.getBoundingClientRect() : c
-        gl.uniform2f(U.uSec, r.top - c.top + (o.cutT || 0), r.bottom - c.top - (o.cutB || 0))
-      }
-      gl.uniform1f(U.uTime, ANIMATE ? (now - t0) / 1000 * .32 : 7)
+      gl.uniform1f(U.uTime, RM ? 7 : (now - t0) / 1000 * .32)
       // only the rows within half a screen of the view, unless the whole canvas needs a first paint
-      const y0 = w.full ? 0 : Math.max(0, -c.top - vh * .5), y1 = w.full ? c.height : Math.min(c.height, vh * 1.5 - c.top)
       const first = w.full
+      const y0 = first ? 0 : Math.max(0, -c.top - vh * .5), y1 = first ? c.height : Math.min(c.height, vh * 1.5 - c.top)
       w.full = false
       if (y1 <= y0) return
       const s = w.scale
@@ -189,7 +171,7 @@ void main(){
     raf = 0
     if (document.hidden || !live.size) { lastT = 0; return }
     for (const w of live) if (w.cv) w.draw(now)
-    if (ANIMATE) {
+    if (!RM) {
       if (lastT) {
         // frame governor: a run of slow frames drops the resolution one step, for every canvas
         slow = now - lastT > 24 ? slow + 1 : Math.max(0, slow - 1)
@@ -201,6 +183,7 @@ void main(){
   }
   const kick = () => { if (!raf && !document.hidden && live.size) raf = requestAnimationFrame(loop) }
 
+  measure()
   // build a section's canvas when it comes within a screen of the view, release it when it moves further away
   const io = new IntersectionObserver(es => {
     for (const e of es) {
@@ -209,17 +192,11 @@ void main(){
     }
     kick()
   }, { rootMargin: '100% 0px' })
-  for (const [sel, o, always] of SECTIONS) {
-    const el = document.querySelector(sel)
-    if (!el || !(always || ALL)) continue
-    el._water = make(el, o)
-    io.observe(el)
-  }
-  const relayout = () => { vh = innerHeight; if (FLOW) STOPS = flowStops(); for (const w of live) w.size(); kick() }
-  if (FLOW) STOPS = flowStops()
+  for (const el of hosts) { el.classList.add('has-water'); el._water = make(el); io.observe(el) }
+  const relayout = () => { vh = innerHeight; measure(); for (const w of live) w.size(); kick() }
   addEventListener('resize', relayout)
-  new ResizeObserver(relayout).observe(document.getElementById('main'))
+  new ResizeObserver(relayout).observe(document.body)
   document.addEventListener('visibilitychange', kick)
-  // without animation the loop doesn't run, so scrolling draws the newly reached rows (and moves sticky fades)
-  if (!ANIMATE) addEventListener('scroll', kick, { passive: true })
+  // with reduced motion the loop doesn't run, so scrolling draws the newly reached rows
+  if (RM) addEventListener('scroll', kick, { passive: true })
 })()
