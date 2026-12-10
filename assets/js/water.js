@@ -81,6 +81,17 @@ void main(){
   })
   const hosts = ZONES.map(([el]) => el).filter(Boolean)
   if (!hosts.length) return
+  // no water where WebGL is drawn in software (no graphics card, or a blocked driver: SwiftShader, llvmpipe, Microsoft
+  // Basic Render): there it would take the main thread and make the page sluggish. ?water in the address forces it
+  // on, for screenshots from a browser without a graphics card
+  if (!new URLSearchParams(location.search).has('water')) {
+    const g = document.createElement('canvas').getContext('webgl')
+    if (!g) return
+    const info = g.getExtension('WEBGL_debug_renderer_info')
+    const renderer = String(g.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : g.RENDERER))
+    g.getExtension('WEBGL_lose_context')?.loseContext()
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)) return
+  }
 
   let STOPS = []
   const measure = () => {
