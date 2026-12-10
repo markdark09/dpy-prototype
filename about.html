@@ -539,7 +539,13 @@ button.busy{cursor:progress;opacity:.85}
 .mv header b{font-size:19px;font-weight:600;letter-spacing:-.02em;color:#fff}
 .mv header span{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7CC0FF}
 .mv article.g header span{color:#FF9A8F}
-.mv h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7CC0FF}
+.mv h3{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7CC0FF}
+.mv .vis p{font-size:clamp(19px,1.55vw,22px);font-weight:300;line-height:1.5;letter-spacing:-.01em;color:#fff}
+.mv .mis > p{font-size:15px;color:#B4C3D4}
+.mv ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.mv li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);font-size:14.5px;line-height:1.55;color:#E3ECF6}
+.mv li svg{width:26px;height:26px;padding:5px;border-radius:50%;background:rgba(124,192,255,.14);color:#7CC0FF}
+.mv article.g li svg{background:rgba(255,154,143,.14);color:#FF9A8F}
 .mv article.g h3{color:#FF9A8F}
 .mv p{margin:0;font-size:15.5px;line-height:1.65;color:#E3ECF6}
 .prize{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
@@ -548,18 +554,22 @@ button.busy{cursor:progress;opacity:.85}
 .prize em{display:block;font-style:normal;font-size:56px;font-weight:200;line-height:1;letter-spacing:-.04em;background:linear-gradient(180deg,#fff,#5FA8EC);-webkit-background-clip:text;background-clip:text;color:transparent}
 .prize b{display:block;margin:10px 0 4px;font-size:15px;font-weight:600}
 .prize span{font-size:14px;color:#9DB0C6;line-height:1.5}
-.award{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:28px 30px;border-radius:26px;background:linear-gradient(120deg,#FFF8E8,#FFFFFF);box-shadow:var(--card)}
+/* the close: the award and careers side by side, equal height */
+.close{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.award{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:32px;border-radius:28px;background:linear-gradient(150deg,#FFF6DF,#FFFFFF 70%);box-shadow:var(--card)}
+.yr{display:block;font-style:normal;font-size:clamp(44px,4vw,60px);font-weight:200;line-height:1;letter-spacing:-.04em;margin-bottom:10px;background:linear-gradient(180deg,#E2A93B,#9C6A12);-webkit-background-clip:text;background-clip:text;color:transparent}
+.join .yr{background:linear-gradient(180deg,#0D68C3,#013C80);-webkit-background-clip:text;background-clip:text}
 .award .medal{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#FFE9A8,#E2A93B 60%,#B97A16);box-shadow:0 10px 24px -10px rgba(185,122,22,.7)}
 .award .medal svg{width:34px;height:34px;color:#fff}
-.award b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em}
-.award p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.award b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.award p{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--mute)}
 .legit{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .legit span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600}
 .legit svg{width:14px;height:14px;color:#1E9E55}
-.join{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:30px;border-radius:26px;background:#fff;box-shadow:var(--card)}
+.join{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:22px;padding:32px;border-radius:28px;background:linear-gradient(150deg,#EAF2FA,#FFFFFF 70%);box-shadow:var(--card)}
 .join b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}
-.join p{margin:6px 0 0;color:var(--mute);font-size:14.5px}
-@media (max-width:980px){.intro,.duo,.mv{grid-template-columns:1fr}.intro{gap:16px}.tl{--rail:linear-gradient(180deg,var(--sky),#FF8A3D 62%,var(--red2));grid-template-columns:1fr;gap:0}.tl::before,.tl::after{left:7px;right:auto;top:8px;bottom:28px;width:2px;height:auto}.tl::after{transform-origin:50% 0}.js .tl::after{transform:scaleY(0)}.js .tl.lit::after{transform:none}.tl li{padding:0 0 34px 44px}.tl li::before{top:8px}.tl em{font-size:44px}.prize{grid-template-columns:1fr 1fr}.award{grid-template-columns:auto 1fr}.award .btn{grid-column:1/-1;justify-self:start}}
+.join p{margin:8px 0 0;color:var(--mute);font-size:14.5px;line-height:1.55;max-width:420px}
+@media (max-width:980px){.intro,.duo,.mv,.close{grid-template-columns:1fr}.intro{gap:16px}.tl{--rail:linear-gradient(180deg,var(--sky),#FF8A3D 62%,var(--red2));grid-template-columns:1fr;gap:0}.tl::before,.tl::after{left:7px;right:auto;top:8px;bottom:28px;width:2px;height:auto}.tl::after{transform-origin:50% 0}.js .tl::after{transform:scaleY(0)}.js .tl.lit::after{transform:none}.tl li{padding:0 0 34px 44px}.tl li::before{top:8px}.tl em{font-size:44px}.prize{grid-template-columns:1fr 1fr}.award{grid-template-columns:auto 1fr}.award .btn{grid-column:1/-1;justify-self:start}}
 @media (prefers-reduced-motion:reduce){.js .ab-photo,.js .ab-photo img{animation:none}.js .tl::after,.js .tl li::before,.js .tl em,.js .tl li > :not(em){transition:none}}
 @media (max-width:640px){.ab-photo{aspect-ratio:4/3;border-radius:24px}.join{grid-template-columns:1fr}.co{padding:24px}.prize div:last-child{grid-column:1/-1}}
 </style>
@@ -630,20 +640,20 @@ button.busy{cursor:progress;opacity:.85}
     <p class="tagline-big" data-r><b>Your Reliable Water Solutions Partner.</b> Two companies, one purpose.</p>
     <div class="mv">
       <article data-r><header><b>DPY Mercantile Inc.</b><span>Commercial &amp; industrial</span></header>
-        <div><h3>Vision</h3><p>To be one of the most trusted and sought-after providers of innovative commercial and industrial water heating system solutions and technical services in the Philippines.</p></div>
-        <div><h3>Mission</h3><p>DPY Mercantile Inc. provides world-class commercial and industrial water heating products, system solutions, and technical services to project-based clients by building strong partnerships with globally established suppliers, addressing the growing demand for reliable, energy-efficient, and sustainable water heating solutions, and developing a unified, professional, and service-oriented team that delivers technical expertise, project coordination, quality installation, warranty support, and dependable after-sales service.</p></div></article>
+        <div class="vis"><h3>Vision</h3><p>To be one of the most trusted and sought-after providers of innovative commercial and industrial water heating system solutions and technical services in the Philippines.</p></div>
+        <div class="mis"><h3>Mission</h3><p>DPY Mercantile Inc. provides world-class commercial and industrial water heating products, system solutions, and technical services to project-based clients by:</p><ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Building strong partnerships with globally established suppliers</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Addressing the growing demand for reliable, energy-efficient, and sustainable water heating solutions</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Developing a unified, professional, and service-oriented team that delivers technical expertise, project coordination, quality installation, warranty support, and dependable after-sales service</span></li></ul></div></article>
       <article class="g" data-r><header><b>Gratek Smart Water Corp.</b><span>Homes &amp; retail</span></header>
-        <div><h3>Vision</h3><p>To be one of the most trusted and sought-after providers of reliable, accessible, and innovative domestic water heating solutions and services in the Philippines.</p></div>
-        <div><h3>Mission</h3><p>Gratek Smart Water Corp. provides world-class domestic water heating products and services to residential, retail, and online customers by building strong partnerships with globally established suppliers and market channels, addressing the growing demand for safe, affordable, and energy-efficient domestic water heating solutions, and developing a unified, professional, and service-oriented team that delivers customer education, product support, proper installation guidance, warranty support, and dependable after-sales service.</p></div></article>
+        <div class="vis"><h3>Vision</h3><p>To be one of the most trusted and sought-after providers of reliable, accessible, and innovative domestic water heating solutions and services in the Philippines.</p></div>
+        <div class="mis"><h3>Mission</h3><p>Gratek Smart Water Corp. provides world-class domestic water heating products and services to residential, retail, and online customers by:</p><ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Building strong partnerships with globally established suppliers and market channels</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Addressing the growing demand for safe, affordable, and energy-efficient domestic water heating solutions</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Developing a unified, professional, and service-oriented team that delivers customer education, product support, proper installation guidance, warranty support, and dependable after-sales service</span></li></ul></div></article>
     </div>
     <div class="prize"><div data-r><em>P</em><b>Professionalism</b><span>We do the job right, on time, and stand behind it.</span></div><div data-r><em>R</em><b>Respect</b><span>For our customers, our partners and each other.</span></div><div data-r><em>I</em><b>Integrity</b><span>Honest advice, even when the right heater is the cheaper one.</span></div><div data-r><em>Z</em><b>Zeal</b><span>We care about getting hot water right, every time.</span></div><div data-r><em>E</em><b>Excellence</b><span>World-class products, installed to a high standard.</span></div></div>
   </div>
 </section>
 
 <section class="sec" aria-label="Award and careers" style="--from:#0A1830;--blend:var(--dblend)">
-  <div class="wrap" style="display:grid;gap:20px">
-    <div class="award" id="awards" data-r><span class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg></span><div><b>Golden Globe Annual Awards for Business Excellence, 2021</b><p>A joint undertaking of the National Data Research Examiner and Marketing Services Inc., SINAG News Magazine and SINAG Foundation.</p></div></div>
-    <div class="join" data-r><div><b>Grow with us</b><p>We see our people as our most valuable asset. We're hiring in Manila and Cebu.</p></div><a class="btn" href="careers">See open roles <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+  <div class="wrap close">
+    <div class="award" id="awards" data-r><div><em class="yr">2021</em><b>Golden Globe Annual Awards for Business Excellence</b><p>A joint undertaking of the National Data Research Examiner and Marketing Services Inc., SINAG News Magazine and SINAG Foundation.</p></div></div>
+    <div class="join" data-r><div><em class="yr">Careers</em><b>Grow with us</b><p>We see our people as our most valuable asset. We train you, give you room to grow, and we're hiring in Manila and Cebu.</p></div><a class="btn" href="careers">See open roles <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
   </div>
 </section>
 </main>

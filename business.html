@@ -532,14 +532,28 @@ button.busy{cursor:progress;opacity:.85}
 .sys-steps h3{margin:0;font-size:clamp(20px,1.9vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.2}
 .sys-steps p{margin:0;max-width:440px;font-size:15.5px;line-height:1.6;color:#B4C3D4}
 .sys-steps .link{align-self:flex-start;color:#fff;font-size:14.5px}
+/* each part with the real equipment we install: scenes fill the tile, cut-outs sit on a light panel */
+.eq{position:relative;margin:0 0 8px;width:100%;max-width:440px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#F4F8FC,#DCE7F3);box-shadow:0 30px 60px -36px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.eq img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.eq.cut img{object-fit:contain;padding:16px 20px}
+.sys-steps li.on .eq img{transform:scale(1.03)}
+.eq figcaption{position:absolute;left:12px;bottom:10px;padding:5px 11px;border-radius:999px;background:rgba(10,24,48,.82);color:#fff;font-size:12px;font-weight:600}
+/* which part is being read, under the diagram: four segments, filled up to the current one; each jumps to its part */
+.sys-prog{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.sys-prog a{display:grid;gap:8px;padding:2px 0 6px;font-size:12.5px;font-weight:600;color:#8FA6C0;transition:color .4s}
+.sys-prog a::before{content:"";height:3px;border-radius:3px;background:rgba(255,255,255,.12);transition:background .5s var(--ease)}
+.sys-prog a:hover,.sys-prog a:focus-visible{color:#fff}
+.sys-prog a:focus-visible{outline:2px solid #7CC0FF;outline-offset:4px;border-radius:4px}
+.sys-prog a.done::before{background:#4C9BE8}
+.sys-prog a.on{color:#fff}.sys-prog a.on::before{background:linear-gradient(90deg,#4C9BE8,#E3473B)}
 /* one part at a time: the rest dims and its pipes stop */
 .sch [data-part]{transition:opacity .5s var(--ease)}
-.sch:not([data-step="all"]) [data-part]{opacity:.2}
+.sch:not([data-step="all"]) [data-part]{opacity:.42} /* the rest of the system stays readable */
 .sch:not([data-step="all"]) .flow[data-part]{opacity:0}
 .sch[data-step="heat"] [data-part~="heat"],.sch[data-step="store"] [data-part~="store"],.sch[data-step="move"] [data-part~="move"],.sch[data-step="return"] [data-part~="return"]{opacity:1}
 .sch[data-step="heat"] .flow[data-part~="heat"],.sch[data-step="store"] .flow[data-part~="store"],.sch[data-step="move"] .flow[data-part~="move"],.sch[data-step="return"] .flow[data-part~="return"]{opacity:.75}
-.sch[data-step="heat"] [data-part~="heat"] .box,.sch[data-step="store"] [data-part~="store"] .box,.sch[data-step="move"] [data-part~="move"] .box,.sch[data-step="return"] [data-part~="return"] .box{stroke:#7CC0FF}
-@media (prefers-reduced-motion:reduce){.sch [data-part],.sys-steps li{transition:none}}
+.sch[data-step="heat"] [data-part~="heat"] .box,.sch[data-step="store"] [data-part~="store"] .box,.sch[data-step="move"] [data-part~="move"] .box,.sch[data-step="return"] [data-part~="return"] .box{stroke:#7CC0FF;stroke-width:2.5;fill:#1B3A66}
+@media (prefers-reduced-motion:reduce){.sch [data-part],.sys-steps li,.eq img,.sys-prog a,.sys-prog a::before{transition:none}}
 /* sectors */
 .sx{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:stretch}
 .sx-pic{position:relative;min-height:420px;border-radius:26px;overflow:hidden;background:#dfe8f1}
@@ -676,13 +690,14 @@ button.busy{cursor:progress;opacity:.85}
         <g data-part="move return"><rect class="box" x="790" y="30" width="160" height="330" rx="14"/><g transform="translate(806 44)"><rect width="128" height="44" rx="8" fill="rgba(255,255,255,.04)" class="fin"/><circle class="tap" cx="22" cy="22" r="5"/><circle class="tap" cx="42" cy="22" r="5"/><circle class="tap" cx="62" cy="22" r="5"/><text class="sub" x="78" y="26">Floor 5</text></g><g transform="translate(806 104)"><rect width="128" height="44" rx="8" fill="rgba(255,255,255,.04)" class="fin"/><circle class="tap" cx="22" cy="22" r="5"/><circle class="tap" cx="42" cy="22" r="5"/><circle class="tap" cx="62" cy="22" r="5"/><text class="sub" x="78" y="26">Floor 4</text></g><g transform="translate(806 164)"><rect width="128" height="44" rx="8" fill="rgba(255,255,255,.04)" class="fin"/><circle class="tap" cx="22" cy="22" r="5"/><circle class="tap" cx="42" cy="22" r="5"/><circle class="tap" cx="62" cy="22" r="5"/><text class="sub" x="78" y="26">Floor 3</text></g><g transform="translate(806 224)"><rect width="128" height="44" rx="8" fill="rgba(255,255,255,.04)" class="fin"/><circle class="tap" cx="22" cy="22" r="5"/><circle class="tap" cx="42" cy="22" r="5"/><circle class="tap" cx="62" cy="22" r="5"/><text class="sub" x="78" y="26">Floor 2</text></g><g transform="translate(806 284)"><rect width="128" height="44" rx="8" fill="rgba(255,255,255,.04)" class="fin"/><circle class="tap" cx="22" cy="22" r="5"/><circle class="tap" cx="42" cy="22" r="5"/><circle class="tap" cx="62" cy="22" r="5"/><text class="sub" x="78" y="26">Floor 1</text></g></g>
       </svg></div>
           <div class="leg"><span><i style="background:#E3473B"></i>Hot water</span><span><i style="background:#F08A4B"></i>Solar heat</span><span><i style="background:#4C9BE8"></i>Return to be reheated</span></div>
+          <nav class="sys-prog" aria-label="The four parts"><a href="#part-heat" data-for="heat">01 Heat</a><a href="#part-store" data-for="store">02 Store</a><a href="#part-move" data-for="move">03 Move</a><a href="#part-return" data-for="return">04 Return</a></nav>
         </div>
       </div>
       <ol class="sys-steps">
-        <li data-step="heat"><em>01 · Heat</em><h3>Heat pumps, plus solar if the roof allows</h3><p>Heat pumps move warmth from the air into the water, using roughly a quarter to a third of the power of an electric heater. Solar panels on the roof add free heat on sunny days.</p><a class="link" href="products/deron-air-to-water-heat-pump">Deron air-to-water heat pumps <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
-        <li data-step="store"><em>02 · Store</em><h3>A storage tank sized for your busiest hour</h3><p>An insulated tank holds enough hot water for the morning rush, so the last guest gets the same hot shower as the first.</p><a class="link" href="products/haase-energy-storage-tank">HAASE energy storage tanks <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
-        <li data-step="move"><em>03 · Move</em><h3>A pump that keeps every floor hot</h3><p>A circulation pump sends hot water up the riser and round every floor, so the tap on the top floor runs hot in seconds.</p><a class="link" href="products/wilo-pumps">Wilo circulation pumps <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
-        <li data-step="return"><em>04 · Return</em><h3>A return loop, so nothing is wasted</h3><p>Water that cools in the pipes flows back to the tank to be reheated, instead of running down the drain while someone waits for hot water.</p><a class="link" href="products/aquaplast-ppr-pipes">Aquaplast heat-resistant pipes <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
+        <li data-step="heat" id="part-heat"><figure class="eq"><img src="assets/img/dpy/deron-units-row.webp" width="1280" height="960" alt="Deron heat pumps on a rooftop" srcset="assets/img/dpy/deron-units-row-800.webp 800w, assets/img/dpy/deron-units-row.webp 1280w" sizes="(max-width:980px) 100vw, 440px" loading="lazy"><figcaption>Deron heat pumps</figcaption></figure><em>01 · Heat</em><h3>Heat pumps, plus solar if the roof allows</h3><p>Heat pumps move warmth from the air into the water, using roughly a quarter to a third of the power of an electric heater. Solar panels on the roof add free heat on sunny days.</p><a class="link" href="products/deron-air-to-water-heat-pump">Deron air-to-water heat pumps <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
+        <li data-step="store" id="part-store"><figure class="eq"><img src="assets/img/dpy/haase-tank-photo.webp" width="1000" height="750" alt="A HAASE energy storage tank" srcset="assets/img/dpy/haase-tank-photo-800.webp 800w, assets/img/dpy/haase-tank-photo.webp 1000w" sizes="(max-width:980px) 100vw, 440px" loading="lazy"><figcaption>HAASE storage tank</figcaption></figure><em>02 · Store</em><h3>A storage tank sized for your busiest hour</h3><p>An insulated tank holds enough hot water for the morning rush, so the last guest gets the same hot shower as the first.</p><a class="link" href="products/haase-energy-storage-tank">HAASE energy storage tanks <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
+        <li data-step="move" id="part-move"><figure class="eq cut"><img src="assets/img/dpy/wilo-booster-triple.webp" width="1053" height="1328" alt="A Wilo booster pump set" srcset="assets/img/dpy/wilo-booster-triple-800.webp 800w, assets/img/dpy/wilo-booster-triple.webp 1053w" sizes="(max-width:980px) 100vw, 440px" loading="lazy"><figcaption>Wilo pump set</figcaption></figure><em>03 · Move</em><h3>A pump that keeps every floor hot</h3><p>A circulation pump sends hot water up the riser and round every floor, so the tap on the top floor runs hot in seconds.</p><a class="link" href="products/wilo-pumps">Wilo circulation pumps <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
+        <li data-step="return" id="part-return"><figure class="eq cut"><img src="assets/img/dpy/aquaplast.webp" width="340" height="276" alt="Aquaplast PPR pipes, an elbow and a valve" loading="lazy"><figcaption>Aquaplast pipes</figcaption></figure><em>04 · Return</em><h3>A return loop, so nothing is wasted</h3><p>Water that cools in the pipes flows back to the tank to be reheated, instead of running down the drain while someone waits for hot water.</p><a class="link" href="products/aquaplast-ppr-pipes">Aquaplast heat-resistant pipes <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
       </ol>
     </div>
   </div>
@@ -774,6 +789,8 @@ const { $, $$, RM, go, quote } = DPY
     if (sch.dataset.step === k) return
     sch.dataset.step = k
     steps.forEach(li => li.classList.toggle('on', li.dataset.step === k))
+    const at = steps.findIndex(li => li.dataset.step === k)
+    $$('.sys-prog a').forEach((a, i) => { a.classList.toggle('on', i === at); a.classList.toggle('done', at > -1 && i < at) })
     if (x.scrollWidth > x.clientWidth + 4) x.scrollTo({ left: CX[k] * x.scrollWidth / 1000 - x.clientWidth / 2, behavior: RM ? 'auto' : 'smooth' })
   }
   // the step being read is the one whose heading is nearest the reading line: the diagram's middle on wide screens,
