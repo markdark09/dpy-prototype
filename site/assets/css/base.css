@@ -1,0 +1,423 @@
+/* DPY Mercantile: styles every page shares, the homepage included: font, colours, type, buttons, the header and menu,
+   the footer and the "Ask DPY" chat. Inner-page components are in site.css. */
+@font-face{font-family:'Manrope';font-style:normal;font-weight:300 800;font-display:swap;src:url(../fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:300 800;font-display:swap;src:url(../fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{
+  --ink:#0E1116; --ink2:#2B323B; --mute:#58626D; --dim:#6B7580; --line:#E3E8ED; --paper:#FFFFFF; --soft:#F2F5F8; --ice-bg:#EAF2FA; --sand:#FBF3EC;
+  --navy:#013C80; --blue:#0D68C3; --sky:#5FA8EC; --ice:#CFE6FB;
+  --red:#C70A0E; --red2:#E3262B; --hot:#FF5A3C; --night:#0A1830;
+  --font:'Manrope',system-ui,sans-serif;
+  --g:max(clamp(16px,4vw,56px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)); --max:1240px;
+  --ease:cubic-bezier(.2,.7,0,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --sh:0 24px 50px -28px rgba(1,30,70,.35); --sh-s:0 10px 26px -16px rgba(1,30,70,.3);
+  --hair:rgba(1,30,70,.09);
+  /* a hairline round every white card, so it holds its shape on pale backgrounds and dim screens */
+  --card:0 0 0 1px var(--hair),0 1px 0 rgba(1,30,70,.05),0 16px 34px -28px rgba(1,30,70,.4);
+  --lift:0 1px 0 rgba(1,30,70,.05),0 16px 34px -28px rgba(1,30,70,.4); /* the same shadow for cards that draw their own edge (lit cards) */
+  --ink-soft:#56637A;   /* a heading's second line: 6.1:1 on white */
+  --lede:#4A5563;       /* intro text: 7.6:1 on white */
+  --field-line:#8A95A1; /* form fields and choice chips: 3:1 on white, the minimum for a control's edge */
+  --sky1:#C3DBF6; --sky2:#E0ECFA; /* the soft sky at the top of every page */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg,canvas{display:block;max-width:100%}
+img{height:auto}
+/* pictures and links can't be dragged off the page; dragging across a link (a phone number) selects its text to copy */
+img,a{-webkit-user-drag:none}
+a[href^="tel:"]{white-space:nowrap} /* a phone number never breaks in the middle */
+/* with a mouse, phone numbers shown as text select like text, so they can be copied (a link can't be drag-selected);
+   on touch screens they stay tap-to-call, and buttons stay buttons */
+@media (hover:hover) and (pointer:fine){a[href^="tel:"]:not(.btn):not(.msgr){pointer-events:none;cursor:text}}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.thin{text-wrap:balance}p,blockquote,li{text-wrap:pretty}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600}
+.skip:focus{top:16px}
+html{scroll-padding-top:88px} /* a focused link or field never hides under the fixed header */
+[tabindex="-1"]:focus{outline:none} /* a section an in-page link moved the keyboard to (site.js arrive) */
+a,button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation} /* taps answer at once, no grey flash on Android */
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--g)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+
+/* ---------- type ---------- */
+.thin{font-weight:380;letter-spacing:-.035em;line-height:1.08;margin:0;color:var(--ink)}
+.h2{font-size:clamp(2rem,3.6vw,3.1rem)}
+/* section and page headings: two tones. The first line in solid ink at 600, the rest in a dark slate (6.1:1), readable
+   on every screen (the old grey-to-light gradient faded the second line to 3.5:1 and blurred on low-resolution monitors) */
+.h1.thin,.h2.thin{color:var(--ink-soft)}
+.h2::first-line,.h1::first-line{font-weight:600}
+.h1.thin::first-line,.h2.thin::first-line{color:var(--ink)}
+.h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+/* no line before the label: a short dash there reads as an em dash */
+.dark .thin,.thin.on-dark{color:#A9BCD3}
+.dark .thin::first-line,.thin.on-dark::first-line{color:#fff}
+.dark .kick{color:#7CC0FF}
+.dark .lede{color:#B4C4D8}
+
+/* figures line up in tables, specs and count-up stats, and don't jitter while counting */
+table,.stats,.facts,.spec,.specs{font-variant-numeric:tabular-nums}
+
+/* ---------- lit cards ----------
+   A card's edge is a real 1px border drawn with a gradient: at rest the same quiet hairline as other cards; under the
+   pointer (or with focus inside) it darkens a little, in one colour, and a
+   soft blue light sits where the pointer is (site.js sets --mx and --my, mouse and trackpad only). Each card's own rule
+   uses `border:1px solid transparent; background:var(--lit)` and lists the four properties below in its transition.
+   They are registered so they fade instead of switching. */
+@property --e1{syntax:"<color>";inherits:false;initial-value:rgba(1,30,70,.08)}
+@property --e2{syntax:"<color>";inherits:false;initial-value:rgba(1,30,70,.08)}
+@property --e4{syntax:"<color>";inherits:false;initial-value:rgba(1,30,70,.08)}
+@property --sp{syntax:"<number>";inherits:false;initial-value:0}
+.model,.pc,.bc,.plan,.ty,.way,.co,.sy,.job{
+  --lit:radial-gradient(300px circle at var(--mx,50%) var(--my,-30%),rgba(95,168,236,calc(var(--sp) * .16)),rgba(95,168,236,0) 70%) padding-box,
+    var(--fill,linear-gradient(#fff,#fff)) padding-box,
+    linear-gradient(140deg,var(--e1),var(--e2) 38%,rgba(1,30,70,.06) 62%,var(--e4)) border-box}
+/* and a soft shade travels round every card's edge, one colour that fades away at both ends, so a card is never a plain box. It is a
+   1.5px ring of its own (::after, masked to the edge), so each frame repaints the ring only, never the card's content;
+   it runs only while the card is on screen (site.js adds .edge-run), and stands still with reduced motion. */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:135deg}
+.model,.pc,.bc,.plan,.ty,.way,.co,.sy,.job{position:relative}
+.model::after,.pc::after,.bc::after,.plan::after,.ty::after,.way::after,.co::after,.sy::after,.job::after{content:"";position:absolute;inset:-1px;z-index:3;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--ang),rgba(1,30,70,0) 0deg,rgba(1,30,70,.06) 30deg,rgba(1,30,70,.32) 70deg,rgba(1,30,70,.06) 110deg,rgba(1,30,70,0) 140deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  opacity:.6;transition:opacity .5s}
+.bc::after,.co::after{inset:0} /* these clip their photo to the card, so the ring sits just inside the edge */
+.edge-run::after{animation:edge-run 11s linear infinite;animation-delay:var(--edge-delay,0s)}
+@keyframes edge-run{from{--ang:0deg}to{--ang:360deg}}
+.model:hover::after,.pc:hover::after,.bc:hover::after,.plan:hover::after,.ty:hover::after,.way:hover::after,.co:hover::after,.sy:hover::after,.job:hover::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.edge-run::after{animation:none}}
+.model:hover,.pc:hover,.bc:hover,.plan:hover,.ty:hover,.way:hover,.co:hover,.sy:hover,.job:hover,
+.model:focus-within,.pc:focus-within,.bc:focus-within,.ty:focus-within,.sy:focus-within,.job:focus-within{
+  --e1:rgba(1,30,70,.2);--e2:rgba(1,30,70,.14);--e4:rgba(1,30,70,.2);--sp:1}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;white-space:nowrap;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%); /* a soft sheen on top */
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 28px -14px rgba(14,17,22,.55);transition:transform .4s var(--ease),background-color .3s,color .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);background-color:#000}
+.btn:active{transform:translateY(0) scale(.98);transition-duration:.08s}
+/* the red one carries a glow in its own colour, and warms up on hover */
+.btn.red{background-color:var(--red);background-image:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 30px -14px rgba(199,10,14,.7)}
+.btn.red:hover{background-color:var(--red2);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 36px -12px rgba(227,38,43,.75),0 0 0 4px rgba(227,38,43,.12)}
+/* secondary: white with an edge, never grey (a grey filled button beside a red one read as switched off) */
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #C3CCD6,0 1px 2px rgba(1,30,70,.06)}
+.btn.ghost:hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink),0 8px 18px -12px rgba(1,30,70,.35)}
+.btn.white{background:#fff;color:var(--ink)}
+.btn.white:hover{background:#EAF2FA}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn.sm{height:38px;padding:0 16px;font-size:13px}
+.btn svg{width:16px;height:16px;flex:none}
+.link{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--red);padding-bottom:1px}
+.link svg{width:14px;height:14px;transition:transform .4s var(--ease)}
+.link:hover svg{transform:translateX(3px)}
+
+/* ---------- nav (same as the homepage, but links go to pages) ---------- */
+.nav{position:fixed;left:0;right:0;top:0;z-index:60;transition:background .4s,box-shadow .4s}
+/* scrolled: an opaque bar, so the page never shows through behind the links */
+.nav.solid{background:#fff;box-shadow:0 1px 0 var(--line),0 10px 28px -22px rgba(1,30,70,.45)}
+.nav-in{display:grid;grid-template-columns:1fr auto 1fr;column-gap:20px;align-items:center;height:76px;transition:height .35s var(--ease)} /* the gap keeps the menu off the phone number when it shows (from 1361px), instead of touching it */
+/* the header always stays; once the page scrolls it gets a little shorter (62px: sticky bars and diagrams sit just under it) */
+.nav.solid .nav-in{height:62px}
+.brand img{width:132px;height:auto}
+.pill{position:relative;display:flex;gap:2px;list-style:none;margin:0;padding:4px;border-radius:999px;background:rgba(226,232,238,.85);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.pill li{position:relative;z-index:1}
+/* 13px sides (was 15): the 32px it frees leaves room for the search icon beside the logo on every width */
+.pill a{display:block;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:500;color:var(--ink2);transition:color .3s,background .3s}
+.pill a:hover{color:var(--ink)}
+.pill a[aria-current="page"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px -4px rgba(0,0,0,.25)}
+.nav-cta{justify-self:end;display:flex;align-items:center;gap:8px}
+.nav .btn{height:40px;padding:0 20px}
+.ql-n{display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-right:-8px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:700;transition:transform .4s var(--spring)}
+.ql-n[hidden]{display:none}
+.ql-n.pop{transform:scale(1.35)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:var(--sh-s)}
+.menu-btn i{display:block;width:16px;height:1.5px;margin:4px auto;background:var(--ink);transition:transform .3s}
+.menu-open .menu-btn i:first-of-type{transform:translateY(2.75px) rotate(45deg)}
+.menu-open .menu-btn i:last-of-type{transform:translateY(-2.75px) rotate(-45deg)}
+.nav-cta{gap:10px}
+/* call: the number on wide screens, a round phone button where space is short */
+.nav .btn.red .ql-n{background:#fff;color:var(--red)}
+.menu-btn{position:relative}
+/* site search: an icon beside the logo on wide screens (the right side of the header is full), a field at the top
+   of the phone menu. The wrapper keeps the header a three-column grid. */
+.nav-start{display:flex;align-items:center;gap:14px;min-width:0}
+.nav-srch{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:color .25s,box-shadow .25s}
+.nav-srch svg{width:17px;height:17px}
+.nav-srch:hover{color:var(--red);box-shadow:inset 0 0 0 1px #F3C9CA}
+.sh-srch label{position:relative;display:block}
+.sh-srch svg{position:absolute;left:16px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.sh-srch input{width:100%;height:48px;padding:0 16px 0 44px;border:0;border-radius:999px;background:var(--soft,#F3F6FA);font:inherit;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.sh-srch input:focus{outline:2px solid var(--blue);outline-offset:2px}
+.menu-btn .ql-n{position:absolute;top:-4px;right:-4px;margin:0}
+/* the phone menu: opaque, links come in one after another, and the ways to reach DPY sit under them */
+.sheet{position:fixed;inset:0;z-index:55;background:#fff;display:grid;align-content:start;gap:22px;padding:104px var(--g) calc(32px + var(--sb,0px));overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility 0s .35s}
+.sh-links{display:grid;gap:2px}
+.sheet .sh-links a{justify-self:start;padding:4px 0;font-size:30px;font-weight:300;letter-spacing:-.03em;opacity:0;transform:translateY(10px);transition:opacity .4s calc(var(--i) * 35ms),transform .5s var(--ease) calc(var(--i) * 35ms)}
+.sheet .sh-links a[aria-current="page"]{font-weight:600}
+.sheet .sh-q{justify-self:start;font-size:15px;font-weight:600;letter-spacing:0}
+.sh-contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:20px;border-top:1px solid var(--line)}
+.sh-contact > a,.sh-num{display:grid;gap:2px;padding:12px 14px;border-radius:16px;background:var(--soft,#F3F6FA)}
+.sh-num{grid-column:1/-1}.sh-num b a{color:inherit}.sh-num b a:hover{color:var(--red)}
+.sh-contact small{font-size:12px;color:var(--mute)}
+.sh-contact b{font-size:16px;font-weight:600;color:var(--ink)}
+.sh-msg{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.sheet .msgr{height:40px;padding:0 14px;font-size:13px}
+.sh-contact p{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--mute)}
+.sh-contact p svg{width:15px;height:15px}
+.menu-open .sheet{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s}
+.menu-open .sheet .sh-links a{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.sheet .sh-links a{transform:none;transition:opacity .2s}}
+html.menu-lock{overflow:hidden}
+
+/* dark-hero pages: white logo until the nav turns solid */
+:is(.pg-business,.pg-careers,.pg-about):not(.menu-open) .nav:not(.solid) .brand img{content:url(../brand/dpy-logo-white.svg)} /* the photo headers (For Business, Careers, About) */
+
+/* messaging buttons */
+.msgr{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:#fff}
+.msgr svg{width:18px;height:18px}
+.msgr.fb{background:linear-gradient(135deg,#0866D9,#A033FF)} /* Messenger blue, dark enough for white text (5.4:1) */
+.msgr.vb{background:#665CAC} /* Viber purple, dark enough for white text (4.5:1) */
+
+/* ---------- footer ---------- */
+.foot{position:relative;padding:70px 0 26px;overflow:hidden; /* ends on the warmest light of the page */
+  background:radial-gradient(1300px 520px at 50% 100%,rgba(255,160,105,.34),rgba(255,170,120,0) 70%),linear-gradient(180deg,var(--from,#FBF3EC) 0,#FBF3EC 200px,#F5E4D7 100%)}
+.foot-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:56px;padding:28px 30px;border-radius:26px;color:#fff;background:radial-gradient(90% 120% at 0% 0%,#E3262B 0%,rgba(227,38,43,0) 60%),linear-gradient(120deg,#C70A0E 0%,#7A0F2E 45%,#0A1830 100%);box-shadow:0 30px 60px -40px rgba(120,10,20,.7)}
+.foot-cta b{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.02em}
+.foot-cta span{font-size:14px;color:rgba(255,255,255,.8)}
+.foot-cta .acts{display:flex;gap:10px;flex-wrap:wrap}
+.foot-cta .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.foot-cta .btn.line:hover{background:#fff;color:var(--ink)}
+.ft{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:30px}
+.ft .logo img{width:150px}
+.ft .logo p{font-size:14px;color:var(--mute);max-width:230px;margin:12px 0 16px}
+.ft .logo .gk{width:92px;opacity:.9}
+.ft h2{margin:4px 0 12px;font-size:13px;font-weight:600;letter-spacing:0}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ft ul a,.ft ul li{font-size:12.5px;color:#58616B} /* 5.1:1 even where the sand is darkest */
+.ft ul a:hover{color:var(--red)}
+.ft .soc{display:flex;gap:8px;margin-top:14px}
+.ft .soc a{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 1px 0 rgba(1,30,70,.06);transition:background .3s,color .3s}
+.ft .soc a:hover{background:var(--ink);color:#fff}
+.ft .soc svg{width:16px;height:16px}
+.base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:50px;padding-top:20px;border-top:1px solid rgba(120,70,40,.15);font-size:13px;color:#6A5A50}
+.base a{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- "Ask DPY" assistant (front-end prototype: answers come from the site's own content) ---------- */
+.ink-def{position:absolute;width:0;height:0;overflow:hidden}
+.ask{position:fixed;right:22px;bottom:22px;z-index:80;font-size:14px;transition:opacity .3s,transform .3s,visibility 0s}
+.ask.away:not(.open){opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,visibility 0s .3s} /* until the visitor scrolls (ask.js); never while the chat is open */
+.ask-btn{position:relative;display:flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 8px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;box-shadow:0 18px 40px -14px rgba(1,20,50,.55);transition:transform .5s var(--ease),opacity .3s}
+.ask-btn:hover{transform:translateY(-2px)}
+.ask-btn .av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ask .drop{position:relative;display:block;width:28px;height:28px}
+.ask .drop svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ask .drop .hot{position:absolute;inset:0;opacity:0;animation:warm 7s ease-in-out infinite;will-change:opacity} /* cold to hot and back as an opacity cross-fade: the GPU handles it, nothing repaints */
+@keyframes warm{0%,40%{opacity:0}60%,70%{opacity:1}92%,100%{opacity:0}}
+.ask .av{position:relative}
+.ask .drop{transform-origin:50% 85%}
+.ask-btn .drop{animation:wobble 4.2s cubic-bezier(.3,.7,.3,1) infinite}
+@keyframes wobble{0%,62%,100%{transform:none}68%{transform:translateY(-3px) scale(.9,1.12)}76%{transform:translateY(0) scale(1.12,.86)}84%{transform:scale(.96,1.05)}92%{transform:scale(1.02,.98)}}
+.ask-btn .av::after{content:"";position:absolute;left:50%;bottom:5px;width:22px;height:6px;margin-left:-11px;border-radius:50%;border:1.5px solid rgba(13,104,195,.5);opacity:0;animation:ripple 4.2s ease-out infinite}
+@keyframes ripple{0%,74%{opacity:0;transform:scale(.4)}78%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.ask.thinking .ask-hd .drop{animation:bob .7s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) scale(.94,1.06)}}
+.ask-btn .dot{position:absolute;left:36px;top:7px;width:10px;height:10px;border-radius:50%;background:#2BD46A;box-shadow:0 0 0 2px var(--ink)}
+.ask.open .ask-btn{opacity:0;pointer-events:none;transform:scale(.9)}
+.ask-tip{position:absolute;right:0;bottom:66px;width:230px;padding:12px 32px 12px 14px;border-radius:16px 16px 4px 16px;background:#fff;color:var(--ink);font-size:14px;line-height:1.4;box-shadow:0 16px 36px -16px rgba(1,30,70,.5);opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden;transition:opacity .4s,transform .5s var(--ease),visibility 0s .4s}
+.ask-tip.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .4s,transform .5s var(--ease),visibility 0s}
+.ask-tip button{position:absolute;right:8px;top:8px;width:20px;height:20px;border-radius:50%;font-size:14px;line-height:1;color:var(--dim)}
+.ask-win{position:absolute;right:0;bottom:0;width:380px;height:min(600px,calc(100svh - 120px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -30px rgba(1,20,50,.55),0 0 0 1px rgba(1,30,70,.06);opacity:0;transform:translateY(16px) scale(.97);transform-origin:100% 100%;pointer-events:none;visibility:hidden;transition:opacity .35s,transform .5s var(--ease),visibility 0s .35s}
+.ask.open .ask-win{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .35s,transform .5s var(--ease),visibility 0s}
+.ask-hd{display:flex;align-items:center;gap:10px;padding:14px 14px 14px 16px;background:linear-gradient(135deg,#0A1830,#0D3A73);color:#fff}
+.ask-hd .av{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center}
+
+.ask-hd b{display:block;font-size:15px;font-weight:600}
+.ask-hd small{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#9DB4CF}
+.ask-hd small::before{content:"";width:7px;height:7px;border-radius:50%;background:#2BD46A}
+.ask-hd button{position:relative;margin-left:auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:18px;line-height:1}
+.ask-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;background:#F6F8FA}
+.msg{max-width:86%;padding:10px 13px;border-radius:16px;line-height:1.5;font-size:13.5px;animation:msgIn .4s var(--ease) both}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}}
+.msg.bot{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:5px;box-shadow:0 1px 0 rgba(1,30,70,.06)}
+.msg.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:5px}
+.msg p{margin:0}.msg p + p,.msg ul{margin-top:6px}
+.msg ul{padding-left:18px;margin-bottom:0}
+.msg a{color:var(--blue);font-weight:600}
+.msg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.msg .acts a{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px}
+.msg .acts a.l{background:var(--soft);color:var(--ink)}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:16px;background:#fff}
+.typing i{width:6px;height:6px;border-radius:50%;background:#A9B4BF;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{30%{transform:translateY(-4px);background:var(--ink2)}}
+.ask-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;background:#F6F8FA;scrollbar-width:none}
+.ask-chips button{flex:none;height:32px;padding:0 12px;border-radius:999px;background:#fff;font-size:12.5px;font-weight:600;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line);transition:background .3s,color .3s}
+.ask-chips button:hover{background:var(--ink);color:#fff}
+.ask-in{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.ask-in input{flex:1;min-width:0;height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font:inherit;font-size:14px;outline:none;background:#fff}
+.ask-in input:focus{border-color:var(--blue)}
+.ask-in input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.ask-in button{flex:none;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+.ask-in svg{width:16px;height:16px}
+.ask-note{margin:0;padding:0 14px 10px;font-size:10.5px;color:var(--dim);text-align:center}
+@media (max-width:560px){.ask{right:14px;bottom:14px}.ask-btn{height:50px;padding:0 8px}.ask-btn span{display:none}.ask-win{position:fixed;left:0;right:0;bottom:0;width:auto;height:88svh;border-radius:22px 22px 0 0}}
+.ask-alt{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px 10px;font-size:11.5px;color:var(--mute)}
+.ask-alt .msgr{height:28px;padding:0 10px;font-size:11.5px}.ask-alt .msgr svg{width:14px;height:14px}
+
+/* ---------- quote list (inside quote forms; filled by site.js) ---------- */
+.ql{padding:14px;border-radius:18px;background:#F4F7FA}
+.ql[hidden]{display:none}
+.ql h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:13px;font-weight:700}
+.ql h3 button{font-size:12px;font-weight:600;color:var(--mute);text-decoration:underline}
+.ql ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ql li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:6px 8px 6px 6px;border-radius:14px;background:#fff}
+.ql li img,.ql li .ni{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#F4F7FA}
+.ql li .ni{display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--mute)}
+.ql li a{font-size:13.5px;font-weight:600;line-height:1.3}
+.ql li button{position:relative;width:30px;height:30px;border-radius:50%;color:var(--mute);font-size:16px}
+.ql li button:hover{background:#FFF0F0;color:var(--red)}
+.ql .more{margin-top:10px;font-size:12.5px}
+
+/* ---------- shared breakpoints: the menu folds into the button below 980px (six links and the quote button need the room) ---------- */
+/* the call number shrinks to a round phone button, then the links fold into the menu; the quote button stays until phones */
+@media (max-width:1099px){.pill{display:none}.menu-btn{display:block}.nav-in{grid-template-columns:1fr auto}.nav-srch{display:none}} /* the seven links, search and the quote button fit from 1100px; below that, the menu button (search is in the menu) */
+@media (max-width:560px){.nav .btn.qt{height:44px;padding:0 16px;font-size:13.5px}} /* phones keep the quote button (the header has no phone number) */
+@media (max-width:380px){.sh-contact{grid-template-columns:1fr}}
+@media (max-width:980px){.ft{grid-template-columns:1fr 1fr}.ft .logo{grid-column:1/-1}}
+@media (max-width:640px){.foot-cta{padding:24px 22px}}
+.lite .ask-btn .drop,.lite .ask-btn .av::after,.lite .ask .drop .hot{animation:none!important}
+/* touch screens: the small buttons get a 44px hit area without changing how they look */
+@media (pointer:coarse){
+  .ask-tip button::after,.ctray li button::after,.ql li button::after,.ask-hd button::after,.ft .soc a::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+  .ask-chips button,.ask-alt .msgr{height:40px}
+}
+/* phones: lift the chat button above a page's own bottom bar (product pages) */
+@media (max-width:640px){.qbar-on .ask{bottom:84px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.menu-open .ask{opacity:0;pointer-events:none}
+
+/* ---------- compare: the button on product cards and pages, and the bar that collects them ---------- */
+.cmpb{position:relative;z-index:2;flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);transition:background .3s,color .3s,box-shadow .3s}
+.cmpb svg{width:16px;height:16px}
+.cmpb:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cmpb[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.cmpb.wide{display:inline-flex;gap:6px;width:auto;height:46px;padding:0 18px;border-radius:999px;font-size:13.5px;font-weight:600}
+.cmpb .on{display:none}.cmpb[aria-pressed="true"] .on{display:inline}.cmpb[aria-pressed="true"] .of{display:none}
+.ctray{position:fixed;left:50%;bottom:20px;z-index:70;transform:translate(-50%,140%);transition:transform .55s var(--ease);max-width:calc(100% - 24px)}
+.ctray.on{transform:translate(-50%,0)}
+.ctray:not(.on){visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s} /* empty: out of view and out of the tab order */
+.ct-in{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(14,17,22,.94);color:#fff;box-shadow:0 24px 50px -18px rgba(1,20,50,.6)}
+.ct-k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9DB4CF}
+.ctray ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.ctray li{position:relative;width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:9px;font-weight:800;color:var(--mute)}
+.ctray li img{max-width:36px;max-height:38px;width:auto;object-fit:contain}
+.ctray li.e{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
+.ctray li button{position:absolute;right:-5px;top:-5px;width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;line-height:1}
+.ct-note{margin:0;font-size:12px;color:#CFE0F2;max-width:180px;line-height:1.3}
+.ct-note:empty{display:none}
+.ct-go b{display:grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:rgba(255,255,255,.22);font-size:11px}
+.ct-go.dis{opacity:.55;cursor:default}
+.ct-x{font-size:12.5px;font-weight:600;color:#9DB4CF;padding:0 10px 0 2px}
+.ct-x:hover{color:#fff}
+.ctray-on .ask{bottom:94px}
+@media (max-width:640px){
+  .ctray{bottom:12px;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));transform:translateY(140%);max-width:none}.ctray.on{transform:none}
+  .ct-in{gap:8px;padding:8px;border-radius:22px}.ct-k{display:none}.ctray li{width:38px;height:38px}.ctray li img{max-width:30px;max-height:32px}
+  .ct-note{display:none}.ct-go{margin-left:auto;padding:0 12px}.ct-x{padding:0 4px}
+  .ctray-on .ask{bottom:80px}.qbar-on .ctray{bottom:80px}.qbar-on.ctray-on .ask{bottom:148px}
+}
+
+/* ---------- "a registered business" row with the BIR Registration Seal Badge (BIR requires it visible and scannable) ---------- */
+.trust{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-top:44px;padding-top:26px;border-top:1px solid rgba(120,70,40,.15)}
+.trust .k{margin:0 0 10px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.trust ul{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;margin:0;padding:0;font-size:13px;font-weight:600;color:var(--ink2)}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust li i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#1E9E55;color:#fff}
+.trust li svg{width:11px;height:11px}
+.trust .seal{flex:none;display:block;border-radius:10px;transition:opacity .3s}.trust .seal:hover{opacity:.8}
+.trust img{display:block;width:340px;height:auto} /* QR about 90 px: scannable from a screen; the badge opens the same page the QR does */
+.trust + .base{margin-top:26px}
+@media (max-width:640px){.trust{gap:18px}.trust .seal{flex:1 1 100%;max-width:360px}.trust img{width:100%}}
+/* forms, shared by every page: the spam trap people never see, the line that says what to fix, the busy button */
+.hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.f-err{grid-column:1/-1;margin:0;font-size:13.5px;font-weight:600;color:var(--red)}
+.f-err:empty{display:none}
+button.busy{cursor:progress;opacity:.85}
+.spin{width:16px;height:16px;margin-right:8px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+/* phones and tablets: 16px fields, or iOS zooms the page when one is tapped */
+@media (hover:none),(max-width:760px){:is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden]),select,textarea){font-size:16px!important}}
+
+/* iPhones: fixed controls stay clear of the notch and the home bar (the viewport meta has viewport-fit=cover).
+   --sb is 0 everywhere else, so these match the positions above. */
+:root{--sb:env(safe-area-inset-bottom,0px);--sr:env(safe-area-inset-right,0px)}
+.ask{right:calc(22px + var(--sr));bottom:calc(22px + var(--sb))}
+.ctray{bottom:calc(20px + var(--sb))}
+.ctray-on .ask{bottom:calc(94px + var(--sb))}
+.sheet{padding-bottom:calc(40px + var(--sb))}
+@media (max-width:640px){.qbar-on .ask{bottom:calc(84px + var(--sb))}.ctray{bottom:calc(12px + var(--sb))}.ctray-on .ask{bottom:calc(80px + var(--sb))}.qbar-on .ctray{bottom:calc(80px + var(--sb))}.qbar-on.ctray-on .ask{bottom:calc(148px + var(--sb))}}
+@media (max-width:560px){.ask{right:calc(14px + var(--sr));bottom:calc(14px + var(--sb))}.ask-win{padding-bottom:var(--sb)}}
+
+/* phones: on the long forms (quote, service) the send button stays at the bottom of the screen while the form is on
+   screen, and the note beside it stays in place. The chat button steps aside meanwhile (site.js sets .form-on). */
+@media (max-width:640px){
+  .form .f-sub,.qt-form .qt-sub{display:contents}
+  .form .f-sub small,.qt-form .qt-sub small{grid-column:1/-1;max-width:none}
+  .form .f-sub .btn,.qt-form .qt-sub .btn{grid-column:1/-1;position:sticky;bottom:calc(12px + var(--sb));z-index:2;width:100%;justify-content:center;box-shadow:0 0 0 6px #fff,0 18px 36px -12px rgba(1,20,50,.45)}
+  .qt-form .qt-done{z-index:3}
+  /* a field the visitor taps or tabs to is scrolled clear of the stuck Send button, never under it (WCAG 2.4.11) */
+  .form :is(input,select,textarea),.qt-form :is(input,select,textarea){scroll-margin-bottom:calc(84px + var(--sb))}
+  .ask{transition:opacity .3s,transform .3s,visibility 0s}
+  .form-on .ask:not(.open){opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+}
+
+/* moving between pages: a short cross-fade with the header and the chat button held still, and a product's photo
+   carried from its card to its page (site.js names the clicked card's photo). Chrome, Edge and Safari 18.2+;
+   other browsers simply load the page. Off for reduced motion. */
+@view-transition{navigation:auto}
+.nav{view-transition-name:site-nav}
+.ask{view-transition-name:ask}
+.plinth ~ img.main{view-transition-name:product-photo}
+::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* ---------- the water (assets/js/water.js): one continuous sheet of water light from the hero to the footer. Every
+   section that holds a piece of it is its own layer (isolation), so its canvas (z-index -1) sits over the section's
+   own colour and under its content ---------- */
+.has-water{position:relative;isolation:isolate}
+/* one background for the whole page (page-bg.js paints it on <main> and the footer): the sections' own colours step
+   aside, except the pieces that are pictures */
+.page-bg main > section:not(.hero,.band,.bh,.ch){background:none!important}
+.water{position:absolute;left:0;top:0;display:block;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0}
+.water.on{opacity:1}
+/* the photo headers' dark overlay covers their water, so the next section's water fades in instead of starting at a line */
+:is(.bh,.ch) + section > .water{-webkit-mask:linear-gradient(180deg,transparent,#000 300px);mask:linear-gradient(180deg,transparent,#000 300px)}
+
+/* ---------- attach files to a quote request (DPY.attach in site.js): a dashed box that opens the picker or takes dropped files, and the list of chosen files ---------- */
+.att .lb .opt{font-weight:400;color:var(--mute)}
+.att .att-drop{position:relative;display:flex;align-items:center;gap:12px;min-height:58px;margin:0;padding:10px 16px;border-radius:14px;border:1.5px dashed #C3CFDC;background:#F8FAFC;color:var(--ink2);font-size:14px;font-weight:400;line-height:1.4;cursor:pointer;transition:border-color .25s,background .25s,box-shadow .25s}
+.att .att-drop input[type=file]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.att .att-drop svg{flex:none;width:22px;height:22px;color:var(--blue)}
+.att .att-drop b{font-weight:700;color:var(--ink)}
+.att .att-drop:hover{border-color:var(--blue);background:#fff}
+.att .att-drop:focus-within{border-color:var(--blue);border-style:solid;background:#fff;box-shadow:0 0 0 4px rgba(13,104,195,.12)}
+.att .att-drop.over{border-color:var(--blue);border-style:solid;background:#EEF5FD}
+.att.bad .att-drop{border-color:var(--red);background:#FFF6F6}
+.att.full-up .att-drop{opacity:.5;cursor:not-allowed}.att.full-up .att-drop input{pointer-events:none}
+.att-hint{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.att-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.att-list:empty{display:none}
+.att-list li{display:flex;align-items:center;gap:10px;min-width:0;padding:4px 4px 4px 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;animation:att-in .3s var(--ease)}
+.att-list .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--ink)}
+.att-list .sz{flex:none;color:var(--mute);font-size:12.5px}
+.att-list button{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--mute);transition:background .2s,color .2s}
+.att-list button svg{width:14px;height:14px}
+.att-list button:hover,.att-list button:focus-visible{background:#FFF0F0;color:var(--red)}
+@keyframes att-in{from{opacity:0;transform:translateY(-4px)}}
+@media (hover:none){.att-or{display:none}}

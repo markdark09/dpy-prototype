@@ -3,13 +3,14 @@
 {
   "name": "prototype",
   "compatibility_date": "2026-10-01",
-  // code runs only for the paths in run_worker_first (forms, job openings, the admin page, the sitemap);
-  // every other address is served straight from the files
-  "main": "worker/index.js",
+  // the address shows a static copy of the Laravel site (the final design, December 2026): site/, written by
+  // `node tools/snapshot.mjs`. Code runs only for /api/* (the forms, worker/snapshot.js). To serve the prototype
+  // itself again: "main": "worker/index.js", "directory": "./", and its run_worker_first list (git history).
+  "main": "worker/snapshot.js",
   "assets": {
-    "directory": "./",
+    "directory": "./site",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/careers", "/careers.html", "/careers/*", "/admin", "/admin/*", "/sitemap.xml"],
+    "run_worker_first": ["/api/*"],
     // unknown paths get the branded 404.html (with a real 404 status)
     "not_found_handling": "404-page"
   },
