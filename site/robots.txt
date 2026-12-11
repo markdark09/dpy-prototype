@@ -1,0 +1,3 @@
+# Not live yet: no crawling.
+User-agent: *
+Disallow: /

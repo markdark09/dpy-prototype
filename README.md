@@ -40,6 +40,15 @@ Run `npm install` once, then:
 
 ## Deploying (Cloudflare Workers)
 
+**Since December 2026 the address shows the final Laravel site, not this prototype.** DPY's link should show the
+design being built in markdark09/dpy-website, so `site/` holds a static copy of it and `wrangler.jsonc` serves that
+folder (Worker: `worker/snapshot.js`, which only answers the forms at `/api/send`). To refresh it after the Laravel
+site changes: start the Laravel site (Sail, http://localhost:24080), run `node tools/snapshot.mjs`, commit `site/`.
+The copy keeps the old dpymi.com.ph redirects (`_redirects`), and its search filters the product and article cards
+in the browser (`site/search-index.json`), since there is no server to search. The prototype's own pages, Worker and
+checks below are unchanged; to serve them again, restore `main`, `directory` and `run_worker_first` in
+`wrangler.jsonc` from git history.
+
 Live at **https://prototype.dpy-mi.workers.dev**. It is a Cloudflare Worker named `prototype` (account subdomain `dpy-mi`), connected to the GitHub repo markdark09/dpy-prototype. Every push to `main` goes live in about 30 seconds. There's no build step.
 
 - `package.json`: pins Wrangler (4.158.0) and Playwright, so Cloudflare's build and our machines run the same versions. Cloudflare's branch previews (`wrangler preview`) need Wrangler 4.135 or newer installed in the project; without this file every PR build failed. `npm install`, then `npm run dev` (local site and form sender on port 8787), `npm test` (form-sender tests), `npm run build` (regenerates pages, redirects and sitemap). `allowScripts` lets only esbuild and workerd, Wrangler's own parts, run install scripts.
