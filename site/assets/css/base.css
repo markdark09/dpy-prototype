@@ -175,7 +175,7 @@ table,.stats,.facts,.spec,.specs{font-variant-numeric:tabular-nums}
 html.menu-lock{overflow:hidden}
 
 /* dark-hero pages: white logo until the nav turns solid */
-:is(.pg-business,.pg-careers,.pg-about):not(.menu-open) .nav:not(.solid) .brand img{content:url(../brand/dpy-logo-on-dark.svg)} /* the photo headers (For Business, Careers, About): the full-colour logo, its black parts white */
+:is(.pg-business,.pg-careers,.pg-about):not(.menu-open) .nav:not(.solid) .brand img{content:url(../brand/dpy-logo-white.svg)} /* the photo headers (For Business, Careers, About) */
 /* there the bar turns white (or clear) at the same moment as the logo changes colour: a fading bar left a white logo on white, or a dark one on the photo, for a moment */
 :is(.pg-business,.pg-careers,.pg-about) .nav{transition:box-shadow .4s}
 
