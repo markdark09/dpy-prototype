@@ -896,15 +896,21 @@ main > section{overflow-x:clip}
 .big .sol-cap h3{margin:10px 0 10px;font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.05}
 .big .sol-cap p{margin:0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.88)}
 .pick{display:flex;flex-direction:column;padding:4px 0 4px clamp(20px,2.6vw,36px);border-left:1px solid rgba(1,30,70,.12)}
-.pick-ph{position:relative;display:grid;place-items:center;height:230px;margin:16px 0 22px;border-radius:20px;background:radial-gradient(60% 70% at 50% 50%,#fff,#F1F5F9);box-shadow:inset 0 0 0 1px rgba(1,30,70,.05)}
-.pick-ph::after{content:"";position:absolute;left:28%;right:28%;bottom:16px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(1,30,70,.2),transparent)}
-.pick-ph img{position:relative;z-index:1;max-height:180px;max-width:78%;width:auto;object-fit:contain}
-.pick .rec{margin:0 0 12px;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
-.pick .facts{list-style:none;margin:0 0 16px;padding:0;display:grid}
-.pick .facts li{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink2)}
-.pick .facts li{padding:11px 0;border-top:1px solid rgba(1,30,70,.08)}
-.pick .facts svg{flex:none;width:16px;height:16px;color:var(--blue)}
-.pick .brands{margin:0 0 18px;padding-top:14px;border-top:1px solid rgba(1,30,70,.08);font-size:13.5px;color:var(--mute)}
+.pick .rec{margin:14px 0 10px;font-size:26px;font-weight:500;letter-spacing:-.025em;line-height:1.15}
+/* the models we would install: real products, each a row that opens its page */
+.pick .why{margin:0 0 22px;max-width:46ch;font-size:16px;line-height:1.6;color:var(--ink2)}
+.pick .picks{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid rgba(1,30,70,.1)}
+.pp{display:grid;grid-template-columns:76px minmax(0,1fr) 16px;align-items:center;gap:16px;padding:12px 4px 12px 0;border-bottom:1px solid rgba(1,30,70,.1);color:var(--ink);transition:background .3s}
+.pp-ph{display:grid;place-items:center;width:76px;height:76px;border-radius:14px;background:radial-gradient(70% 70% at 50% 45%,#fff,#EEF3F8)}
+.pp-ph img{display:block;max-width:62px;max-height:62px;width:auto;height:auto;object-fit:contain;transition:transform .6s var(--ease)}
+.pp-tx{display:grid;gap:3px;min-width:0}
+.pp-tx b{font-size:16px;font-weight:600;line-height:1.3}
+.pp-tx small{font-size:13.5px;color:var(--mute)}
+.pp svg{width:16px;height:16px;color:var(--mute);transition:transform .4s var(--ease),color .3s}
+.pp:hover b{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+.pp:hover svg{transform:translateX(3px);color:var(--ink)}
+.pp:hover .pp-ph img{transform:scale(1.06)}
+.pp:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:10px}
 .pick .link{margin-top:auto;align-self:flex-start;justify-self:start}
 
 /* ---------- installation & after-sales ---------- */
@@ -1160,10 +1166,7 @@ html.modal-open{overflow:hidden;padding-right:var(--sbw,0px)}
 @media (max-width:420px){.inst .i-bar{display:none}}
 /* tablets: what we would install, photo and words side by side under the building */
 @media (min-width:561px) and (max-width:980px){
-  .pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start;padding:28px 0 0;border-left:0;border-top:1px solid rgba(1,30,70,.12)}
-  .pick > .kick{grid-column:1/-1}
-  .pick-ph{grid-column:1;grid-row:2/span 4;height:100%;min-height:260px;margin:14px 0 0}
-  .pick .rec{margin-top:14px}
+  .pick{padding:28px 0 0;border-left:0;border-top:1px solid rgba(1,30,70,.12)}
 }
 @media (prefers-reduced-motion:reduce){.big-ph,.sol-bar{transition:none}}
 /* Customer reviews (resources/views/site/partials/reviews.blade.php): the homepage and the For Business page */
@@ -1345,10 +1348,9 @@ if (matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency || 
       </div>
       <article class="pick">
         <span class="kick">What we'd install</span>
-        <div class="pick-ph"><img class="pi" src="assets/media/dpy/aquapower-a35.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></div>
         <h3 class="rec"></h3>
-        <ul class="facts"></ul>
-        <p class="brands"></p>
+        <p class="why"></p>
+        <ul class="picks"></ul>
         <a class="link" href="/water-heaters"><span></span> <svg aria-hidden="true"><use href="#arr"/></svg></a>
       </article>
     </div>
@@ -1897,13 +1899,17 @@ $('.systems').innerHTML = SYS.map(([img, t, br, d, url]) => `<a class="sy" href=
 
 /* ---------- which water heater for which building ---------- */
 const SOL = [
-  // building, its photo, what we recommend, why, the product photo, its catalogue filter and label, three plain benefits, brands
-  ['Condos & Apartments', 'condo', 'Instant water heaters', 'Space is tight and every bathroom needs its own hot water, the moment the tap opens.', 'aquapower-a35', 'instant', 'instant water heaters', ['Hot water in seconds', 'No tank to fit in a small unit', 'One beside each shower'], 'Aquapower · Gratek Aquarius'],
-  ['Family Homes', 'family-home', 'Storage or solar water heaters', 'Several people, several taps, often at the same time in the morning.', 'rheem', 'storage', 'storage water heaters', ['A tank of hot water, ready', 'Several taps at once', 'Add solar on the roof to save'], 'Rheem · Everhot · 5 Star solar'],
-  ['Hotels & Resorts', 'resort-villa', 'Heat pump water heaters', 'Hundreds of showers at check-in time, and a power bill that has to stay sensible.', 'deron-de27', 'heatpump', 'heat pumps', ['Far less electricity', 'Sized for full occupancy', 'Tanks and pumps from one team'], 'Deron · HAASE tanks · Wilo pumps'],
-  ['Hospitals', 'hospital', 'Heat pumps with backup heaters', 'Wards, theatres and kitchens that can never run out of hot water.', 'heatpump-5star', 'heatpump', 'heat pumps', ['Hot water around the clock', 'Backup heating built in', 'Yearly maintenance plans'], '5 Star · Deron · backup heaters'],
+  // building, its photo, what we recommend, why, the types whose real products are shown, the catalogue filter and its
+  // name, who the building is (products marked for them come first), and a line on why that kind of heater fits
+  ['Condos & Apartments', 'condo', 'Instant water heaters', 'Space is tight and every bathroom needs its own hot water, the moment the tap opens.', ['instant'], 'instant', 'instant water heaters', 'home', 'A compact unit beside each shower heats water as it flows: hot in seconds, with no tank to find room for.'],
+  ['Family Homes', 'family-home', 'Storage or solar water heaters', 'Several people, several taps, often at the same time in the morning.', ['storage', 'solar'], 'storage', 'storage water heaters', 'home', 'A tank of hot water stays ready for several taps at once, and solar on the roof can cut the power bill.'],
+  ['Hotels & Resorts', 'resort-villa', 'Heat pump water heaters', 'Hundreds of showers at check-in time, and a power bill that has to stay sensible.', ['heatpump', 'tank'], 'heatpump', 'heat pumps', 'business', 'Central heat pumps with storage tanks move warmth from the air, so full occupancy costs far less to heat.'],
+  ['Hospitals', 'hospital', 'Heat pumps with backup heaters', 'Wards, theatres and kitchens that can never run out of hot water.', ['heatpump', 'tank', 'pump'], 'heatpump', 'heat pumps', 'business', 'Heat pumps with backup heating and circulation pumps, so wards and kitchens never wait for hot water.'],
 ]
-const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+// the published products by type (HomeController, Comparison::homePicks): slug, name, photo, first key figure
+const PICKS = {"instant":[{"s":"aquapower-a35m-a55","n":"Aquapower A35M / A55","i":"assets/media/dpy/aquapower-a35.webp","f":"3.5 / 5.5 kW","a":["home"]},{"s":"aquapower-aqp-28n","n":"Aquapower AQP-28N","i":"assets/media/dpy/aquapower-aqp28n.webp","f":"3.5 kW","a":["home"]},{"s":"aquapower-q35m","n":"Aquapower Q35M","i":"assets/media/dpy/aquapower-q35m-elegant.webp","f":"3.5 kW","a":["home"]},{"s":"aquapower-q6m-q9m","n":"Aquapower Q6M / Q7M / Q9M","i":"assets/media/dpy/aquapower-q6.webp","f":"6–9.5 kW","a":["home","business"]},{"s":"aquapower-s35m-s45m","n":"Aquapower S35M / S45M","i":"assets/media/dpy/aquapower-s35.webp","f":"3.5 / 4.5 kW","a":["home"]},{"s":"gratek-aquarius-aqa-30","n":"Gratek Aquarius AQA-30 / AQA-55","i":"assets/media/dpy/gratek-aquarius-shower.webp","f":"3.5 / 5.5 kW","a":["home"]},{"s":"gratek-aquarius-aqa-30e","n":"Gratek Aquarius AQA-30E / AQA-55E","i":"assets/media/dpy/gratek-aquarius.webp","f":"3.5 / 5.5 kW","a":["home"]},{"s":"everhot-g9","n":"Everhot G9 Series","i":"assets/media/dpy/everhot-g9.webp","f":"3.5 / 4.5 kW","a":["home"]}],"storage":[{"s":"rheem","n":"Rheem Storage Water Heaters","i":"assets/media/dpy/rheem.webp","f":"23–456 liters","a":["home","business"]},{"s":"everhot","n":"Everhot Storage Water Heaters","i":"assets/media/dpy/everhot-storage-range.webp","f":"25–492 liters","a":["home","business"]}],"heatpump":[{"s":"5-star-integral-heat-pump","n":"5 Star Integral Heat Pump","i":"assets/media/dpy/heatpump-5star.webp","f":"4 COP","a":["home","business"]},{"s":"deron-air-to-water-heat-pump","n":"Deron Air to Water Heat Pump","i":"assets/media/dpy/deron-wizard.webp","f":"11–75 kW of heat","a":["business"]},{"s":"deron-water-to-water-heat-pump","n":"Deron Water to Water Heat Pump","i":"assets/media/dpy/deron-w2w.webp","f":"4.4 COP","a":["business"]},{"s":"deron-swimming-pool-heat-pump","n":"Deron Swimming Pool Heat Pump","i":"assets/media/dpy/deron-pool.webp","f":"34–86 kW","a":["business"]}],"solar":[{"s":"5-star-solar-water-heater","n":"5 Star CZ2.0 / CZ4.0 Solar Water Heater","i":"assets/media/dpy/solar-5star-cz.webp","f":"40 / 80 gallons","a":["home","business"]}],"tank":[{"s":"haase-energy-storage-tank","n":"HAASE Energy Storage Tank","i":"assets/media/dpy/haase-tank.webp","f":"800–40,250 liters","a":["business"]},{"s":"champion-storage-tank","n":"Champion Glass-Lined Storage Tank","i":"assets/media/dpy/champion-tank.webp","f":"350–2,000 gallons","a":["business"]},{"s":"enermax-storage-tank","n":"Enermax Smart Hot Water Storage Tank","i":"assets/media/dpy/enermax-web.webp","f":"Multiple heat sources","a":["business"]},{"s":"rotex-sanicube","n":"Rotex Sanicube Heat Exchanger Tank","i":"assets/media/dpy/rotex-sanicube.webp","f":"50 years engineering life","a":["business"]}],"pump":[{"s":"wilo-pumps","n":"Wilo Pumps","i":"assets/media/dpy/wilo-booster-sets.webp","f":"26 booster models","a":["business"]}],"pipe":[{"s":"aquaplast-ppr-pipes","n":"Aquaplast PPR Pipes & Fittings","i":"assets/media/dpy/aquaplast.webp","f":"PPR heat resistant","a":["home","business"]}],"control":[{"s":"my-pv-ac-thor-9s","n":"my-PV AC·THOR 9s","i":"assets/media/dpy/acthor-9s.webp","f":"3 × 3,000 W output","a":["home","business"]},{"s":"my-pv-ac-thor-i","n":"my-PV AC·THORi","i":"assets/media/dpy/acthor-i.webp","f":"0–3.6 kW output","a":["home"]},{"s":"my-pv-power-meter","n":"my-PV Power Meter","i":"assets/media/dpy/power-meter.webp","f":"3 phase","a":["home","business"]}],"fan":[{"s":"katen-exhaust-fans","n":"Katen Exhaust Fans","i":"assets/media/dpy/katen-fan.webp","f":"3 models","a":["home"]}]}
+const escH = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const ARR_S = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 const tabs = $('.sol-tabs ul'), solBar = $('.sol-bar'), big = $('.big'), bigCap = $('.big .sol-cap'), pick = $('.pick')
 // two photo layers: the next building fades in over the last, so the panel never dips to blank
 const phs = $$('.big-ph', big); let front = 0
@@ -1914,13 +1920,16 @@ tabs.innerHTML = SOL.map(([t], i) => `<li role="presentation"><button role="tab"
 const moveBar = () => { const on = $('[aria-selected="true"]', tabs); if (!on) return; const r = on.getBoundingClientRect(), p = tabs.parentElement.getBoundingClientRect(); solBar.style.transform = `translateX(${r.left - p.left + tabs.parentElement.scrollLeft}px)`; solBar.style.width = r.width + 'px' }
 addEventListener('resize', moveBar)
 function showSol(i, anim) {
-  const [t, img, rec, d, pimg, type, typeName, facts, brands] = SOL[i]
+  const [t, img, rec, d, cats, type, typeName, who, why] = SOL[i]
   const apply = () => {
     $('.t', bigCap).textContent = t; $('.d', bigCap).textContent = d
-    const pi = $('.pi', pick); pi.src = `${IMG}${pimg}.webp`; pi.alt = rec
-    $('.rec', pick).textContent = rec; $('.brands', pick).textContent = brands
-    $('.facts', pick).innerHTML = facts.map(x => `<li>${TICK}${x}</li>`).join('')
-    const go = $('.link', pick); go.href = `water-heaters?type=${type}`; $('span', go).textContent = `See our ${typeName}`
+    $('.rec', pick).textContent = rec; $('.why', pick).textContent = why
+    // up to three real models, from the first type on, each opening its product page
+    const all = cats.flatMap(c => PICKS[c] || []), mine = all.filter(p => (p.a || []).includes(who))
+    const items = [...mine, ...all.filter(p => !mine.includes(p))].slice(0, 3)
+    $('.picks', pick).innerHTML = items.map(p => `<li><a class="pp" href="products/${escH(p.s)}"><span class="pp-ph">${p.i ? `<img src="${escH(p.i)}" alt="" loading="lazy" decoding="async">` : ''}</span><span class="pp-tx"><b>${escH(p.n)}</b>${p.f ? `<small>${escH(p.f)}</small>` : ''}</span>${ARR_S}</a></li>`).join('')
+    const n = (PICKS[type] || []).length, go = $('.link', pick)
+    go.href = `water-heaters?type=${type}`; $('span', go).textContent = n > 1 ? `See all ${n} ${typeName}` : `See our ${typeName}`
   }
   $$('button', tabs).forEach(b => b.setAttribute('aria-selected', +b.dataset.i === i)); moveBar()
   const next = phs[1 - front]; next.style.setProperty('--img', `url(${solPhoto(img)})`)
@@ -1933,8 +1942,9 @@ function showSol(i, anim) {
 }
 $$('button', tabs).forEach(b => b.addEventListener('click', () => showSol(+b.dataset.i, true)))
 phs[0].classList.add('on'); front = 1; showSol(0)
-// the other buildings' photos load once the section is near, not with the page (they would compete with the hero)
-new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); SOL.forEach(([, img, , , pimg]) => { new Image().src = solPhoto(img); new Image().src = `${IMG}${pimg}.webp` }) }, { rootMargin: '100% 0px' }).observe(big)
+// the other buildings' photos load once the section is near, not with the page (they would compete with the hero);
+// the product photos in the list load lazily on their own
+new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); SOL.forEach(([, img]) => { new Image().src = solPhoto(img) }) }, { rootMargin: '100% 0px' }).observe(big)
 
 /* ---------- installation & after-sales (with DPY's own photos) ---------- */
 const PLANS = [
@@ -2062,7 +2072,7 @@ async function entrances() { // one small task per group, with a break between e
   gsap.set('.cl', { transition: 'none' }); await step() // CSS opacity transition would fight the entrance
   gsap.from('.cl', { y: 24, autoAlpha: 0, duration: .9, ease: 'expo.out', stagger: { each: .025, from: 'start' }, clearProps: 'all', scrollTrigger: { trigger: '.cl-grid', start: 'top 88%' } }); await step()
   gsap.from('.big, .pick', { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.sol-grid', start: 'top 85%' } }); await step()
-  gsap.from('.pick .pi', { y: 30, scale: .94, opacity: 0, duration: 1.3, delay: .35, ease: 'expo.out', scrollTrigger: { trigger: '.sol-grid', start: 'top 80%' } }); await step()
+  gsap.from('.pick .picks li', { y: 18, opacity: 0, duration: 1, delay: .3, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.sol-grid', start: 'top 80%' } }); await step()
   gsap.from('.plan', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .1, clearProps: 'transform,transition', scrollTrigger: { trigger: '.plans', start: 'top 85%' } }); await step()
   gsap.from('.ft > *', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '.foot', start: 'top 90%' } }); await step()
 }
