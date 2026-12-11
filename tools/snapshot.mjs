@@ -3,7 +3,7 @@
 // It writes site/ (served by wrangler.jsonc): every public page at its clean address (about.html serves /about),
 // the spec sheets, the branded 404, sitemap and robots, the files under Laravel's public/assets, and a search index.
 // Forms still post to /api/send, which this Worker handles (worker/send.js accepts the same request).
-import { mkdir, writeFile, rm, cp, readFile } from 'node:fs/promises'
+import { mkdir, writeFile, rm, cp, readFile, readdir, rename } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -102,5 +102,21 @@ for (const f of ['favicon.ico', 'site.webmanifest']) await cp(join(LARAVEL_PUBLI
 await save('_headers', await readFile(join(ROOT, 'tools', 'snapshot-headers.txt'), 'utf8'))
 // the old dpymi.com.ph addresses keep leading to their new pages (the prototype's list; the paths are the same)
 await save('_redirects', await readFile(join(ROOT, '_redirects'), 'utf8'))
+
+// 5. images under a folder the old prototype never used: it told browsers to keep its images for 30 days, and some
+// names (condo.webp, hotel.webp, business-hero.webp) now hold other photos, so returning visitors saw the old ones.
+// Every image path in the pages and scripts starts with the literal "assets/img/", so one rewrite moves them all.
+const IMG_FROM = 'assets/img/', IMG_TO = 'assets/media/'
+await rename(join(OUT, 'assets', 'img'), join(OUT, 'assets', 'media'))
+async function rewrite(dir) {
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    const f = join(dir, e.name)
+    if (e.isDirectory()) { if (e.name !== 'media') await rewrite(f); continue }
+    if (!/\.(html|js|css|json|xml|webmanifest|txt)$/.test(e.name)) continue
+    const s = await readFile(f, 'utf8')
+    if (s.includes(IMG_FROM)) await writeFile(f, s.split(IMG_FROM).join(IMG_TO))
+  }
+}
+await rewrite(OUT)
 
 console.log(`${pages.size} pages, ${index.length} search cards, ${uploads.size} uploads -> site/`)
