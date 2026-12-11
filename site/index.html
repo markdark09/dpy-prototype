@@ -169,7 +169,8 @@ table,.stats,.facts,.spec,.specs{font-variant-numeric:tabular-nums}
 .menu-open .sheet .sh-links a{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.sheet .sh-links a{transform:none;transition:opacity .2s}}
 html.menu-lock{overflow:hidden}
-:is(.pg-business,.pg-careers,.pg-about):not(.menu-open) .nav:not(.solid) .brand img{content:url(/assets/brand/dpy-logo-white.svg)} 
+:is(.pg-business,.pg-careers,.pg-about):not(.menu-open) .nav:not(.solid) .brand img{content:url(/assets/brand/dpy-logo-on-dark.svg)} 
+:is(.pg-business,.pg-careers,.pg-about) .nav{transition:box-shadow .4s}
 .msgr{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:#fff}
 .msgr svg{width:18px;height:18px}
 .msgr.fb{background:linear-gradient(135deg,#0866D9,#A033FF)} 
@@ -909,11 +910,8 @@ main > section{overflow-x:clip}
 /* ---------- installation & after-sales ---------- */
 /* ---------- clients: real logos from DPY's project-reference pages; filters dim the rest instead of reshuffling ---------- */
 .cli{padding:20px 0 110px;background:#F4F7FA}
-.cl-top{display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:56px}
+.cl-top{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:48px}
 .cl-top .lede{margin-top:20px}
-.cl-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 40px 70px -44px rgba(1,30,70,.55)}
-.cl-photo img{width:100%;height:100%;object-fit:cover;object-position:40% 40%}
-.cl-photo figcaption{position:absolute;left:16px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.94);font-size:12.5px;font-weight:600}
 /* the wall: one white panel, logos divided by hairlines instead of a tile each (the logo files have white backgrounds, so the panel is solid) */
 .cl-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(1,30,70,.05),0 30px 60px -44px rgba(1,30,70,.5)}
 .cl{--hl:rgba(1,30,70,.045);position:relative;display:grid;place-items:center;height:124px;padding:18px 16px;box-shadow:inset -1px -1px 0 var(--hl);transition:opacity .5s,background .4s}
@@ -1363,7 +1361,6 @@ if (matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency || 
     <div class="cl-top">
       <div><span class="kick">Our Clients</span><h2 class="thin h2" id="clt">Trusted by Hotels,<br>Hospitals and Businesses</h2>
         <p class="lede">Some of the places across the Philippines that run on hot water supplied and installed by DPY and Gratek.</p></div>
-      <figure class="cl-photo"><img src="/assets/img/dpy/deron-units-row.webp" width="1280" height="960" alt="A row of Deron heat pumps installed by DPY on a rooftop" srcset="/assets/img/dpy/deron-units-row-800.webp 800w, /assets/img/dpy/deron-units-row.webp 1280w" sizes="(max-width:980px) 100vw, 560px" loading="lazy"><figcaption>Deron heat pumps we installed on a rooftop</figcaption></figure>
     </div>
     <ul class="tabs cl-tabs" role="tablist" aria-label="Client type"></ul>
     
