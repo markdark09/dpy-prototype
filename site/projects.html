@@ -162,7 +162,8 @@ table,.stats,.facts,.spec,.specs{font-variant-numeric:tabular-nums}
 .menu-open .sheet .sh-links a{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.sheet .sh-links a{transform:none;transition:opacity .2s}}
 html.menu-lock{overflow:hidden}
-:is(.pg-business,.pg-careers,.pg-about):not(.menu-open) .nav:not(.solid) .brand img{content:url(/assets/brand/dpy-logo-white.svg)} 
+:is(.pg-business,.pg-careers,.pg-about):not(.menu-open) .nav:not(.solid) .brand img{content:url(/assets/brand/dpy-logo-on-dark.svg)} 
+:is(.pg-business,.pg-careers,.pg-about) .nav{transition:box-shadow .4s}
 .msgr{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:#fff}
 .msgr svg{width:18px;height:18px}
 .msgr.fb{background:linear-gradient(135deg,#0866D9,#A033FF)} 
@@ -542,26 +543,64 @@ button.busy{cursor:progress;opacity:.85}
 }
 .lite .phead::before,.lite .phead::after{animation:none;opacity:.8}
 @media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none}}
-/* the client logos under the heading, where the project photos were */
-.pj-logos{margin-top:48px}
+/* Projects in the site's editorial style: a plain headline and the numbers, three of DPY's own installations, the
+   client logos as the core (DPY asked for logos rather than project pictures, November 2026), then what a project
+   includes as numbered columns. Labels and headings are prefixed pj- so nothing here touches other pages. */
+.pj-lbl{margin:0 0 16px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pj-h{margin:0;max-width:18ch;font-size:clamp(32px,4vw,56px);font-weight:450;letter-spacing:-.035em;line-height:1.05;color:var(--ink)}
+
+/* the opening */
+.pj-head{padding-bottom:72px}
+.pj-head .glow{display:none}
+.pj-head .pj-lbl{margin-top:22px}
+.pj-h1{margin:0;max-width:16ch;font-size:clamp(44px,6.2vw,80px);font-weight:450;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+.pj-lede{margin:24px 0 0;max-width:580px;font-size:18px;line-height:1.6;color:var(--ink2)}
+.pj-nums{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(1,30,70,.12)}
+.pj-nums li{padding:24px 24px 0 0}
+.pj-nums li + li{padding-left:24px;border-left:1px solid rgba(1,30,70,.12)}
+.pj-nums b{display:block;font-size:clamp(36px,4.2vw,60px);font-weight:400;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pj-nums small{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
+/* three installations: one large, two beside it */
+
+/* the clients: underlined text tabs on one hairline, then the logos on flat white tiles */
+.pj-clients .pj-h{margin-bottom:36px}
+.pj-logos .tabs{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0 0 32px;padding:0;list-style:none;border-bottom:1px solid rgba(1,30,70,.12)}
+.pj-logos .chip{position:relative;height:auto;padding:0 0 16px;border-radius:0;background:none;box-shadow:none;font-size:15.5px;font-weight:500;color:var(--mute);transition:color .25s}
+.pj-logos .chip:hover{color:var(--ink);background:none;box-shadow:none}
+.pj-logos .chip[aria-pressed="true"]{background:none;color:var(--ink);box-shadow:none}
+.pj-logos .chip[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
 /* 8 a row: all 32 make four full rows, and each filter (16, 6, 6, 4) fills or centres its rows */
-.lg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.lg li{flex:0 0 calc((100% - 7 * 12px) / 8);min-width:0}
-.lg li{display:grid;grid-template-rows:1fr auto;gap:8px;justify-items:center;align-items:center;height:132px;padding:16px 12px 12px;border-radius:18px;background:#fff;box-shadow:var(--card);transition:opacity .45s,transform .6s var(--ease)}
+.lg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.lg li{flex:0 0 calc((100% - 7 * 10px) / 8);min-width:0;display:grid;grid-template-rows:1fr auto;gap:8px;justify-items:center;align-items:center;height:128px;padding:16px 12px 12px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px rgba(1,30,70,.07);transition:opacity .45s,box-shadow .3s}
 .lg li[hidden]{display:none}
-.lg img{max-height:56px;max-width:100%;width:auto;filter:grayscale(1) url(#ink);transition:filter .4s,opacity .4s} /* #ink: pale logos darker, white stays white (the svg before the list) */
+.lg li:hover{box-shadow:inset 0 0 0 1px rgba(1,30,70,.18)}
+.lg img{max-height:54px;max-width:100%;width:auto;filter:grayscale(1) url(#ink);opacity:.8;transition:filter .4s,opacity .4s} /* #ink: pale logos darker, white stays white (the svg before the list) */
 .lg li:hover img{filter:none;opacity:1}
-.lg span{font-size:11.5px;font-weight:600;color:var(--mute);text-align:center;line-height:1.3}
+.lg span{font-size:12px;font-weight:600;color:var(--mute);text-align:center;line-height:1.3}
 .honest{margin:28px 0 0;font-size:14px;color:var(--mute);text-align:center}
-.what{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.what div{padding:24px;border-radius:22px;background:#fff;box-shadow:var(--card)}
-.what b{display:block;font-size:17px;font-weight:600;margin:10px 0 6px}
-.what p{margin:0;font-size:14px;color:var(--mute);line-height:1.55}
-.what em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--blue)}
-@media (max-width:1100px){.lg{grid-template-columns:repeat(4,1fr)}}
-@media (max-width:980px){.what{grid-template-columns:1fr}}
-@media (max-width:980px){.lg li{flex-basis:calc((100% - 3 * 12px) / 4)}}
-@media (max-width:640px){.lg{gap:10px}.lg li{flex-basis:calc((100% - 10px) / 2);height:116px}}
+
+/* what a project includes */
+.pj-what-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:48px}
+.what{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.what li{padding-top:24px;border-top:1px solid rgba(1,30,70,.14)}
+.what .n{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--mute);font-variant-numeric:tabular-nums}
+.what em{display:block;margin-top:18px;font-style:normal;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.what b{display:block;margin:8px 0 10px;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.025em;line-height:1.15;color:var(--ink)}
+.what p{margin:0;font-size:17px;line-height:1.6;color:var(--ink2)}
+
+@media (max-width:980px){
+  .pj-nums{grid-template-columns:1fr 1fr}
+  .pj-nums li:nth-child(3){padding-left:0;border-left:0}
+  .pj-nums li:nth-child(n+3){margin-top:24px;border-top:1px solid rgba(1,30,70,.12)}
+  .what{grid-template-columns:1fr}
+  .lg li{flex-basis:calc((100% - 3 * 10px) / 4)}
+}
+@media (max-width:640px){
+  .pj-head{padding-bottom:48px}
+  .pj-lede{font-size:17px}
+  .pj-logos .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--g) * -1) 28px;padding:0 var(--g)}.pj-logos .tabs::-webkit-scrollbar{display:none}.pj-logos .tabs li{flex:none}
+  .lg{gap:8px}.lg li{flex-basis:calc((100% - 8px) / 2);height:112px}
+}
 </style>
 </head>
 <body class="pg-projects">
@@ -585,15 +624,26 @@ button.busy{cursor:progress;opacity:.85}
 <nav class="sheet" id="sheet" aria-label="Menu"><form class="sh-srch" role="search" action="/search" method="get"><label><span class="vh">Search products and articles</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input type="search" name="q" maxlength="100" placeholder="Search heaters and guides" autocomplete="off" enterkeyhint="search"></label></form><div class="sh-links"><a href="/" style="--i:0">Home</a><a href="/about" style="--i:1">About</a><a href="/water-heaters" style="--i:2">Products</a><a href="/business" style="--i:3">For Business</a><a href="/projects" aria-current="page" style="--i:4">Projects</a><a href="/service" style="--i:5">Service</a><a href="/blog" style="--i:6">Blog</a><a href="/careers" style="--i:7">Careers</a><a href="/contact" style="--i:8">Contact</a></div><a class="btn red sh-q" href="/contact#quote">Get a Free Quote <svg aria-hidden="true"><use href="#arr"/></svg></a><div class="sh-contact"><div class="sh-num"><small>Sales, call or text</small><b><a href="tel:+639338672954">0933 867 2954</a> / <a href="tel:+639152453528">0915 245 3528</a></b></div><div class="sh-num"><small>Repairs &amp; service</small><b><a href="tel:+639564160815">0956 416 0815</a></b></div><div class="sh-msg"><a class="msgr fb" href="https://m.me/dpymercantileinc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9l-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 5-2.7-5.5 5.8z"/></svg>Messenger</a><a class="msgr vb" href="viber://chat?number=%2B639338672954"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.4 1.5c-2.6 0-7 .4-8.6 2C1.5 4.8 1 6.7 1 9.3v2.4c0 2.6.5 4.5 1.8 5.8.8.8 2 1.3 3.2 1.6v3c0 .6.7.9 1.1.5l2.9-3c.6 0 1.2.1 1.8.1 2.6 0 7-.4 8.6-2 1.3-1.3 1.6-3.2 1.6-5.8V9.3c0-2.6-.4-4.5-1.6-5.8-1.6-1.6-6-2-8.6-2zm4.8 13.2c-.3.8-1.5 1.5-2.2 1.5-.6 0-1.2-.2-3.5-1.4-2.6-1.4-4.4-4.1-4.5-4.3-.2-.2-1-1.4-1-2.7 0-1.3.7-1.9.9-2.2.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.2 1.6z"/></svg>Viber</a>
 </div><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>Monday to Saturday, 8 AM to 6 PM</p></div></nav>
 <main id="main">
-<section class="phead">
-  <span class="glow"></span>
+<section class="phead pj-head">
   <div class="wrap">
     <ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">Projects</span></li> </ol>
-    <div class="ph-grid">
-      <div><span class="kick">Projects &amp; clients</span><h1 class="thin h1">Hot Water for Places<br>People Rely On</h1><p class="lede">Hotels, hospitals, residences and restaurants across the Philippines run on hot water systems we supplied, installed and still maintain.</p></div>
-      <ul class="ph-stats"><li><b>100+</b><small>Hotel &amp; hospital projects</small></li><li><b>2001</b><small>In business since</small></li></ul>
-    </div>
-    
+    <p class="pj-lbl">Projects and clients</p>
+    <h1 class="pj-h1">Hot water for places<br>people rely on.</h1>
+    <p class="pj-lede">Hotels, hospitals, residences and restaurants across the Philippines run on hot water systems we supplied, installed and still maintain.</p>
+    <ul class="pj-nums">
+      <li><b>100+</b><small>Hotel and hospital projects</small></li>
+      <li><b>2001</b><small>In business since</small></li>
+      <li><b>3</b><small>Service branches</small></li>
+      <li><b>12</b><small>Brands we install</small></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sec pj-clients" aria-labelledby="clT" style="--from:#EAF2FA">
+  <div class="wrap">
+    <p class="pj-lbl">Our clients</p>
+    <h2 class="pj-h" id="clT">Trusted across the Philippines.</h2>
     <div class="pj-logos" aria-label="Our clients" role="group">
       <ul class="tabs" aria-label="Filter clients by type of building"><li><button class="chip" type="button" data-c="" aria-pressed="true">All</button></li><li><button class="chip" type="button" data-c="Hotels &amp; Resorts" aria-pressed="false">Hotels &amp; Resorts</button></li><li><button class="chip" type="button" data-c="Hospitals &amp; Schools" aria-pressed="false">Hospitals &amp; Schools</button></li><li><button class="chip" type="button" data-c="Residences &amp; Offices" aria-pressed="false">Residences &amp; Offices</button></li><li><button class="chip" type="button" data-c="Food &amp; Fitness" aria-pressed="false">Food &amp; Fitness</button></li></ul>
             <svg class="ink-def" width="0" height="0" aria-hidden="true" focusable="false"><filter id="ink" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" exponent="2.2"/><feFuncG type="gamma" exponent="2.2"/><feFuncB type="gamma" exponent="2.2"/></feComponentTransfer></filter></svg><ul class="lg"><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/shangri-la.webp" width="320" height="159" alt=""><span>Shangri-La</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/city-of-dreams.webp" width="296" height="160" alt=""><span>City of Dreams Manila</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/dusit-thani.webp" width="320" height="95" alt=""><span>Dusit Thani</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/marco-polo.webp" width="289" height="160" alt=""><span>Marco Polo Hotels</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/sheraton.webp" width="202" height="137" alt=""><span>Sheraton Cebu Mactan</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/four-points.webp" width="240" height="160" alt=""><span>Four Points by Sheraton</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/holiday-inn.webp" width="162" height="160" alt=""><span>Holiday Inn Makati</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/fairfield.webp" width="320" height="93" alt=""><span>Fairfield by Marriott</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/ascott.webp" width="165" height="160" alt=""><span>The Ascott</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/ibis.webp" width="160" height="160" alt=""><span>ibis</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/summit.webp" width="297" height="120" alt=""><span>Summit Hotels &amp; Resorts</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/discovery-shores.webp" width="221" height="160" alt=""><span>Discovery Shores Boracay</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/taal-vista.webp" width="320" height="88" alt=""><span>Taal Vista Hotel</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/maribago.webp" width="307" height="128" alt=""><span>Maribago Bluewater</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/red-planet.webp" width="160" height="160" alt=""><span>Red Planet</span></li><li data-c="Hotels &amp; Resorts" data-r><img src="/assets/img/clients/go-hotels.webp" width="205" height="160" alt=""><span>Go Hotels</span></li> <li data-c="Hospitals &amp; Schools" data-r><img src="/assets/img/clients/makati-med.webp" width="205" height="54" alt="" loading="lazy"><span>Makati Medical Center</span></li><li data-c="Hospitals &amp; Schools" data-r><img src="/assets/img/clients/chong-hua.webp" width="160" height="160" alt="" loading="lazy"><span>Chong Hua Hospital</span></li><li data-c="Hospitals &amp; Schools" data-r><img src="/assets/img/clients/ace-iloilo.webp" width="160" height="160" alt="" loading="lazy"><span>Ace Hospital Iloilo</span></li><li data-c="Hospitals &amp; Schools" data-r><img src="/assets/img/clients/u-baguio.webp" width="161" height="160" alt="" loading="lazy"><span>University of Baguio</span></li> <li data-c="Residences &amp; Offices" data-r><img src="/assets/img/clients/arya.webp" width="320" height="119" alt="" loading="lazy"><span>Arya Residences</span></li><li data-c="Residences &amp; Offices" data-r><img src="/assets/img/clients/trion.webp" width="319" height="160" alt="" loading="lazy"><span>The Trion Towers</span></li><li data-c="Residences &amp; Offices" data-r><img src="/assets/img/clients/proscenium.webp" width="320" height="58" alt="" loading="lazy"><span>Proscenium at Rockwell</span></li><li data-c="Residences &amp; Offices" data-r><img src="/assets/img/clients/msr.webp" width="185" height="160" alt="" loading="lazy"><span>Discovery Primea</span></li><li data-c="Residences &amp; Offices" data-r><img src="/assets/img/clients/park-avenue.webp" width="320" height="66" alt="" loading="lazy"><span>Park Avenue Hotel &amp; Suites</span></li><li data-c="Residences &amp; Offices" data-r><img src="/assets/img/clients/jp-morgan.webp" width="320" height="65" alt="" loading="lazy"><span>J.P. Morgan</span></li> <li data-c="Food &amp; Fitness" data-r><img src="/assets/img/clients/starbucks.webp" width="158" height="160" alt="" loading="lazy"><span>Starbucks</span></li><li data-c="Food &amp; Fitness" data-r><img src="/assets/img/clients/mcdonalds.webp" width="183" height="160" alt="" loading="lazy"><span>McDonald&#039;s</span></li><li data-c="Food &amp; Fitness" data-r><img src="/assets/img/clients/kfc.webp" width="159" height="160" alt="" loading="lazy"><span>KFC</span></li><li data-c="Food &amp; Fitness" data-r><img src="/assets/img/clients/dunkin.webp" width="320" height="116" alt="" loading="lazy"><span>Dunkin&#039;</span></li><li data-c="Food &amp; Fitness" data-r><img src="/assets/img/clients/shakeys.webp" width="320" height="158" alt="" loading="lazy"><span>Shakey&#039;s</span></li><li data-c="Food &amp; Fitness" data-r><img src="/assets/img/clients/fitness-first.webp" width="190" height="160" alt="" loading="lazy"><span>Fitness First</span></li> </ul>
@@ -602,18 +652,18 @@ button.busy{cursor:progress;opacity:.85}
   </div>
 </section>
 
-<section class="sec soft" aria-labelledby="wdT" style="--from:#EAF2FA">
+
+<section class="sec pj-what" aria-labelledby="wdT">
   <div class="wrap">
-    <div class="sec-head"><div><span class="kick">What we do on a project</span><h2 class="thin h2" id="wdT">More Than<br>Supplying Units</h2></div><a class="link" href="/business">How we design systems <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
-    <div class="what">
-      <div data-r><em>DESIGN</em><b>Sized for the peak hour</b><p>We work with your engineers and contractors to size heaters, tanks and pumps for the busiest morning of the year.</p></div>
-      <div data-r><em>INSTALL</em><b>Our own technicians</b><p>Installed, tested and commissioned by DPY's team, with genuine units and spare parts in stock.</p></div>
-      <div data-r><em>MAINTAIN</em><b>Years after handover</b><p>Preventive maintenance and repairs from our three branches, so the system keeps running at full occupancy.</p></div>
+    <div class="pj-what-head">
+      <div><p class="pj-lbl">What we do on a project</p><h2 class="pj-h" id="wdT">More than supplying units.</h2></div>
+      <a class="link" href="/business">How we design systems <svg aria-hidden="true"><use href="#arr"/></svg></a>
     </div>
+    <ol class="what"><li data-r><span class="n">01</span><em>Design</em><b>Sized for the peak hour</b><p>We work with your engineers and contractors to size heaters, tanks and pumps for the busiest morning of the year.</p></li><li data-r><span class="n">02</span><em>Install</em><b>Our own technicians</b><p>Installed, tested and commissioned by DPY&#039;s team, with genuine units and spare parts in stock.</p></li><li data-r><span class="n">03</span><em>Maintain</em><b>Years after handover</b><p>Preventive maintenance and repairs from our three branches, so the system keeps running at full occupancy.</p></li></ol>
   </div>
 </section>
 </main>
-<footer class="foot" style="--from:#F4F7FA">
+<footer class="foot" style="--from:#FFFFFF">
   <div class="wrap">
             <div class="foot-cta"><div><b>Planning a building?</b><span>Our engineers visit, size the whole hot water system and send a written proposal, free.</span></div><div class="acts"><a class="btn white" href="/contact?type=project#quote">Book a free site survey <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="btn line" href="tel:+639338672954"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.8h2.4l1.2 3-1.6 1a8 8 0 0 0 5.2 5.2l1-1.6 3 1.2v2.4a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 1.5 3.4 1.5 1.5 0 0 1 3 1.8z"/></svg>0933 867 2954</a></div></div>
         <div class="ft">
