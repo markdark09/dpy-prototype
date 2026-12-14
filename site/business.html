@@ -162,8 +162,8 @@ table,.stats,.facts,.spec,.specs{font-variant-numeric:tabular-nums}
 .menu-open .sheet .sh-links a{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.sheet .sh-links a{transform:none;transition:opacity .2s}}
 html.menu-lock{overflow:hidden}
-:is(.pg-business,.pg-careers,.pg-about):not(.menu-open) .nav:not(.solid) .brand img{content:url(/assets/brand/dpy-logo-white.svg)} 
-:is(.pg-business,.pg-careers,.pg-about) .nav{transition:box-shadow .4s}
+body:has(main > :is(.ch,.bh)):not(.menu-open) .nav:not(.solid) .brand img{content:url(/assets/brand/dpy-logo-white.svg)} 
+body:has(main > :is(.ch,.bh)) .nav{transition:box-shadow .4s}
 .msgr{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:#fff}
 .msgr svg{width:18px;height:18px}
 .msgr.fb{background:linear-gradient(135deg,#0866D9,#A033FF)} 
@@ -370,9 +370,17 @@ button.busy{cursor:progress;opacity:.85}
 @keyframes att-in{from{opacity:0;transform:translateY(-4px)}}
 @media (hover:none){.att-or{display:none}}
 .h1{font-size:clamp(2.4rem,4.8vw,4rem);padding-bottom:.06em}
-.lede{color:var(--lede);font-size:16.5px;line-height:1.65;max-width:520px;margin:0}
+.lede{color:var(--ink2);font-size:17px;line-height:1.6;max-width:520px;margin:0}
+.dark .lede{color:#B7C7D9} 
 .h2{padding-bottom:.04em}
-.phead{position:relative;isolation:isolate;overflow:clip;padding:150px 0 70px;
+.kick{font-size:12.5px;font-weight:600;letter-spacing:.12em;color:var(--mute)}
+.dark .kick{color:#8FA6C0}
+.thin{font-weight:450;letter-spacing:-.04em;line-height:1.04}
+.h1.thin,.h2.thin{color:var(--ink)}
+.h2{font-size:clamp(32px,4vw,56px);letter-spacing:-.035em;line-height:1.04} 
+.h1::first-line,.h2::first-line,.h1.thin::first-line,.h2.thin::first-line{font-weight:inherit;color:inherit}
+.dark .thin,.thin.on-dark{color:#fff}
+.phead{position:relative;isolation:isolate;overflow:clip;padding:160px 0 70px;
   background:radial-gradient(46% 70% at 100% 0,rgba(150,195,245,.5),rgba(150,195,245,0) 70%),radial-gradient(50% 60% at 0 42%,rgba(110,170,240,.42),rgba(110,170,240,0) 72%),linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--ice-bg) 100%)}
 .phead::before,.phead::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));animation:rise 20s ease-in-out infinite}
 .phead::before{width:44vw;height:28vw;left:-10vw;bottom:6vw} 
@@ -383,12 +391,18 @@ button.busy{cursor:progress;opacity:.85}
 .ph-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,72px);align-items:end}
 .ph-grid.one{grid-template-columns:1fr}
 @media (min-width:981px){.ph-grid:has(> .ph-stats){grid-template-columns:1.4fr .6fr}} 
-.phead .lede{margin-top:18px;font-size:16px;max-width:560px}
 .ph-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;list-style:none;margin:0 0 22px;padding:0;font-size:12.5px;font-weight:600;color:var(--mute)}
 .crumbs li+li::before{content:"/";margin-right:6px;color:var(--dim)}
 .crumbs a:hover{color:var(--ink)}
 .crumbs [aria-current]{color:var(--ink)}
+.crumbs{flex-wrap:nowrap;min-width:0}
+.crumbs li{flex:none;white-space:nowrap}
+.crumbs li:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.phead .kick{display:flex;width:fit-content;margin:0 0 16px;line-height:20px}
+.phead .h1{font-size:clamp(44px,6.2vw,80px);letter-spacing:-.045em;line-height:1;padding-bottom:0}
+.phead .lede{margin-top:24px;font-size:18px;line-height:1.6;max-width:560px}
+@media (max-width:640px){.phead .lede{font-size:17px}}
 .ph-stats{display:flex;gap:clamp(20px,4vw,48px);list-style:none;margin:0;padding:0;justify-content:flex-end}
 .ph-stats b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:400;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
 .ph-stats small{font-size:13px;color:var(--mute)}
@@ -518,7 +532,7 @@ button.busy{cursor:progress;opacity:.85}
   .sec-head{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:640px){
-  .phead{padding:118px 0 48px}
+  .phead{padding:120px 0 48px}
   .sec{padding:68px 0}.sec.tight{padding:48px 0}
   .g2,.g3,.g4{grid-template-columns:1fr}
   .form{grid-template-columns:1fr}
@@ -543,25 +557,80 @@ button.busy{cursor:progress;opacity:.85}
 }
 .lite .phead::before,.lite .phead::after{animation:none;opacity:.8}
 @media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none}}
+.figs{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(1,30,70,.12)}
+.figs li{min-width:0;padding:24px 24px 0 0}
+.figs li + li{padding-left:24px;border-left:1px solid rgba(1,30,70,.12)}
+.figs b{display:block;font-size:clamp(36px,4.2vw,60px);font-weight:400;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.figs small{display:block;margin-top:10px;font-size:14px;line-height:1.4;color:var(--mute)}
+:is(.ah,.bh,.ch,.dark) .figs,:is(.ah,.bh,.ch,.dark) .figs li{border-color:rgba(255,255,255,.18)}
+:is(.ah,.bh,.ch,.dark) .figs b{color:#fff}
+:is(.ah,.bh,.ch,.dark) .figs small{color:#B7C7D9}
+@media (max-width:980px){
+  .figs{grid-template-columns:1fr 1fr}
+  .figs li:nth-child(odd){padding-left:0;border-left:0}
+  .figs li:nth-child(n+3){margin-top:24px;border-top:1px solid rgba(1,30,70,.12)}
+  :is(.ah,.bh,.ch,.dark) .figs li:nth-child(n+3){border-top-color:rgba(255,255,255,.18)}
+}
+.tl{position:relative;list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--sky),#FF8A3D 60%,var(--red2));opacity:.6}
+.tl li{position:relative;padding-top:34px}
+.tl li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--blue),0 0 0 5px rgba(95,168,236,.18)}
+.tl li:nth-child(3)::before{box-shadow:inset 0 0 0 3px #FF8A3D,0 0 0 5px rgba(255,138,61,.18)}
+.tl li:nth-child(n+4)::before{box-shadow:inset 0 0 0 3px var(--red2),0 0 0 5px rgba(227,38,43,.15)}
+.tl em{display:block;font-style:normal;font-size:28px;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tl h3{margin:4px 0 6px;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.35;color:var(--ink)}
+.tl p{margin:0;font-size:15px;line-height:1.55;color:var(--mute)}
+.tl small{display:block;margin-top:10px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+@media (max-width:980px){
+  .tl{grid-template-columns:1fr;gap:0;margin-top:44px}
+  .tl::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--sky),#FF8A3D 60%,var(--red2))}
+  .tl li{padding:0 0 28px 40px}
+  .tl li:last-child{padding-bottom:0}
+  .tl li::before{top:6px}
+}
+.ncol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.ncol > li{min-width:0;padding-top:24px;border-top:1px solid rgba(1,30,70,.14)}
+.ncol .n{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--mute)}
+.ncol .tag{display:block;margin-top:18px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.ncol .t{display:block;margin:18px 0 10px;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.025em;line-height:1.15;color:var(--ink)}
+.ncol .tag + .t{margin-top:8px}
+.ncol .d{display:block;margin:0;font-size:17px;line-height:1.6;color:var(--ink2)}
+@media (max-width:980px){.ncol{grid-template-columns:1fr;gap:36px}}
+:is(.ch,.bh){position:relative;isolation:isolate;overflow:clip;padding:160px 0 70px;color:#fff;background:var(--night)}
+:is(.ch,.bh) > img,:is(.ch,.bh) > picture img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 40%)}
+.ch{--fade:300px}.js .ch{padding-bottom:calc(var(--fade) * .75)}
+.ch::after,.bh::after{content:"";position:absolute;inset:0;z-index:-1}
+.ch::after{background:linear-gradient(0deg,#0A1830 0,rgba(10,24,48,.86) calc(var(--fade) * .75),rgba(10,24,48,.5) calc(var(--fade) * .75 + 200px),rgba(10,24,48,0) calc(var(--fade) * .75 + 420px)),linear-gradient(90deg,rgba(6,16,31,.88) 0%,rgba(6,16,31,.62) 42%,rgba(6,16,31,.16) 100%)}
+.bh::after{background:linear-gradient(0deg,#0A1830 0,rgba(10,24,48,0) 150px),linear-gradient(90deg,rgba(6,16,31,.88) 0%,rgba(6,16,31,.62) 42%,rgba(6,16,31,.16) 100%)}
+:is(.ch,.bh) .wrap{position:relative}
+:is(.ch,.bh) .crumbs{color:#9DB0C6}:is(.ch,.bh) .crumbs [aria-current]{color:#fff}:is(.ch,.bh) .crumbs li+li::before{color:#5E7896}
+:is(.ch,.bh) :is(.lbl,.bz-l){margin:22px 0 16px;color:#8FA6C0}
+.ph-t{margin:0;max-width:19ch;font-size:clamp(44px,6.2vw,80px);font-weight:400;letter-spacing:-.045em;line-height:1;color:#fff}
+.ph-l{margin:24px 0 0;max-width:560px;font-size:18px;line-height:1.6;color:#D3E1F0}
+:is(.ch,.bh) .ph-acts{margin-top:32px}
+:is(.ch,.bh) :is(.btn.ghost,.btn.line){background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+:is(.ch,.bh) :is(.btn.ghost,.btn.line):hover{background:#fff;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  :is(.ch,.bh) > img,:is(.ch,.bh) > picture img{animation:ph-settle 2.6s var(--ease) both}
+  .ph-t,.ph-l,:is(.ch,.bh) .ph-acts,:is(.ch,.bh) .figs{animation:ph-rise 1.2s var(--ease) both}
+  .ph-l{animation-delay:.15s}:is(.ch,.bh) .ph-acts{animation-delay:.22s}:is(.ch,.bh) .figs{animation-delay:.3s}
+}
+@keyframes ph-settle{from{transform:scale(1.08)}to{transform:none}}
+@keyframes ph-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.lite :is(.ch,.bh) > img,.lite :is(.ch,.bh) > picture img{animation:none}
+@media (max-width:980px){
+  .ch{--fade:220px;padding-bottom:48px}
+  .ch::after,.bh::after{background:linear-gradient(180deg,rgba(10,24,48,.7),rgba(10,24,48,.78) 50%,rgba(10,24,48,.9) 80%,#0A1830)}
+}
+@media (max-width:640px){:is(.ch,.bh){padding-top:120px}.bh{padding-bottom:48px}.ph-l{font-size:17px}}
+@media (max-width:560px){.ch{--fade:170px}}
 /* the page's type, as on About: a small uppercase label, a plain one-tone headline, the intro at 17px */
 .bz-l{margin:0 0 16px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.bz-h{margin:0;max-width:20ch;font-size:clamp(32px,4.2vw,56px);font-weight:450;letter-spacing:-.035em;line-height:1.05;color:var(--ink)}
+.bz-h{margin:0;max-width:20ch;font-size:clamp(32px,4vw,56px);font-weight:450;letter-spacing:-.035em;line-height:1.04;color:var(--ink)}
 .bz-sub{margin:18px 0 0;max-width:560px;font-size:17px;line-height:1.6;color:var(--ink2)}
 .bz-head{margin-bottom:56px}
 .bz-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.bh{position:relative;isolation:isolate;overflow:clip;padding:160px 0 70px;color:#fff;background:var(--night)}
-.bh > picture img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-/* the photo settles into the navy of the section below instead of stopping in a hard line */
-.bh::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0A1830 0,rgba(10,24,48,0) 150px),linear-gradient(90deg,rgba(6,16,31,.92) 0%,rgba(6,16,31,.7) 45%,rgba(6,16,31,.25) 100%),linear-gradient(0deg,rgba(6,16,31,.8),rgba(6,16,31,0) 40%)}
-/* one column: the text runs across the whole photo, so the photo is dimmed evenly instead of only on the left */
-@media (max-width:980px){.bh::after{background:linear-gradient(0deg,#0A1830 0,rgba(10,24,48,0) 110px),linear-gradient(180deg,rgba(6,16,31,.78),rgba(6,16,31,.8) 50%,rgba(6,16,31,.9))}}
-.bh .crumbs{color:#9DB0C6}.bh .crumbs [aria-current]{color:#fff}.bh .crumbs li+li::before{color:#5E7896}
-.bh .bz-l{margin-top:22px;color:#9FC3E8}
-.bz-t{margin:0;max-width:19ch;font-size:clamp(40px,6vw,80px);font-weight:450;letter-spacing:-.04em;line-height:1;color:#fff}
-.bh .lede{color:#D3E1F0;margin-top:22px;font-size:17px;line-height:1.55;max-width:540px}
-.bh .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}.bh .btn.line:hover{background:#fff;color:var(--ink)}
-.bh .ph-stats{justify-content:flex-start;margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14)}
-.bh .ph-stats small{color:#9DB0C6}
+/* the opening: the shared photo header (site.css .bh) */
 /* the system schematic */
 .sch{position:relative;border-radius:30px;padding:26px;background:linear-gradient(180deg,#0B1D38,#0A1830);box-shadow:0 40px 80px -50px rgba(1,20,50,.8);color:#fff}
 .sch svg{width:100%;height:auto;overflow:visible}
@@ -595,16 +664,16 @@ button.busy{cursor:progress;opacity:.85}
 .sys{position:relative;isolation:isolate;background:#0A1830;color:#fff;padding:96px 0 40px}
 .sys .bz-l{color:#8FA6C0}
 .sys .bz-h{color:#fff}
-.sys .bz-sub{color:#B4C3D4}
+.sys .bz-sub{color:#B7C7D9}
 .sys-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:start}
 .sys-vis{position:sticky;top:calc(50vh - 230px);z-index:2}
 .sys-steps{list-style:none;margin:0;padding:0}
 .sys-steps li{min-height:56vh;display:flex;flex-direction:column;justify-content:center;gap:10px;opacity:.7;transition:opacity .5s var(--ease)}
 .sys-steps li:first-child{min-height:44vh;justify-content:flex-start;padding-top:40px}
 .sys-steps li.on{opacity:1}
-.sys-steps em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7CC0FF}
+.sys-steps em{font-style:normal;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7CC0FF} /* the steps beside a diagram: the same on For Business and every product page */
 .sys-steps h3{margin:0;font-size:clamp(20px,1.9vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.2}
-.sys-steps p{margin:0;max-width:440px;font-size:16.5px;line-height:1.6;color:#B4C3D4}
+.sys-steps p{margin:0;max-width:440px;font-size:17px;line-height:1.6;color:#B7C7D9}
 .sys-steps .link{align-self:flex-start;color:#fff;font-size:14.5px}
 /* each part with the real equipment we install: scenes fill the tile, cut-outs sit on a light panel */
 .eq{position:relative;margin:0 0 8px;width:100%;max-width:440px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#F4F8FC,#DCE7F3);box-shadow:0 30px 60px -36px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
@@ -646,31 +715,16 @@ button.busy{cursor:progress;opacity:.85}
 .sx-parts a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
 .sx-logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 16px;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid rgba(1,30,70,.12)}
 .sx-logos small{grid-column:1/-1;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.sx-logos img{width:100%;height:34px;object-fit:contain;filter:grayscale(1);opacity:.7;mix-blend-mode:multiply}
+.sx-logos img{width:100%;height:34px;object-fit:contain;filter:grayscale(1);opacity:.7;mix-blend-mode:multiply;transition:filter .4s,opacity .4s}
+.sx-logos img:hover{filter:none;opacity:1} /* logos everywhere: grey at .7, their own colours under the pointer */
 @media (max-width:480px){.sx-logos{grid-template-columns:repeat(3,minmax(0,1fr))}.sx-logos img:nth-of-type(n+4){display:none}}
 .sx-panel[hidden]{display:none}
-/* how we work: five rows on hairlines, no cards. The step number is large and light in the site's water blue to
-   heat red; it is drawn in outline and fills when the row reaches the middle of the screen (business.js adds .on),
-   and stands filled with reduced motion. The fact each step gives you closes the row as quiet text. */
-.proc{list-style:none;margin:0;padding:0}
-.proc li{--c:#2F6DC4;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,2.2fr);gap:40px;align-items:start;padding:34px 0;border-top:1px solid rgba(1,30,70,.12)}
-.proc li:last-child{border-bottom:1px solid rgba(1,30,70,.12)}
-.proc li:nth-child(2){--c:#3F7FCC}.proc li:nth-child(3){--c:#D9792A}.proc li:nth-child(4){--c:#E2522A}.proc li:nth-child(5){--c:#C70A0E}
-.proc-n{font-size:clamp(52px,6vw,88px);font-weight:300;letter-spacing:-.05em;line-height:.85;font-variant-numeric:tabular-nums;color:var(--c)}
-.proc-b h3{margin:4px 0 0;font-size:clamp(21px,1.8vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
-.proc-b p{margin:10px 0 0;max-width:54ch;font-size:17px;line-height:1.6;color:var(--ink2)}
-.proc-f{display:flex;align-items:center;gap:12px;margin:8px 0 0;font-size:15px;font-weight:600;line-height:1.35;color:var(--ink)}
-.proc-f::before{content:"";flex:none;width:22px;height:2px;border-radius:2px;background:var(--c)}
-@media (prefers-reduced-motion:no-preference){
-  .js .proc-n{color:transparent;-webkit-text-stroke:1.5px var(--c);transition:color .9s var(--ease),-webkit-text-stroke-color .9s}
-  .js .proc li.on .proc-n{color:var(--c);-webkit-text-stroke-color:transparent}
-}
 /* brands */
 .bwall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(1,30,70,.06),0 30px 60px -44px rgba(1,30,70,.45)}
 .bwall li{--hl:rgba(1,30,70,.07);min-width:0;display:grid;place-items:center;height:128px;padding:0 18px;box-shadow:inset -1px -1px 0 var(--hl)}
 /* hairlines only between the logos: none on the panel's right and bottom edges (12 brands: 2 rows of 6, 4 rows of 3) */
 @media (min-width:981px){.bwall li:nth-child(6n){box-shadow:inset 0 -1px 0 var(--hl)}.bwall li:nth-last-child(-n+6){box-shadow:inset -1px 0 0 var(--hl)}.bwall li:last-child{box-shadow:none}}
-.bwall img{max-height:38px;max-width:min(120px,100%);width:auto;filter:grayscale(1);opacity:.72;transition:filter .4s,opacity .4s,transform .6s var(--ease)}
+.bwall img{max-height:38px;max-width:min(120px,100%);width:auto;filter:grayscale(1);opacity:.7;transition:filter .4s,opacity .4s,transform .6s var(--ease)} /* logos everywhere: grey at .7, their own colours under the pointer */
 .bwall li:hover img,.bwall a:focus-visible img{filter:none;opacity:1}
 .bwall a:hover img{transform:translateY(-3px)}
 .bwall span{font-size:15px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#3A4655}
@@ -692,14 +746,8 @@ button.busy{cursor:progress;opacity:.85}
 .fq summary:hover{color:var(--blue)}
 .fq summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:6px}
 .fq p{margin:-6px 0 24px;max-width:640px;font-size:17px;line-height:1.65;color:var(--ink2)}
-@media (max-width:980px){.sys{padding:72px 0 24px}.sys-grid{grid-template-columns:minmax(0,1fr);gap:0}.sys-vis{top:62px;margin:0 calc(var(--g) * -1);padding:10px var(--g) 12px;background:#0A1830;box-shadow:0 18px 24px -18px #0A1830}.sys-steps li,.sys-steps li:first-child{min-height:0;justify-content:flex-start;padding:30px 0}.sys-steps li:last-child{padding-bottom:40vh}.sx{grid-template-columns:1fr;gap:28px}.sx-pic{min-height:280px}.sch-steps{grid-template-columns:1fr 1fr}.bwall{grid-template-columns:repeat(3,minmax(0,1fr))}.bwall li{height:108px}.bwall li:nth-child(3n){box-shadow:inset 0 -1px 0 var(--hl)}.bwall li:nth-last-child(-n+3){box-shadow:inset -1px 0 0 var(--hl)}.bwall li:last-child{box-shadow:none}.proc li{grid-template-columns:minmax(0,1fr) minmax(0,3fr);row-gap:14px}.proc-f{grid-column:2}.bz-head{margin-bottom:40px}}
-@media (max-width:640px){.sch svg{width:680px;max-width:none}.sys-vis .leg{display:none}.bh{padding:120px 0 48px}.sch{padding:14px;border-radius:22px}.sch-steps,.sx-parts{grid-template-columns:1fr}.bwall{border-radius:18px}.bwall li{height:84px;padding:0 10px}.bwall a{width:calc(100% + 20px);margin:0 -10px;padding:0 10px}.bwall img{max-height:30px}.bwall span{font-size:12px}.bz-sub,.sx-txt p,.proc-b p,.fq p{font-size:16px}.fq summary{font-size:17px}}
-/* phones: the number beside the step, the fact under its words */
-@media (max-width:640px){
-  .proc li{grid-template-columns:52px minmax(0,1fr);gap:10px 16px;padding:26px 0}
-  .proc-n{font-size:40px;line-height:.9}
-  .proc-b h3{margin-top:2px}
-  .proc-f{grid-column:2;margin-top:4px;font-size:14.5px}
+@media (max-width:980px){.sys{padding:72px 0 24px}.sys-grid{grid-template-columns:minmax(0,1fr);gap:0}.sys-vis{top:62px;margin:0 calc(var(--g) * -1);padding:10px var(--g) 12px;background:#0A1830;box-shadow:0 18px 24px -18px #0A1830}.sys-steps li,.sys-steps li:first-child{min-height:0;justify-content:flex-start;padding:30px 0}.sys-steps li:last-child{padding-bottom:40vh}.sx{grid-template-columns:1fr;gap:28px}.sx-pic{min-height:280px}.sch-steps{grid-template-columns:1fr 1fr}.bwall{grid-template-columns:repeat(3,minmax(0,1fr))}.bwall li{height:108px}.bwall li:nth-child(3n){box-shadow:inset 0 -1px 0 var(--hl)}.bwall li:nth-last-child(-n+3){box-shadow:inset -1px 0 0 var(--hl)}.bwall li:last-child{box-shadow:none}.bz-head{margin-bottom:40px}}
+@media (max-width:640px){.sch svg{width:680px;max-width:none}.sys-vis .leg{display:none}.sch{padding:14px;border-radius:22px}.sch-steps,.sx-parts{grid-template-columns:1fr}.bwall{border-radius:18px}.bwall li{height:84px;padding:0 10px}.bwall a{width:calc(100% + 20px);margin:0 -10px;padding:0 10px}.bwall img{max-height:30px}.bwall span{font-size:12px}.sx-txt p,.fq p{font-size:16px}.fq summary{font-size:17px}}
 }
 @media (max-width:980px){.fq-grid{grid-template-columns:minmax(0,1fr)}.fq-head{position:static}}
 /* Customer reviews (resources/views/site/partials/reviews.blade.php): the homepage and the For Business page */
@@ -746,10 +794,10 @@ button.busy{cursor:progress;opacity:.85}
   <div class="wrap">
     <ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">For Business</span></li> </ol>
     <p class="bz-l">For hotels, hospitals &amp; buildings</p>
-    <h1 class="bz-t">Hot water systems, built around your building.</h1>
-    <p class="lede">We design, supply, install and maintain central hot water systems: heat pumps, storage tanks, pumps and pipes, from one team since 2001.</p>
+    <h1 class="ph-t">Hot water systems, built around your building.</h1>
+    <p class="ph-l">We design, supply, install and maintain central hot water systems: heat pumps, storage tanks, pumps and pipes, from one team since 2001.</p>
     <div class="ph-acts"><a class="btn red" href="/contact?type=project#quote">Book a free site survey <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="btn line" href="/projects">See our projects</a></div>
-    <ul class="ph-stats"><li><b>25</b><small>Years in hot water</small></li><li><b>100+</b><small>Hotel &amp; hospital projects</small></li><li><b>12</b><small>Brands we install</small></li><li><b>3</b><small>Service branches</small></li></ul>
+    <ul class="figs"><li><b data-count>25</b><small>Years in hot water</small></li><li><b data-count data-suffix="+">100+</b><small>Hotel &amp; hospital projects</small></li><li><b data-count>12</b><small>Brands we install</small></li><li><b data-count>3</b><small>Service branches</small></li></ul>
   </div>
 </section>
 
@@ -783,7 +831,7 @@ button.busy{cursor:progress;opacity:.85}
         </div>
       </div>
       <ol class="sys-steps">
-        <li data-step="heat" id="part-heat"><figure class="eq cut"><img src="/assets/media/dpy/deron-de27.webp" width="493" height="544" alt="A Deron air to water heat pump" loading="lazy"><figcaption>Deron heat pumps</figcaption></figure><em>01 · Heat</em><h3>Heat pumps, plus solar if the roof allows</h3><p>Heat pumps move warmth from the air into the water, using roughly a quarter to a third of the power of an electric heater. Solar panels on the roof add free heat on sunny days.</p><a class="link" href="/products/deron-air-to-water-heat-pump">Deron air-to-water heat pumps <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
+        <li data-step="heat" id="part-heat"><figure class="eq cut"><img src="/assets/media/dpy/deron-wizard.webp" width="449" height="466" alt="A Deron air to water heat pump" loading="lazy"><figcaption>Deron heat pumps</figcaption></figure><em>01 · Heat</em><h3>Heat pumps, plus solar if the roof allows</h3><p>Heat pumps move warmth from the air into the water, using roughly a quarter to a third of the power of an electric heater. Solar panels on the roof add free heat on sunny days.</p><a class="link" href="/products/deron-air-to-water-heat-pump">Deron air-to-water heat pumps <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
         <li data-step="store" id="part-store"><figure class="eq cut"><img src="/assets/media/dpy/haase-tank.webp" width="1206" height="1101" alt="A HAASE energy storage tank" srcset="/assets/media/dpy/haase-tank-800.webp 800w, /assets/media/dpy/haase-tank.webp 1206w" sizes="(max-width:980px) 100vw, 440px" loading="lazy"><figcaption>HAASE storage tank</figcaption></figure><em>02 · Store</em><h3>A storage tank sized for your busiest hour</h3><p>An insulated tank holds enough hot water for the morning rush, so the last guest gets the same hot shower as the first.</p><a class="link" href="/products/haase-energy-storage-tank">HAASE energy storage tanks <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
         <li data-step="move" id="part-move"><figure class="eq cut"><img src="/assets/media/dpy/wilo-booster-triple.webp" width="1053" height="1328" alt="A Wilo booster pump set" srcset="/assets/media/dpy/wilo-booster-triple-800.webp 800w, /assets/media/dpy/wilo-booster-triple.webp 1053w" sizes="(max-width:980px) 100vw, 440px" loading="lazy"><figcaption>Wilo pump set</figcaption></figure><em>03 · Move</em><h3>A pump that keeps every floor hot</h3><p>A circulation pump sends hot water up the riser and round every floor, so the tap on the top floor runs hot in seconds.</p><a class="link" href="/products/wilo-pumps">Wilo circulation pumps <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
         <li data-step="return" id="part-return"><figure class="eq cut"><img src="/assets/media/dpy/aquaplast.webp" width="340" height="276" alt="Aquaplast PPR pipes, an elbow and a valve" loading="lazy"><figcaption>Aquaplast pipes</figcaption></figure><em>04 · Return</em><h3>A return loop, so nothing is wasted</h3><p>Water that cools in the pipes flows back to the tank to be reheated, instead of running down the drain while someone waits for hot water.</p><a class="link" href="/products/aquaplast-ppr-pipes">Aquaplast heat-resistant pipes <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
@@ -821,7 +869,7 @@ button.busy{cursor:progress;opacity:.85}
   <div class="wrap">
     <header class="bz-head"><p class="bz-l">How we work</p><h2 class="bz-h" id="prT">From survey to service, one team.</h2><p class="bz-sub">You deal with the same company from the first site visit to the tenth maintenance check.</p></header>
     
-    <ol class="proc"><li data-r><span class="proc-n" aria-hidden="true">01</span><div class="proc-b"><h3>Site survey</h3><p>Free. Our sales engineers visit, look at the plant room, the roof and the pipes, and ask how the building is used.</p></div><p class="proc-f">Free</p></li><li data-r><span class="proc-n" aria-hidden="true">02</span><div class="proc-b"><h3>System design</h3><p>We size the heaters, tanks and pumps for your peak hour, and plan where everything goes.</p></div><p class="proc-f">Sized to your peak hour</p></li><li data-r><span class="proc-n" aria-hidden="true">03</span><div class="proc-b"><h3>Written proposal</h3><p>An itemized quotation: units, pipes, pumps, installation and commissioning.</p></div><p class="proc-f">Itemized</p></li><li data-r><span class="proc-n" aria-hidden="true">04</span><div class="proc-b"><h3>Supply &amp; installation</h3><p>Genuine units from 12 brands, installed by our own technicians, then tested and commissioned with your engineers.</p></div><p class="proc-f">Tested &amp; commissioned</p></li><li data-r><span class="proc-n" aria-hidden="true">05</span><div class="proc-b"><h3>Maintenance</h3><p>Preventive maintenance and repairs from our own branches, for as long as the system runs.</p></div><p class="proc-f">From 3 branches</p></li></ol>
+    <ol class="tl"><li data-r><em>01</em><h3>Site survey</h3><p>Free. Our sales engineers visit, look at the plant room, the roof and the pipes, and ask how the building is used.</p><small>Free</small></li><li data-r><em>02</em><h3>System design</h3><p>We size the heaters, tanks and pumps for your peak hour, and plan where everything goes.</p><small>Sized to your peak hour</small></li><li data-r><em>03</em><h3>Written proposal</h3><p>An itemized quotation: units, pipes, pumps, installation and commissioning.</p><small>Itemized</small></li><li data-r><em>04</em><h3>Supply &amp; installation</h3><p>Genuine units from 12 brands, installed by our own technicians, then tested and commissioned with your engineers.</p><small>Tested &amp; commissioned</small></li><li data-r><em>05</em><h3>Maintenance</h3><p>Preventive maintenance and repairs from our own branches, for as long as the system runs.</p><small>From 3 branches</small></li></ol>
   </div>
 </section>
 
@@ -866,7 +914,7 @@ button.busy{cursor:progress;opacity:.85}
     <div class="ask-alt">Prefer to chat with a person?<a class="msgr fb" href="https://m.me/dpymercantileinc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9l-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 5-2.7-5.5 5.8z"/></svg>Messenger</a><a class="msgr vb" href="viber://chat?number=%2B639338672954"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.4 1.5c-2.6 0-7 .4-8.6 2C1.5 4.8 1 6.7 1 9.3v2.4c0 2.6.5 4.5 1.8 5.8.8.8 2 1.3 3.2 1.6v3c0 .6.7.9 1.1.5l2.9-3c.6 0 1.2.1 1.8.1 2.6 0 7-.4 8.6-2 1.3-1.3 1.6-3.2 1.6-5.8V9.3c0-2.6-.4-4.5-1.6-5.8-1.6-1.6-6-2-8.6-2zm4.8 13.2c-.3.8-1.5 1.5-2.2 1.5-.6 0-1.2-.2-3.5-1.4-2.6-1.4-4.4-4.1-4.5-4.3-.2-.2-1-1.4-1-2.7 0-1.3.7-1.9.9-2.2.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.2 1.6z"/></svg>Viber</a></div>
   </section>
 </div>
-<script src="/assets/js/site.js?v=3ef492ac" defer></script>
+<script src="/assets/js/site.js?v=9061dbe9" defer></script>
 
 <script src="/assets/js/page-bg.js?v=ed6ad5c5" defer></script>
 <script src="/assets/js/water.js?v=b223dbab" defer></script>
@@ -919,16 +967,6 @@ function show(i, focus) {
   if (focus) tabs[i].focus()
 }
 tabs.forEach((t, i) => { t.addEventListener('click', () => show(i)); t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true) } }) })
-
-// how we work: each step's number fills as the row reaches the middle of the screen, and stays filled
-{
-  const rows = $$('.proc li')
-  if (RM || !('IntersectionObserver' in window)) rows.forEach(r => r.classList.add('on'))
-  else {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -45% 0px' })
-    rows.forEach(r => io.observe(r))
-  }
-}
 })
 </script>
 </body>

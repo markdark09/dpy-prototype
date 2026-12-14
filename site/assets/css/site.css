@@ -1,12 +1,25 @@
 /* DPY Mercantile: inner-page components (page heads, sections, product cards, forms, spec tables). Load after base.css. */
 .h1{font-size:clamp(2.4rem,4.8vw,4rem);padding-bottom:.06em}
-.lede{color:var(--lede);font-size:16.5px;line-height:1.65;max-width:520px;margin:0}
+.lede{color:var(--ink2);font-size:17px;line-height:1.6;max-width:520px;margin:0}
+.dark .lede{color:#B7C7D9} /* every intro: ink on light, the same pale blue on navy */
 .h2{padding-bottom:.04em}
+/* inner pages share the editorial type of Projects, Contact and Service: grey labels, one-tone headings at 450 (base.css
+   sets the homepage's blue labels and two-tone headings; the homepage does not load this file) */
+.kick{font-size:12.5px;font-weight:600;letter-spacing:.12em;color:var(--mute)}
+.dark .kick{color:#8FA6C0}
+.thin{font-weight:450;letter-spacing:-.04em;line-height:1.04}
+.h1.thin,.h2.thin{color:var(--ink)}
+.h2{font-size:clamp(32px,4vw,56px);letter-spacing:-.035em;line-height:1.04} /* every section heading on the inner pages: 56px at most */
+.h1::first-line,.h2::first-line,.h1.thin::first-line,.h2.thin::first-line{font-weight:inherit;color:inherit}
+.dark .thin,.thin.on-dark{color:#fff}
+/* every page opens with its parts in the same place as For Business (business.css .bh): breadcrumbs 160px from the
+   top, 120px on phones, then the label, headline and intro at the same gaps. The photo headers (About, Careers) use the
+   same numbers. */
 /* ---------- page head: the steamy band every inner page opens with ---------- */
 /* the sky: ice blue with a cool light at the top right (the page is cold at the top, warm at the bottom), ending on the pale ice the next section
    fades in from. Every light is sized to the head and fades out before its foot: the head clips what it holds, and
    anything still showing at the edge would draw a line against the next section. */
-.phead{position:relative;isolation:isolate;overflow:clip;padding:150px 0 70px;
+.phead{position:relative;isolation:isolate;overflow:clip;padding:160px 0 70px;
   background:radial-gradient(46% 70% at 100% 0,rgba(150,195,245,.5),rgba(150,195,245,0) 70%),radial-gradient(50% 60% at 0 42%,rgba(110,170,240,.42),rgba(110,170,240,0) 72%),linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--ice-bg) 100%)}
 .phead::before,.phead::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));animation:rise 20s ease-in-out infinite}
 .phead::before{width:44vw;height:28vw;left:-10vw;bottom:6vw} /* drifts up from inside the head, never cut off at its foot */
@@ -17,12 +30,22 @@
 .ph-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,72px);align-items:end}
 .ph-grid.one{grid-template-columns:1fr}
 @media (min-width:981px){.ph-grid:has(> .ph-stats){grid-template-columns:1.4fr .6fr}} /* a head whose right side only holds figures gives the title more room */
-.phead .lede{margin-top:18px;font-size:16px;max-width:560px}
 .ph-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;list-style:none;margin:0 0 22px;padding:0;font-size:12.5px;font-weight:600;color:var(--mute)}
 .crumbs li+li::before{content:"/";margin-right:6px;color:var(--dim)}
 .crumbs a:hover{color:var(--ink)}
 .crumbs [aria-current]{color:var(--ink)}
+/* one line on every page, so the label and headline below always start at the same height: a long current page (an
+   article title) ends in an ellipsis, its full text is the headline just under it */
+.crumbs{flex-wrap:nowrap;min-width:0}
+.crumbs li{flex:none;white-space:nowrap}
+.crumbs li:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* the page heads that use the shared label and headline (Compare, Privacy, Search, job and article pages) set them like
+   For Business and Projects: the label as a block the same height, the headline at the shared size, the intro at 18px */
+.phead .kick{display:flex;width:fit-content;margin:0 0 16px;line-height:20px}
+.phead .h1{font-size:clamp(44px,6.2vw,80px);letter-spacing:-.045em;line-height:1;padding-bottom:0}
+.phead .lede{margin-top:24px;font-size:18px;line-height:1.6;max-width:560px}
+@media (max-width:640px){.phead .lede{font-size:17px}}
 .ph-stats{display:flex;gap:clamp(20px,4vw,48px);list-style:none;margin:0;padding:0;justify-content:flex-end}
 .ph-stats b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:400;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
 .ph-stats small{font-size:13px;color:var(--mute)}
@@ -182,7 +205,7 @@
   .sec-head{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:640px){
-  .phead{padding:118px 0 48px}
+  .phead{padding:120px 0 48px}
   .sec{padding:68px 0}.sec.tight{padding:48px 0}
   .g2,.g3,.g4{grid-template-columns:1fr}
   .form{grid-template-columns:1fr}
@@ -209,3 +232,90 @@
 }
 .lite .phead::before,.lite .phead::after{animation:none;opacity:.8}
 @media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none}}
+
+/* ---------- shared components: a kind of element that appears on more than one page is built once here, so it looks
+   and moves the same wherever it is used (pages still lay their sections out in their own way) ---------- */
+
+/* figures: a row of numbers, each above its label, hairlines between. About, Projects, and the For Business and Careers
+   openings. Quantities count up once as they come into view (site.js, [data-count]); years never count. */
+.figs{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(1,30,70,.12)}
+.figs li{min-width:0;padding:24px 24px 0 0}
+.figs li + li{padding-left:24px;border-left:1px solid rgba(1,30,70,.12)}
+.figs b{display:block;font-size:clamp(36px,4.2vw,60px);font-weight:400;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.figs small{display:block;margin-top:10px;font-size:14px;line-height:1.4;color:var(--mute)}
+:is(.ah,.bh,.ch,.dark) .figs,:is(.ah,.bh,.ch,.dark) .figs li{border-color:rgba(255,255,255,.18)}
+:is(.ah,.bh,.ch,.dark) .figs b{color:#fff}
+:is(.ah,.bh,.ch,.dark) .figs small{color:#B7C7D9}
+@media (max-width:980px){
+  .figs{grid-template-columns:1fr 1fr}
+  .figs li:nth-child(odd){padding-left:0;border-left:0}
+  .figs li:nth-child(n+3){margin-top:24px;border-top:1px solid rgba(1,30,70,.12)}
+  :is(.ah,.bh,.ch,.dark) .figs li:nth-child(n+3){border-top-color:rgba(255,255,255,.18)}
+}
+
+/* the timeline: steps side by side on one line that runs cold blue to hot red, as the pages do, a ringed dot on each.
+   About's story and For Business's way of working (the prototype's design, which DPY asked to keep). On tablets and
+   phones the line runs down the left edge. A step may carry a short tag under its text. */
+.tl{position:relative;list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--sky),#FF8A3D 60%,var(--red2));opacity:.6}
+.tl li{position:relative;padding-top:34px}
+.tl li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--blue),0 0 0 5px rgba(95,168,236,.18)}
+.tl li:nth-child(3)::before{box-shadow:inset 0 0 0 3px #FF8A3D,0 0 0 5px rgba(255,138,61,.18)}
+.tl li:nth-child(n+4)::before{box-shadow:inset 0 0 0 3px var(--red2),0 0 0 5px rgba(227,38,43,.15)}
+.tl em{display:block;font-style:normal;font-size:28px;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tl h3{margin:4px 0 6px;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.35;color:var(--ink)}
+.tl p{margin:0;font-size:15px;line-height:1.55;color:var(--mute)}
+.tl small{display:block;margin-top:10px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+@media (max-width:980px){
+  .tl{grid-template-columns:1fr;gap:0;margin-top:44px}
+  .tl::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--sky),#FF8A3D 60%,var(--red2))}
+  .tl li{padding:0 0 28px 40px}
+  .tl li:last-child{padding-bottom:0}
+  .tl li::before{top:6px}
+}
+
+/* numbered columns: a small number, a title and a few lines, on a hairline, no boxes. Service, Projects, Careers and the
+   product pages' features. A column may carry a short tag (.tag) between number and title. */
+.ncol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.ncol > li{min-width:0;padding-top:24px;border-top:1px solid rgba(1,30,70,.14)}
+.ncol .n{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--mute)}
+.ncol .tag{display:block;margin-top:18px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.ncol .t{display:block;margin:18px 0 10px;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.025em;line-height:1.15;color:var(--ink)}
+.ncol .tag + .t{margin-top:8px}
+.ncol .d{display:block;margin:0;font-size:17px;line-height:1.6;color:var(--ink2)}
+@media (max-width:980px){.ncol{grid-template-columns:1fr;gap:36px}}
+
+/* the photo header: About, For Business, Careers and Service open on a full-width photo with the headline in white over
+   its darker left side (the logo turns white over it: base.css). .ch dissolves into the light page below (page-bg.js
+   masks its foot); For Business's .bh runs straight into its navy section. Breadcrumbs, label, headline and intro sit
+   where every page head has them. The photo settles and the words rise as the page opens; still with reduced motion
+   and on low-power devices. A row of figures (.figs) closes it. */
+:is(.ch,.bh){position:relative;isolation:isolate;overflow:clip;padding:160px 0 70px;color:#fff;background:var(--night)}
+:is(.ch,.bh) > img,:is(.ch,.bh) > picture img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 40%)}
+.ch{--fade:300px}.js .ch{padding-bottom:calc(var(--fade) * .75)}
+.ch::after,.bh::after{content:"";position:absolute;inset:0;z-index:-1}
+.ch::after{background:linear-gradient(0deg,#0A1830 0,rgba(10,24,48,.86) calc(var(--fade) * .75),rgba(10,24,48,.5) calc(var(--fade) * .75 + 200px),rgba(10,24,48,0) calc(var(--fade) * .75 + 420px)),linear-gradient(90deg,rgba(6,16,31,.88) 0%,rgba(6,16,31,.62) 42%,rgba(6,16,31,.16) 100%)}
+.bh::after{background:linear-gradient(0deg,#0A1830 0,rgba(10,24,48,0) 150px),linear-gradient(90deg,rgba(6,16,31,.88) 0%,rgba(6,16,31,.62) 42%,rgba(6,16,31,.16) 100%)}
+:is(.ch,.bh) .wrap{position:relative}
+:is(.ch,.bh) .crumbs{color:#9DB0C6}:is(.ch,.bh) .crumbs [aria-current]{color:#fff}:is(.ch,.bh) .crumbs li+li::before{color:#5E7896}
+:is(.ch,.bh) :is(.lbl,.bz-l){margin:22px 0 16px;color:#8FA6C0}
+/* white on a dark photo reads heavier and larger than ink on the light heads at the same size: a step lighter (400) */
+.ph-t{margin:0;max-width:19ch;font-size:clamp(44px,6.2vw,80px);font-weight:400;letter-spacing:-.045em;line-height:1;color:#fff}
+.ph-l{margin:24px 0 0;max-width:560px;font-size:18px;line-height:1.6;color:#D3E1F0}
+:is(.ch,.bh) .ph-acts{margin-top:32px}
+:is(.ch,.bh) :is(.btn.ghost,.btn.line){background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+:is(.ch,.bh) :is(.btn.ghost,.btn.line):hover{background:#fff;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  :is(.ch,.bh) > img,:is(.ch,.bh) > picture img{animation:ph-settle 2.6s var(--ease) both}
+  .ph-t,.ph-l,:is(.ch,.bh) .ph-acts,:is(.ch,.bh) .figs{animation:ph-rise 1.2s var(--ease) both}
+  .ph-l{animation-delay:.15s}:is(.ch,.bh) .ph-acts{animation-delay:.22s}:is(.ch,.bh) .figs{animation-delay:.3s}
+}
+@keyframes ph-settle{from{transform:scale(1.08)}to{transform:none}}
+@keyframes ph-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.lite :is(.ch,.bh) > img,.lite :is(.ch,.bh) > picture img{animation:none}
+@media (max-width:980px){
+  .ch{--fade:220px;padding-bottom:48px}
+  .ch::after,.bh::after{background:linear-gradient(180deg,rgba(10,24,48,.7),rgba(10,24,48,.78) 50%,rgba(10,24,48,.9) 80%,#0A1830)}
+}
+@media (max-width:640px){:is(.ch,.bh){padding-top:120px}.bh{padding-bottom:48px}.ph-l{font-size:17px}}
+@media (max-width:560px){.ch{--fade:170px}}

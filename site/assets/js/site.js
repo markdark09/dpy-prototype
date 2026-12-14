@@ -64,6 +64,20 @@ if (!HOME) {
   }, { rootMargin: '0px 0px -8% 0px' })
   DPY.reveal = (root = document) => $$('[data-r]:not(.in)', root).forEach(el => io.observe(el))
   DPY.reveal()
+
+  /* ---------- figures count up once as they come into view, on every page ([data-count]: a quantity, never a year; a
+     data-suffix such as "+" joins at the end). With reduced motion they simply show. ---------- */
+  if (!RM) {
+    const cio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return
+      cio.unobserve(e.target)
+      const el = e.target, end = parseInt(el.textContent, 10), suffix = el.dataset.suffix || '', t0 = performance.now(), dur = 1400
+      if (!(end > 0)) return
+      const step = now => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suffix : ''); if (k < 1) requestAnimationFrame(step) }
+      requestAnimationFrame(step)
+    }), { rootMargin: '0px 0px -15% 0px' })
+    $$('[data-count]').forEach(n => cio.observe(n))
+  }
   // decorative loops pause while their section is off screen
   $$('.phead, [data-loop]').forEach(s => new IntersectionObserver(([e]) => s.classList.toggle('off', !e.isIntersecting)).observe(s))
 }

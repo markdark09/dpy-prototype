@@ -162,8 +162,8 @@ table,.stats,.facts,.spec,.specs{font-variant-numeric:tabular-nums}
 .menu-open .sheet .sh-links a{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.sheet .sh-links a{transform:none;transition:opacity .2s}}
 html.menu-lock{overflow:hidden}
-:is(.pg-business,.pg-careers,.pg-about):not(.menu-open) .nav:not(.solid) .brand img{content:url(/assets/brand/dpy-logo-white.svg)} 
-:is(.pg-business,.pg-careers,.pg-about) .nav{transition:box-shadow .4s}
+body:has(main > :is(.ch,.bh)):not(.menu-open) .nav:not(.solid) .brand img{content:url(/assets/brand/dpy-logo-white.svg)} 
+body:has(main > :is(.ch,.bh)) .nav{transition:box-shadow .4s}
 .msgr{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:#fff}
 .msgr svg{width:18px;height:18px}
 .msgr.fb{background:linear-gradient(135deg,#0866D9,#A033FF)} 
@@ -370,9 +370,17 @@ button.busy{cursor:progress;opacity:.85}
 @keyframes att-in{from{opacity:0;transform:translateY(-4px)}}
 @media (hover:none){.att-or{display:none}}
 .h1{font-size:clamp(2.4rem,4.8vw,4rem);padding-bottom:.06em}
-.lede{color:var(--lede);font-size:16.5px;line-height:1.65;max-width:520px;margin:0}
+.lede{color:var(--ink2);font-size:17px;line-height:1.6;max-width:520px;margin:0}
+.dark .lede{color:#B7C7D9} 
 .h2{padding-bottom:.04em}
-.phead{position:relative;isolation:isolate;overflow:clip;padding:150px 0 70px;
+.kick{font-size:12.5px;font-weight:600;letter-spacing:.12em;color:var(--mute)}
+.dark .kick{color:#8FA6C0}
+.thin{font-weight:450;letter-spacing:-.04em;line-height:1.04}
+.h1.thin,.h2.thin{color:var(--ink)}
+.h2{font-size:clamp(32px,4vw,56px);letter-spacing:-.035em;line-height:1.04} 
+.h1::first-line,.h2::first-line,.h1.thin::first-line,.h2.thin::first-line{font-weight:inherit;color:inherit}
+.dark .thin,.thin.on-dark{color:#fff}
+.phead{position:relative;isolation:isolate;overflow:clip;padding:160px 0 70px;
   background:radial-gradient(46% 70% at 100% 0,rgba(150,195,245,.5),rgba(150,195,245,0) 70%),radial-gradient(50% 60% at 0 42%,rgba(110,170,240,.42),rgba(110,170,240,0) 72%),linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--ice-bg) 100%)}
 .phead::before,.phead::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));animation:rise 20s ease-in-out infinite}
 .phead::before{width:44vw;height:28vw;left:-10vw;bottom:6vw} 
@@ -383,12 +391,18 @@ button.busy{cursor:progress;opacity:.85}
 .ph-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,72px);align-items:end}
 .ph-grid.one{grid-template-columns:1fr}
 @media (min-width:981px){.ph-grid:has(> .ph-stats){grid-template-columns:1.4fr .6fr}} 
-.phead .lede{margin-top:18px;font-size:16px;max-width:560px}
 .ph-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;list-style:none;margin:0 0 22px;padding:0;font-size:12.5px;font-weight:600;color:var(--mute)}
 .crumbs li+li::before{content:"/";margin-right:6px;color:var(--dim)}
 .crumbs a:hover{color:var(--ink)}
 .crumbs [aria-current]{color:var(--ink)}
+.crumbs{flex-wrap:nowrap;min-width:0}
+.crumbs li{flex:none;white-space:nowrap}
+.crumbs li:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.phead .kick{display:flex;width:fit-content;margin:0 0 16px;line-height:20px}
+.phead .h1{font-size:clamp(44px,6.2vw,80px);letter-spacing:-.045em;line-height:1;padding-bottom:0}
+.phead .lede{margin-top:24px;font-size:18px;line-height:1.6;max-width:560px}
+@media (max-width:640px){.phead .lede{font-size:17px}}
 .ph-stats{display:flex;gap:clamp(20px,4vw,48px);list-style:none;margin:0;padding:0;justify-content:flex-end}
 .ph-stats b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:400;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
 .ph-stats small{font-size:13px;color:var(--mute)}
@@ -518,7 +532,7 @@ button.busy{cursor:progress;opacity:.85}
   .sec-head{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:640px){
-  .phead{padding:118px 0 48px}
+  .phead{padding:120px 0 48px}
   .sec{padding:68px 0}.sec.tight{padding:48px 0}
   .g2,.g3,.g4{grid-template-columns:1fr}
   .form{grid-template-columns:1fr}
@@ -543,6 +557,73 @@ button.busy{cursor:progress;opacity:.85}
 }
 .lite .phead::before,.lite .phead::after{animation:none;opacity:.8}
 @media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none}}
+.figs{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(1,30,70,.12)}
+.figs li{min-width:0;padding:24px 24px 0 0}
+.figs li + li{padding-left:24px;border-left:1px solid rgba(1,30,70,.12)}
+.figs b{display:block;font-size:clamp(36px,4.2vw,60px);font-weight:400;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.figs small{display:block;margin-top:10px;font-size:14px;line-height:1.4;color:var(--mute)}
+:is(.ah,.bh,.ch,.dark) .figs,:is(.ah,.bh,.ch,.dark) .figs li{border-color:rgba(255,255,255,.18)}
+:is(.ah,.bh,.ch,.dark) .figs b{color:#fff}
+:is(.ah,.bh,.ch,.dark) .figs small{color:#B7C7D9}
+@media (max-width:980px){
+  .figs{grid-template-columns:1fr 1fr}
+  .figs li:nth-child(odd){padding-left:0;border-left:0}
+  .figs li:nth-child(n+3){margin-top:24px;border-top:1px solid rgba(1,30,70,.12)}
+  :is(.ah,.bh,.ch,.dark) .figs li:nth-child(n+3){border-top-color:rgba(255,255,255,.18)}
+}
+.tl{position:relative;list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--sky),#FF8A3D 60%,var(--red2));opacity:.6}
+.tl li{position:relative;padding-top:34px}
+.tl li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--blue),0 0 0 5px rgba(95,168,236,.18)}
+.tl li:nth-child(3)::before{box-shadow:inset 0 0 0 3px #FF8A3D,0 0 0 5px rgba(255,138,61,.18)}
+.tl li:nth-child(n+4)::before{box-shadow:inset 0 0 0 3px var(--red2),0 0 0 5px rgba(227,38,43,.15)}
+.tl em{display:block;font-style:normal;font-size:28px;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tl h3{margin:4px 0 6px;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.35;color:var(--ink)}
+.tl p{margin:0;font-size:15px;line-height:1.55;color:var(--mute)}
+.tl small{display:block;margin-top:10px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+@media (max-width:980px){
+  .tl{grid-template-columns:1fr;gap:0;margin-top:44px}
+  .tl::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--sky),#FF8A3D 60%,var(--red2))}
+  .tl li{padding:0 0 28px 40px}
+  .tl li:last-child{padding-bottom:0}
+  .tl li::before{top:6px}
+}
+.ncol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.ncol > li{min-width:0;padding-top:24px;border-top:1px solid rgba(1,30,70,.14)}
+.ncol .n{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--mute)}
+.ncol .tag{display:block;margin-top:18px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.ncol .t{display:block;margin:18px 0 10px;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.025em;line-height:1.15;color:var(--ink)}
+.ncol .tag + .t{margin-top:8px}
+.ncol .d{display:block;margin:0;font-size:17px;line-height:1.6;color:var(--ink2)}
+@media (max-width:980px){.ncol{grid-template-columns:1fr;gap:36px}}
+:is(.ch,.bh){position:relative;isolation:isolate;overflow:clip;padding:160px 0 70px;color:#fff;background:var(--night)}
+:is(.ch,.bh) > img,:is(.ch,.bh) > picture img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 40%)}
+.ch{--fade:300px}.js .ch{padding-bottom:calc(var(--fade) * .75)}
+.ch::after,.bh::after{content:"";position:absolute;inset:0;z-index:-1}
+.ch::after{background:linear-gradient(0deg,#0A1830 0,rgba(10,24,48,.86) calc(var(--fade) * .75),rgba(10,24,48,.5) calc(var(--fade) * .75 + 200px),rgba(10,24,48,0) calc(var(--fade) * .75 + 420px)),linear-gradient(90deg,rgba(6,16,31,.88) 0%,rgba(6,16,31,.62) 42%,rgba(6,16,31,.16) 100%)}
+.bh::after{background:linear-gradient(0deg,#0A1830 0,rgba(10,24,48,0) 150px),linear-gradient(90deg,rgba(6,16,31,.88) 0%,rgba(6,16,31,.62) 42%,rgba(6,16,31,.16) 100%)}
+:is(.ch,.bh) .wrap{position:relative}
+:is(.ch,.bh) .crumbs{color:#9DB0C6}:is(.ch,.bh) .crumbs [aria-current]{color:#fff}:is(.ch,.bh) .crumbs li+li::before{color:#5E7896}
+:is(.ch,.bh) :is(.lbl,.bz-l){margin:22px 0 16px;color:#8FA6C0}
+.ph-t{margin:0;max-width:19ch;font-size:clamp(44px,6.2vw,80px);font-weight:400;letter-spacing:-.045em;line-height:1;color:#fff}
+.ph-l{margin:24px 0 0;max-width:560px;font-size:18px;line-height:1.6;color:#D3E1F0}
+:is(.ch,.bh) .ph-acts{margin-top:32px}
+:is(.ch,.bh) :is(.btn.ghost,.btn.line){background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+:is(.ch,.bh) :is(.btn.ghost,.btn.line):hover{background:#fff;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  :is(.ch,.bh) > img,:is(.ch,.bh) > picture img{animation:ph-settle 2.6s var(--ease) both}
+  .ph-t,.ph-l,:is(.ch,.bh) .ph-acts,:is(.ch,.bh) .figs{animation:ph-rise 1.2s var(--ease) both}
+  .ph-l{animation-delay:.15s}:is(.ch,.bh) .ph-acts{animation-delay:.22s}:is(.ch,.bh) .figs{animation-delay:.3s}
+}
+@keyframes ph-settle{from{transform:scale(1.08)}to{transform:none}}
+@keyframes ph-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.lite :is(.ch,.bh) > img,.lite :is(.ch,.bh) > picture img{animation:none}
+@media (max-width:980px){
+  .ch{--fade:220px;padding-bottom:48px}
+  .ch::after,.bh::after{background:linear-gradient(180deg,rgba(10,24,48,.7),rgba(10,24,48,.78) 50%,rgba(10,24,48,.9) 80%,#0A1830)}
+}
+@media (max-width:640px){:is(.ch,.bh){padding-top:120px}.bh{padding-bottom:48px}.ph-l{font-size:17px}}
+@media (max-width:560px){.ch{--fade:170px}}
 .pd{padding-bottom:80px}
 .pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
 /* the product on a glass plinth, under a soft spotlight (same staging as the homepage hero) */
@@ -608,9 +689,8 @@ html.gal-open{overflow:hidden}
 .lb-n{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:#C9D6E6}
 @media (max-width:640px){.gal-lb .gal-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.gal-btn,.gal-full,.lb-x,.gal-th button,.lb-s img{transition:none}}
-.pd .kick{margin-bottom:12px}
 .pd h1{font-size:clamp(2.1rem,3.8vw,3.3rem)}
-.pd .lede{margin-top:16px;font-size:16px;color:var(--ink2)}
+.pd .lede{color:var(--ink2)}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 0}
 .facts div{padding:14px 14px 12px;border-radius:18px;background:#fff;box-shadow:var(--card)}
 .facts b{display:block;font-size:clamp(18px,1.8vw,22px);font-weight:600;letter-spacing:-.03em;line-height:1.15}
@@ -625,14 +705,14 @@ html.gal-open{overflow:hidden}
 /* how it works: the diagram (same style as For Business), its numbered steps, and how to use it */
 .hw-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:start}
 .hw-vis{position:sticky;top:calc(50vh - 232px);z-index:2}
-.hws .kick{color:#7CC0FF}
+.hws .kick{color:#8FA6C0}
 .hw-steps{list-style:none;margin:0;padding:0}
 .hw-steps li{min-height:56vh;display:flex;flex-direction:column;justify-content:center;gap:10px;opacity:.7;transition:opacity .5s var(--ease)}
 .hw-steps li:first-child{min-height:44vh;justify-content:flex-start;padding-top:40px}
 .hw-steps li.on{opacity:1}
-.hw-steps em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7CC0FF}
+.hw-steps em{font-style:normal;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7CC0FF} /* the steps beside a diagram: the same on For Business and every product page */
 .hw-steps h3{margin:0;font-size:clamp(20px,1.9vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.2}
-.hw-steps p{margin:0;max-width:440px;font-size:15.5px;line-height:1.6;color:#B4C3D4}
+.hw-steps p{margin:0;max-width:440px;font-size:17px;line-height:1.6;color:#B7C7D9}
 /* one step at a time: its parts stay lit, the rest dims */
 .how-vis [data-part]{transition:opacity .5s var(--ease)}
 .how-vis:not([data-step="all"]) [data-part]{opacity:.16}
@@ -691,18 +771,15 @@ html.gal-open{overflow:hidden}
 @media (max-width:640px){.sec.about{padding-top:36px}.ab-body p{font-size:16px}.ab-body p:first-child{font-size:17.5px}}
 .spec-none{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;padding:26px 28px;border-radius:22px;background:#fff;box-shadow:var(--card)}
 .spec-none b{display:block;font-size:18px;font-weight:600;letter-spacing:-.01em}.spec-none p{margin:6px 0 0;max-width:560px;font-size:15px;color:var(--ink2)}
-.feats{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;counter-reset:f}
-/* rows always fill: 3 a row by default, 1 card full width, 2 as halves, 4 cards in one row, 5 as 3 + 2, 7 as 4 + 3 */
-.feats > .ft-c{grid-column:span 4}
-.feats > .ft-c:only-child{grid-column:1/-1}
-.feats > .ft-c:first-child:nth-last-child(2),.feats > .ft-c:first-child:nth-last-child(2) ~ .ft-c{grid-column:span 6}
-.feats > .ft-c:first-child:nth-last-child(4),.feats > .ft-c:first-child:nth-last-child(4) ~ .ft-c{grid-column:span 3}
-.feats > .ft-c:first-child:nth-last-child(5) ~ .ft-c:nth-child(n+4){grid-column:span 6}
-.feats > .ft-c:first-child:nth-last-child(7),.feats > .ft-c:first-child:nth-last-child(7) ~ .ft-c:nth-child(-n+4){grid-column:span 3}
-.ft-c{position:relative;padding:22px 22px 20px;border-radius:22px;background:#fff;box-shadow:var(--card);counter-increment:f}
-.ft-c::before{content:counter(f,decimal-leading-zero);display:block;margin-bottom:12px;font-size:13px;font-weight:700;letter-spacing:.06em;background:linear-gradient(90deg,var(--sky),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ft-c h3{margin:0 0 6px;font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
-.ft-c p{margin:0;font-size:14px;line-height:1.55;color:var(--mute)}
+/* the features: the shared numbered columns (site.css .ncol) on a 12-column grid so every row is full: 3 a row by default,
+   1 full width, 2 as halves, 4 in one row, 5 as 3 + 2, 7 as 4 + 3 */
+.feats{grid-template-columns:repeat(12,minmax(0,1fr))}
+.feats > li{grid-column:span 4}
+.feats > li:only-child{grid-column:1/-1}
+.feats > li:first-child:nth-last-child(2),.feats > li:first-child:nth-last-child(2) ~ li{grid-column:span 6}
+.feats > li:first-child:nth-last-child(4),.feats > li:first-child:nth-last-child(4) ~ li{grid-column:span 3}
+.feats > li:first-child:nth-last-child(5) ~ li:nth-child(n+4){grid-column:span 6}
+.feats > li:first-child:nth-last-child(7),.feats > li:first-child:nth-last-child(7) ~ li:nth-child(-n+4){grid-column:span 3}
 /* specs */
 .specs-note{margin:0 0 26px;font-size:13px;color:var(--mute)}
 .spec-dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:6px 0 0}
@@ -720,8 +797,8 @@ html.gal-open{overflow:hidden}
 .rel{grid-template-columns:repeat(4,1fr)}
 /* phones: a quote bar that stays in reach */
 .qbar{display:none}
-@media (max-width:980px){.pd-grid{grid-template-columns:1fr}.stage{height:360px;order:-1;margin-top:-10px}.feats,.prom{grid-template-columns:1fr 1fr}.feats > .ft-c{grid-column:auto!important}.feats > .ft-c:last-child:nth-child(odd){grid-column:1/-1!important}.rel{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.feats,.prom{grid-template-columns:1fr}.feats > .ft-c:last-child:nth-child(odd){grid-column:auto!important}.facts{gap:8px}.facts div{padding:12px 10px}.facts b{font-size:17px}.rel{grid-template-columns:1fr}.stage{height:300px;padding-bottom:56px}.stage .plinth{bottom:30px}.stage .floor{bottom:44px}
+@media (max-width:980px){.pd-grid{grid-template-columns:1fr}.stage{height:360px;order:-1;margin-top:-10px}.feats,.prom{grid-template-columns:1fr 1fr}.feats > li{grid-column:auto!important}.feats > li:last-child:nth-child(odd){grid-column:1/-1!important}.rel{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.feats,.prom{grid-template-columns:1fr}.feats > li:last-child:nth-child(odd){grid-column:auto!important}.facts{gap:8px}.facts div{padding:12px 10px}.facts b{font-size:17px}.rel{grid-template-columns:1fr}.stage{height:300px;padding-bottom:56px}.stage .plinth{bottom:30px}.stage .floor{bottom:44px}
   .qbar{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 18px 40px -14px rgba(1,20,50,.45),0 0 0 1px var(--line);transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom,0px)));transition:transform .5s var(--ease)}
   /* off: fully below the home bar, and out of the keyboard order */
   .qbar:not(.on){visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
@@ -744,6 +821,10 @@ html.gal-open{overflow:hidden}
 /* phones: a long label wraps onto two lines rather than running off the drawing */
 @media (max-width:640px){.r3d-lbls .ln{width:14px}.r3d-lbls .tx{font-size:11px;padding:5px 8px;white-space:normal;max-width:128px;line-height:1.3}}
 @media (prefers-reduced-motion:reduce){.r3d-lbls .lbl{transition:none}}
+/* the name in the same place as every page head (For Business): at the top of its column, and first on phones too,
+   the photo after it */
+.pd-grid > :first-child{align-self:start}
+@media (max-width:980px){.pd-media,.pd-grid > .stage{order:0;margin-top:0}}
 </style>
 </head>
 <body class="pg-water-heaters">
@@ -789,21 +870,21 @@ html.gal-open{overflow:hidden}
 
 <section class="sec about" id="about" aria-labelledby="abT" style="--from:#EAF2FA">
   <div class="wrap ab-grid">
-    <div><span class="kick">Overview</span><h2 class="thin h2" id="abT">About This<br>Product</h2></div>
+    <div><span class="kick">Overview</span><h2 class="thin h2" id="abT">About this<br>product</h2></div>
     <div class="ab-body" data-r><p>The 5 Star CZ2.0 and CZ4.0 heat water with the sun. A rooftop collector with a black chrome coating absorbs 92 to 96% of the sunlight that reaches it, and the heat goes into a 40 or 80 gallon tank (about 150 or 300 liters).</p><p>Thick foam insulation keeps the water hot overnight, losing less than 5°C in 24 hours, and a 2 kW electric backup takes over on cloudy days. It works at normal water pressure (0.6 MPa, up to 1.2 MPa), fits most roofs with several bracket styles, and also comes as a split system.</p></div>
   </div>
 </section>
 
 <section class="sec" aria-labelledby="whyT">
   <div class="wrap">
-    <div class="sec-head"><div><span class="kick">Why choose it</span><h2 class="thin h2" id="whyT">What You Get</h2></div><p class="lede">Every unit is genuine, installed by our own technicians and backed by our after-sales team.</p></div>
-    <div class="feats"><div class="ft-c" data-r><h3>Free heat from the sun</h3><p>The black chrome coating absorbs 92 to 96% of the sunlight that reaches it.</p></div><div class="ft-c" data-r><h3>Hot water stays hot</h3><p>Thick foam insulation: the water loses less than 5°C in 24 hours.</p></div><div class="ft-c" data-r><h3>Full water pressure</h3><p>Works at 0.6 MPa and handles up to 1.2 MPa, so showers feel normal.</p></div><div class="ft-c" data-r><h3>Long life</h3><p>The inner tank is lined to resist heat and corrosion.</p></div><div class="ft-c" data-r><h3>Fits most roofs</h3><p>Several bracket styles for different roofs. Also available as a split system.</p></div></div>
+    <div class="sec-head"><div><span class="kick">Why choose it</span><h2 class="thin h2" id="whyT">What you get</h2></div><p class="lede">Every unit is genuine, installed by our own technicians and backed by our after-sales team.</p></div>
+    <ol class="ncol feats"><li data-r><span class="n">01</span><h3 class="t">Free heat from the sun</h3><p class="d">The black chrome coating absorbs 92 to 96% of the sunlight that reaches it.</p></li><li data-r><span class="n">02</span><h3 class="t">Hot water stays hot</h3><p class="d">Thick foam insulation: the water loses less than 5°C in 24 hours.</p></li><li data-r><span class="n">03</span><h3 class="t">Full water pressure</h3><p class="d">Works at 0.6 MPa and handles up to 1.2 MPa, so showers feel normal.</p></li><li data-r><span class="n">04</span><h3 class="t">Long life</h3><p class="d">The inner tank is lined to resist heat and corrosion.</p></li><li data-r><span class="n">05</span><h3 class="t">Fits most roofs</h3><p class="d">Several bracket styles for different roofs. Also available as a split system.</p></li></ol>
   </div>
 </section>
 
 <section class="sec dark hws" id="how" aria-labelledby="hwT" style="--from:#FFFFFF;--blend:var(--dblend)">
   <div class="wrap">
-    <div class="sec-head"><div><span class="kick">How it works</span><h2 class="thin h2 on-dark" id="hwT">Free Heat<br>From the Sun</h2></div><p class="lede">A solar water heater uses sunlight first and electricity only when it has to. Scroll through it step by step, or tap a number.</p></div>
+    <div class="sec-head"><div><span class="kick">How it works</span><h2 class="thin h2 on-dark" id="hwT">Free heat<br>from the sun</h2></div><p class="lede">A solar water heater uses sunlight first and electricity only when it has to. Scroll through it step by step, or tap a number.</p></div>
     <div class="hw-grid">
       
       <div class="hw-vis"><figure class="how-vis" data-step="all" data-loop><svg viewBox="0 0 640 400" role="img" aria-labelledby="hwSvgT"><title id="hwSvgT">How a solar water heater works: the sun heats water in the panel, it rises into the tank above, an electric element backs it up, and hot water goes to the house.</title><defs>
@@ -822,7 +903,7 @@ html.gal-open{overflow:hidden}
 </section>
 <section class="sec soft" id="specs" aria-labelledby="spT" style="--from:#FFFFFF">
   <div class="wrap">
-    <div class="sec-head"><div><span class="kick">Specifications</span><h2 class="thin h2" id="spT">Sizes &amp; Specs</h2></div><p class="lede">From the manufacturer's spec sheets. Not sure which size? We'll work it out at your free site visit.</p></div>
+    <div class="sec-head"><div><span class="kick">Specifications</span><h2 class="thin h2" id="spT">Sizes and specs</h2></div><p class="lede">From the manufacturer's spec sheets. Not sure which size? We'll work it out at your free site visit.</p></div>
     <div class="spec" data-r><h3>Solar water heater (hot water tank, solar collector panel, heating unit)</h3><p class="all"><b>All models:</b> External diameter of tank 525mm · Size of tank joints G 1&quot; outer thread · Size of circulation pipe joints G 1&quot; outer thread · Material of thermal insulation Polyurethane · Thickness of thermal insulation 62mm · Working pressure 0.6 Mpa · Collector panel dimension 2000mm x 1000mm · Absorber area 2m · Material of absorber Black Chrome Copper Absorber · Head material diameter TP2 / 22mm · Riser material diameter TP2 / 10mm · Thickness of thermal insulation 50mm · Insulation material Fiber Glass Cotton · Glass Polycarbonate Glass · Heating unit electrical specification 2 Kw / 220 VAC / 1P / 60Hz</p> <div class="tscroll tall"><table><thead><tr><th scope="col">Model</th><th scope="col">CZ2.0</th><th scope="col">CZ4.0</th></tr></thead><tbody><tr><th scope="row">Capacity</th><td>40 Gals</td><td>80 Gallons</td></tr><tr><th scope="row">Length of tank</th><td>1400mm</td><td>2408mm</td></tr><tr><th scope="row">Thickness of inner tank</th><td>2mm steel Q235+4mm CL PE*</td><td>2mm steel Q235+ 4mm CL PE*</td></tr></tbody></table></div> <ul class="notes"><li>Also Available in Split type Solar Water Heater</li></ul></div>
     <p class="spec-dl" data-r><a class="btn line" href="/products/5-star-solar-water-heater/spec-sheet.pdf" target="_blank" rel="noopener" type="application/pdf">Download spec sheet (PDF) <svg aria-hidden="true"><use href="#arr"/></svg></a><small>Every model, the notes and our numbers, ready to print or send.</small></p>
   </div>
@@ -838,7 +919,7 @@ html.gal-open{overflow:hidden}
 
 <section class="sec" aria-labelledby="rlT" style="--from:#EAF2FA">
   <div class="wrap">
-    <div class="sec-head"><div><span class="kick">Also consider</span><h2 class="thin h2" id="rlT">Related Products</h2></div><span style="display:flex;gap:18px;flex-wrap:wrap"><a class="link" href="/compare?p=5-star-solar-water-heater">Compare with similar <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="link" href="/water-heaters">See all products <svg aria-hidden="true"><use href="#arr"/></svg></a></span></div>
+    <div class="sec-head"><div><span class="kick">Also consider</span><h2 class="thin h2" id="rlT">Related products</h2></div><span style="display:flex;gap:18px;flex-wrap:wrap"><a class="link" href="/compare?p=5-star-solar-water-heater">Compare with similar <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="link" href="/water-heaters">See all products <svg aria-hidden="true"><use href="#arr"/></svg></a></span></div>
     <div class="grid rel"><article class="pc" data-cat="instant" data-for="home" data-r>
   <span class="tag">Instant</span><span class="who"><span>Home</span> </span>
   <div class="pic"><img src="/assets/media/dpy/aquapower-a35.webp" width="1634" height="2513" alt="Aquapower A35M / A55" srcset="/assets/media/dpy/aquapower-a35-800.webp 800w, /assets/media/dpy/aquapower-a35.webp 1634w" sizes="(max-width:640px) 100vw, 60vw" loading="lazy"></div>  <p class="br">Aquapower · Multipoint</p>
@@ -903,7 +984,7 @@ html.gal-open{overflow:hidden}
     <div class="ask-alt">Prefer to chat with a person?<a class="msgr fb" href="https://m.me/dpymercantileinc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9l-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 5-2.7-5.5 5.8z"/></svg>Messenger</a><a class="msgr vb" href="viber://chat?number=%2B639338672954"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.4 1.5c-2.6 0-7 .4-8.6 2C1.5 4.8 1 6.7 1 9.3v2.4c0 2.6.5 4.5 1.8 5.8.8.8 2 1.3 3.2 1.6v3c0 .6.7.9 1.1.5l2.9-3c.6 0 1.2.1 1.8.1 2.6 0 7-.4 8.6-2 1.3-1.3 1.6-3.2 1.6-5.8V9.3c0-2.6-.4-4.5-1.6-5.8-1.6-1.6-6-2-8.6-2zm4.8 13.2c-.3.8-1.5 1.5-2.2 1.5-.6 0-1.2-.2-3.5-1.4-2.6-1.4-4.4-4.1-4.5-4.3-.2-.2-1-1.4-1-2.7 0-1.3.7-1.9.9-2.2.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.2 1.6z"/></svg>Viber</a></div>
   </section>
 </div>
-<script src="/assets/js/site.js?v=3ef492ac" defer></script>
+<script src="/assets/js/site.js?v=9061dbe9" defer></script>
 
 <script src="/assets/js/page-bg.js?v=ed6ad5c5" defer></script>
 <script src="/assets/js/water.js?v=b223dbab" defer></script>
